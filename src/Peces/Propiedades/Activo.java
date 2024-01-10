@@ -9,6 +9,7 @@ import propiedades.PecesDatos;
 
 public class Activo extends Pez {
     public Activo(boolean sexo, PecesDatos datos) {
+        
         super(sexo, datos);
         // TODO Auto-generated constructor stub
     }
