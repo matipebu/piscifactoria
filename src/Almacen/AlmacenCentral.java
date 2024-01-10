@@ -26,8 +26,10 @@ public class AlmacenCentral {
     }
     
     public void upgradeAlmacen(){
-        Monedero.getInstance().comprar(100);
-        this.comidaMax += 50; 
+        if (!(100>Monedero.getInstance().getMonedas())){
+            Monedero.getInstance().comprar(100);
+        }
+        this.comidaMax += 50;
     }
 
     /**

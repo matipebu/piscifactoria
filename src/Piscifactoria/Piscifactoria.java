@@ -149,7 +149,9 @@ public class Piscifactoria {
        if (this instanceof IRio) {
             if(!(this.comidaMaxima==250)){
                 if(monedas.getMonedas()>=100){
-                    monedas.comprar(100);
+                    if (!(100>Monedero.getInstance().getMonedas())){
+                        Monedero.getInstance().comprar(100);
+                    }
                     setComidaMaxima(25+this.comidaMaxima);
                     cantAument = 25;
                     System.out.println("Almacen de la comida de la piscifactoria "+ this.nombre + " mejorado. Su cacidad en " + cantAument + " hasta un total de " + this.capacidadMaxima); 

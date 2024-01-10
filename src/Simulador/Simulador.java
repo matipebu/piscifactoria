@@ -492,22 +492,26 @@ public class Simulador {
       if (seleccion == 1) {
         if (piscifactoria.getComidaMaxima() - piscifactoria.getComidaActual() >= 5) {
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + 5);
-          Monedero.getInstance().comprar(5);
+          if (!(5>Monedero.getInstance().getMonedas())){
+            Monedero.getInstance().comprar(5);
+          }
         } else {
           System.out.println("No tienes suficiente espacio");
         }
       } else if (seleccion == 2) {
         if (piscifactoria.getComidaMaxima() - piscifactoria.getComidaActual() >= 10) {
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + 10);
-          Monedero.getInstance().comprar(10);
-        }else{
+          if (!(10>Monedero.getInstance().getMonedas())){
+            Monedero.getInstance().comprar(10);
+          }        }else{
           System.out.println("No tienes suficiente espacio");
         }
       } else if (seleccion == 3) {
         if (piscifactoria.getComidaMaxima() - piscifactoria.getComidaActual() >= 25) {
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + 25);
-          Monedero.getInstance().comprar(20);
-        }else{
+          if (!(20>Monedero.getInstance().getMonedas())){
+            Monedero.getInstance().comprar(20);
+          }        }else{
           System.out.println("No tienes suficiente espacio");
         }
       } else if (seleccion == 4) {
@@ -520,7 +524,9 @@ public class Simulador {
           int totalDinero = 20 * cantVecesCompletas + cantidadIncompleta;
           int totalComida = 25 * cantVecesCompletas + cantidadIncompleta;
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + totalComida);
-          Monedero.getInstance().comprar(totalDinero);
+          if (!(totalDinero>Monedero.getInstance().getMonedas())){
+            Monedero.getInstance().comprar(totalDinero);
+          }
         }
       }
       //En caso de Almacen
@@ -528,21 +534,26 @@ public class Simulador {
         if(seleccion==1) {
           if (AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida() >= 5) {
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + 5);
-            Monedero.getInstance().comprar(5);
+            if (!(5>Monedero.getInstance().getMonedas())){
+              Monedero.getInstance().comprar(5);
+            }
           }else{
             System.out.println("No tienes suficiente espacio");
           }
         } else if (seleccion == 2) {
           if (AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida() >= 10) {
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + 10);
-            Monedero.getInstance().comprar(10);
-          }else{
+            if (!(10>Monedero.getInstance().getMonedas())){
+              Monedero.getInstance().comprar(10);
+            }          }else{
             System.out.println("No tienes suficiente espacio");
           }
         } else if (seleccion==3) {
           if (AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida() >= 25) {
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + 25);
-            Monedero.getInstance().comprar(20);
+            if (!(20>Monedero.getInstance().getMonedas())){
+              Monedero.getInstance().comprar(20);
+            }
           }else{
             System.out.println("No tienes suficiente espacio");
           }
@@ -556,8 +567,9 @@ public class Simulador {
             int totalDinero = 20 * cantVecesCompletas + cantidadIncompleta;
             int totalComida = 25 * cantVecesCompletas + cantidadIncompleta;
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + totalComida);
-            Monedero.getInstance().comprar(totalDinero);
-          }
+            if (!(totalDinero>Monedero.getInstance().getMonedas())){
+              Monedero.getInstance().comprar(totalDinero);
+            }          }
         }
       for (Piscifactoria pisc : piscifactorias) {
         // Verificar si hay comida en el almacén y si la piscifactoria tiene espacio
@@ -687,7 +699,9 @@ public class Simulador {
                 if (Monedero.getInstance().getMonedas() >= 500*piscifactorias.size()){
                   PiscRio psr = new PiscRio(nombre);
                   this.piscifactorias.add(psr);
-                  Monedero.getInstance().comprar(500*piscifactorias.size());
+                  if (!(500*piscifactorias.size()>Monedero.getInstance().getMonedas())){
+                    Monedero.getInstance().comprar(500*piscifactorias.size());
+                  }
                 }else {
                   System.out.println("Dinero Insuficiente");
                 }
@@ -697,7 +711,9 @@ public class Simulador {
                 if (Monedero.getInstance().getMonedas() >= 2000*this.piscifactorias.size()) {
                   PiscMar psm = new PiscMar(nombre);
                   this.piscifactorias.add(psm);
-                  Monedero.getInstance().comprar(2000*this.piscifactorias.size());
+                  if (!(2000*this.piscifactorias.size()>Monedero.getInstance().getMonedas())){
+                    Monedero.getInstance().comprar(2000*this.piscifactorias.size());
+                  }
                 }else {
                   System.out.println("Dinero insuficiente");
                 }
@@ -712,7 +728,9 @@ public class Simulador {
             if(!this.creado){
               if (Monedero.getInstance().getMonedas() >= 2000) {
               AlmacenCentral.getInstance();
-              Monedero.getInstance().comprar(2000);
+                if (!(2000>Monedero.getInstance().getMonedas())){
+                  Monedero.getInstance().comprar(2000);
+                }
               this.creado=true;
               }
             }
