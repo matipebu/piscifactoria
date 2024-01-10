@@ -8,6 +8,7 @@ import propiedades.PecesProps;
 
 public class Corvina extends CarnivoroVoraz  implements IRio{
 
+
     public Corvina() {
         super(AlmacenPropiedades.CORVINA);
 
