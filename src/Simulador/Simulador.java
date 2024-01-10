@@ -14,7 +14,14 @@ import Piscifactoria.Piscifactoria;
 import Stats.Stats;
 import Tanque.Tanque;
 import estadisticas.Estadisticas;
-
+// Por hacer
+// Reproducirse
+// Vender
+// Comprar
+// Almacen Central
+// Compra p.
+// Estados
+// Javadoc : Atributos, Clases
 
 public class Simulador {
   // public Estadisticas estadisticas = new Estadisticas( );

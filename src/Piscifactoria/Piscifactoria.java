@@ -196,11 +196,13 @@ public class Piscifactoria {
             System.out.println("No tienes un tanque disponible!");
             return;
         }
-        tanqueOptimo.addFish(pez);
-
-        System.out.println("Se ha comprado: " + pez.getDatos().getNombre());
         int precio = pez.getDatos().getCoste();
-        Monedero.getInstance().comprar(precio);
+        if(!(precio >Monedero.getInstance().getMonedas())){
+            tanqueOptimo.addFish(pez);
+
+            System.out.println("Se ha comprado: " + pez.getDatos().getNombre());
+            Monedero.getInstance().comprar(precio);
+        }
     }
     public void anadirPez98(Pez pez) {
         Tanque tanqueOptimo = buscarTanq(pez);

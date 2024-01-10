@@ -44,7 +44,11 @@ public class Monedero {
      * @param cantidad La cantidad a añadir al monedero.
      */
     public void comprar(int cantidad) {
-        this.monedas -= cantidad;
+        if(cantidad>this.monedas){
+            System.out.println("No Puede realizar la compra por falta de credito");
+        }else {
+            this.monedas -= cantidad;
+        }
     }
     /**
      * Imprime la cantidad actual de monedas en el monedero.
