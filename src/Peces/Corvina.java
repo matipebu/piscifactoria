@@ -1,21 +1,22 @@
 package Peces;
 
+import Peces.Propiedades.CarnivoroActivo;
 import Peces.Propiedades.CarnivoroVoraz;
 
 import propiedades.AlmacenPropiedades;
 import propiedades.PecesDatos;
 import propiedades.PecesProps;
 
-public class Corvina extends CarnivoroVoraz  implements IRio{
+public class Corvina extends CarnivoroActivo implements IRio{
 
 
     public Corvina() {
-        super(AlmacenPropiedades.CORVINA);
+        super(AlmacenPropiedades.PERCA_EUROPEA);
 
     }
 
     public static void showIctio(){
-    PecesDatos pez= AlmacenPropiedades.CORVINA; 
+    PecesDatos pez= AlmacenPropiedades.PERCA_EUROPEA;
       System.out.println("Nombre: " + pez.getNombre());
       System.out.println("Nombre Cientifico: " + pez.getCientifico());
       System.out.println("Madurez: " + pez.getMadurez());

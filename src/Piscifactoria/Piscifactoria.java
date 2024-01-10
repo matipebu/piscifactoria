@@ -119,6 +119,7 @@ public class Piscifactoria {
             tanque.nextDay(tanque, this);
             
         }
+
     }
 
     /**
@@ -127,10 +128,11 @@ public class Piscifactoria {
     public void sellFish() {
          for ( Tanque<? extends Pez> tanque : tanques) {
             for (Pez pez : tanque.getPeces()){
-                if(pez.isVida() == true && pez.verificarMadurez()){
+                if(pez.isVida() && pez.verificarMadurez()){
                     PecesDatos datos = pez.getDatos();
                     int precio = datos.getMonedas();
                     Monedero.getInstance().vender(precio);
+                    System.out.println(Monedero.getInstance().getMonedas());
                     Stats.getStats().registrarVenta(pez.getDatos().getNombre(), pez.getDatos().getMonedas());
                 }
             }

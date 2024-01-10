@@ -15,10 +15,8 @@ import Stats.Stats;
 import Tanque.Tanque;
 import estadisticas.Estadisticas;
 // Por hacer
-// Reproducirse
-// Vender
-// Comprar
 // Almacen Central
+// Reproducirse
 // Compra p.
 // Estados
 // Javadoc : Atributos, Clases
@@ -168,20 +166,20 @@ public class Simulador {
    */
   public Pez menuSelPez(Piscifactoria pisc){
     int sel;
-    if (pisc instanceof IMar){
+    if (pisc instanceof IRio){
       System.out.println("1.Tilapia del Nilo");
       System.out.println("2.Lucio del norte");
-      System.out.println("3.Corvina");
+      System.out.println("3.PercaEuropea");
       System.out.println("4.Salmon Chinook ");
       System.out.println("5.Pejerrey");
     } else {
       System.out.println("6.Lenguado Europeo");
       System.out.println("7.Caballa");
       System.out.println("8.Robalo");
-      System.out.println("9.Lubina Europea");
+      System.out.println("9.Lubina Rayada");
       System.out.println("10.Besugo");
     }
-    System.out.println("11.Lubina Rayada");
+    System.out.println("11.Lubina Europea");
     System.out.println("12. Salmon atlantico");
 
 
@@ -474,6 +472,7 @@ public class Simulador {
       pisc.nextDay();
 
     }
+    this.dias++;
   }
 
   /**

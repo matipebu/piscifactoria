@@ -1,9 +1,10 @@
 package Piscifactoria;
 
+import Peces.IMar;
 import Peces.Pez;
 import Tanque.Tanque;
 
-public class PiscMar extends Piscifactoria {
+public class PiscMar extends Piscifactoria implements IMar{
 
     public PiscMar(String nombre) {
         super(nombre);

@@ -1,10 +1,11 @@
 package Piscifactoria;
 
 import Peces.Besugo;
+import Peces.IRio;
 import Peces.Pez;
 import Tanque.Tanque;
 
-public class PiscRio extends Piscifactoria {
+public class PiscRio extends Piscifactoria implements IRio {
     public PiscRio(String nombre) {
         super(nombre);
         comidaActual = 25;

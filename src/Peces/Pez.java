@@ -140,6 +140,7 @@ public abstract class Pez {
         }
         }
         this.alimentado=false;
+
     }
     
    /**
