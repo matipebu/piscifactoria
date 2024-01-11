@@ -233,7 +233,7 @@ public class Simulador {
   public Pez menuSelPez98(Piscifactoria pisc){
     Random ran = new Random();
     int sel;
-    if (pisc instanceof IMar){
+    if (pisc instanceof IRio){
       System.out.println("1.Tilapia del Nilo");
       System.out.println("2.Lucio del norte");
       System.out.println("3.Corvina");
@@ -249,7 +249,7 @@ public class Simulador {
     System.out.println("11.Lubina Rayada");
     System.out.println("12. Salmon atlantico");
 
-    if(pisc instanceof IMar){
+    if(pisc instanceof IRio){
       sel= ran.nextInt(1,5);
     }else {
       sel=ran.nextInt(6,7);
