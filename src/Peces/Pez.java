@@ -117,31 +117,40 @@ public abstract class Pez {
      * @param tanque El tanque en el que se encuentra el pez.
      * @param piscifactoria La piscifactoria a la que pertenece el tanque.
      */
-
     public void grow(Tanque<? extends Pez> tanque, Piscifactoria piscifactoria ) {
         Random random = new Random();
         boolean ferti;
-        if(this.vida == true){
-            comer(tanque, piscifactoria);            
-            if(!this.alimentado && random.nextBoolean()){
-                this.vida = false;
-            }else{
-                this.edad++;
-                
-            }
-           if (verificarMadurez()){
-                this.ciclo--;
-           } 
-           if( this.ciclo == 0){
-            ferti = this.fertilidad=true;
-           } else{
-            ferti = this.fertilidad=false;
-            this.fertilidad=false;
-        }
-        }
-        this.alimentado=false;
 
+        if (this.vida) {
+            comer(tanque, piscifactoria);
+
+            // Verificar probabilidad de muerte antes de la madurez
+            if (!verificarMadurez() && random.nextDouble() < 0.05) {
+                this.vida = false; // El 5% de probabilidad de morir
+            } else {
+                // Resto de la lógica cuando no muere
+                if (!this.alimentado && random.nextBoolean()) {
+                    this.vida = false;
+                } else {
+                    this.edad++;
+                }
+
+                if (verificarMadurez()) {
+                    this.ciclo--;
+                }
+
+                if (this.ciclo == 0) {
+                    ferti = this.fertilidad = true;
+                } else {
+                    ferti = this.fertilidad = false;
+                    this.fertilidad = false;
+                }
+            }
+        }
+
+        this.alimentado = false;
     }
+
     
    /**
      * Reinicia las propiedades del pez a sus valores iniciales.

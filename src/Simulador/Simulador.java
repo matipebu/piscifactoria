@@ -595,10 +595,9 @@ public class Simulador {
   }
   public void addFish() {
     int valor = selectPisc() - 1;
-    if(valor<1 || valor>piscifactorias.size()){
       Piscifactoria pisc = piscifactorias.get(valor);
       pisc.anadirPez(menuSelPez(pisc));
-    }
+
   }
   public void addFish98() {
     int valor = selectPisc() - 1;
@@ -614,11 +613,10 @@ public class Simulador {
    * Vende peces maduros en todas las piscifactorías.
    */
   public void sell() {
-    for (Piscifactoria piscifactoria : piscifactorias) {
-        piscifactoria.sellFish();
-
-      }
+    int valor = selectPisc() - 1;
+      this.piscifactorias.get(valor).sellFish();
     }
+
 
   /**
    * Limpia los tanques de la piscifactoría seleccionada eliminando los peces
