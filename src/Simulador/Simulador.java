@@ -164,6 +164,7 @@ public class Simulador {
                 int valor = newScan.nextInt();
                 for (int i = 0; i <= valor; i++) {
                     nextDay();
+
                 }
                   break;
               case 14:
