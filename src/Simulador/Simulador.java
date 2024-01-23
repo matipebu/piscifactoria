@@ -11,6 +11,8 @@ import Piscifactoria.PiscRio;
 import Piscifactoria.PiscMar;
 
 import Piscifactoria.Piscifactoria;
+import SistemaRegistros.LogPisc;
+import SistemaRegistros.TransPisc;
 import Stats.Stats;
 import Tanque.Tanque;
 import estadisticas.Estadisticas;
@@ -59,9 +61,38 @@ public class Simulador {
     Monedero monedero = Monedero.getInstance();
     System.out.print("Escribe el nombre de la entidad/empresa/partida: ");
     this.nombreEmpresa = scanner.nextLine();
+    LogPisc.getInstance().setNombreArchivo(this.nombreEmpresa);
+    TransPisc.getInstance().setNombreArchivo(this.nombreEmpresa);
+    TransPisc.getInstance().escribirEnArchivo("Inicio de la simulación" + this.nombreEmpresa+" : ");
+    TransPisc.getInstance().escribirEnArchivo("==================Dinero==================");
+    TransPisc.getInstance().escribirEnArchivo("Dinero : "+monedero.getMonedas()+ "monedas");
+    TransPisc.getInstance().escribirEnArchivo("==================Peces==================");
+    TransPisc.getInstance().escribirEnArchivo("Río : ");
+    TransPisc.getInstance().escribirEnArchivo("- Tilapia del nilo");
+    TransPisc.getInstance().escribirEnArchivo("- Lucio del norte");
+    TransPisc.getInstance().escribirEnArchivo("- Corvina");
+    TransPisc.getInstance().escribirEnArchivo("- Salmon Chinook");
+    TransPisc.getInstance().escribirEnArchivo("- Pejerrey");
+    TransPisc.getInstance().escribirEnArchivo("-------------------------------------");
+    TransPisc.getInstance().escribirEnArchivo("Mar : ");
+    TransPisc.getInstance().escribirEnArchivo("- Lenguado Europeo");
+    TransPisc.getInstance().escribirEnArchivo("- Caballa");
+    TransPisc.getInstance().escribirEnArchivo("- Robalo");
+    TransPisc.getInstance().escribirEnArchivo("- Lubina Europea");
+    TransPisc.getInstance().escribirEnArchivo("- Besugo");
+    TransPisc.getInstance().escribirEnArchivo("-------------------------------------");
+    TransPisc.getInstance().escribirEnArchivo("Dobles: ");
+    TransPisc.getInstance().escribirEnArchivo("- Lubina rallada");
+    TransPisc.getInstance().escribirEnArchivo("- Salmon atlantico");
+    TransPisc.getInstance().escribirEnArchivo("====================================");
+
+
 
     System.out.print("Por favor, ingrese el nombre de la piscifactoría:");
     String nombrePiscifactoria = scanner.nextLine();
+    TransPisc.getInstance().escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
+    LogPisc.getInstance().escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
+
 
     PiscRio inicial = new PiscRio(nombrePiscifactoria);
     piscifactorias.add(inicial);
@@ -135,13 +166,18 @@ public class Simulador {
                     nextDay();
                 }
                   break;
-
+              case 14:
+                this.saveAndExit();
+                break;
               case 98:
                     addFish98();
                   break;
               case 99:
                 System.out.println("1000 monedas mas");
                     Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas()+1000);
+                    int monedasAct = Monedero.getInstance().getMonedas();
+                    TransPisc.getInstance().escribirEnArchivo("Añadidas 1000 monedas mediante la opción oculta. Monedas actuales, "+ monedasAct + ".");
+                    LogPisc.getInstance().escribirEnArchivo("Añadidas monedas mediante la opción oculta.");
                   break;
           }
       } while (seleccion != 14);
@@ -471,9 +507,25 @@ public class Simulador {
     for (Piscifactoria pisc: piscifactorias){
       pisc.nextDay();
 
+      TransPisc.getInstance().escribirEnArchivo("Fin del día" + this.dias);
+      LogPisc.getInstance().escribirEnArchivo("Fin del día" + this.dias);
+      int rio = 0;
+      int mar = 0;
+      if (pisc.rioOmar() == "rio"){
+       rio++;
+
+      }else {
+        mar++;
+      }
+      TransPisc.getInstance().escribirEnArchivo("Peces actuales," + rio + "de rio "+ mar +" de mar");
     }
     this.dias++;
+    TransPisc.getInstance().escribirEnArchivo("-----------------------------");
+    TransPisc.getInstance().escribirEnArchivo(">>>Inicio del dia "+ dias);
+
   }
+
+
 
   /**
    * metodo comprar comida
@@ -481,9 +533,9 @@ public class Simulador {
    */
   public void addFood(Piscifactoria piscifactoria) {
     System.out.println("-----------------Comprar Comida-----------------");
-    System.out.println("1.5 de comida");
-    System.out.println("2.10 de comida");
-    System.out.println("3.25 de comida");
+    System.out.println("1. 5 de comida");
+    System.out.println("2. 10 de comida");
+    System.out.println("3. 25 de comida");
     System.out.println("4. Llenar");
     System.out.print("Seleccione una opcion: ");
     int seleccion = newScan.nextInt();
@@ -493,6 +545,8 @@ public class Simulador {
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + 5);
           if (!(5>Monedero.getInstance().getMonedas())){
             Monedero.getInstance().comprar(5);
+            TransPisc.getInstance().escribirEnArchivo("5 de comida comprada por 5 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
+            LogPisc.getInstance().escribirEnArchivo("5 de comida comprada por 5 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
           }
         } else {
           System.out.println("No tienes suficiente espacio");
@@ -502,6 +556,8 @@ public class Simulador {
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + 10);
           if (!(10>Monedero.getInstance().getMonedas())){
             Monedero.getInstance().comprar(10);
+            TransPisc.getInstance().escribirEnArchivo("10 de comida comprada por 10 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
+            LogPisc.getInstance().escribirEnArchivo("10 de comida comprada por 10 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
           }        }else{
           System.out.println("No tienes suficiente espacio");
         }
@@ -510,6 +566,8 @@ public class Simulador {
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + 25);
           if (!(20>Monedero.getInstance().getMonedas())){
             Monedero.getInstance().comprar(20);
+            TransPisc.getInstance().escribirEnArchivo("25 de comida comprada por 25 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
+            LogPisc.getInstance().escribirEnArchivo("25 de comida comprada por 25 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
           }        }else{
           System.out.println("No tienes suficiente espacio");
         }
@@ -525,6 +583,8 @@ public class Simulador {
           piscifactoria.setComidaActual(piscifactoria.getComidaActual() + totalComida);
           if (!(totalDinero>Monedero.getInstance().getMonedas())){
             Monedero.getInstance().comprar(totalDinero);
+            TransPisc.getInstance().escribirEnArchivo(totalComida+"de comida comprada por "+totalDinero +" monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
+            LogPisc.getInstance().escribirEnArchivo(totalComida+"de comida comprada por "+totalDinero +" monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
           }
         }
       }
@@ -535,6 +595,8 @@ public class Simulador {
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + 5);
             if (!(5>Monedero.getInstance().getMonedas())){
               Monedero.getInstance().comprar(5);
+              TransPisc.getInstance().escribirEnArchivo("5 de comida comprada por 5 monedas. Se almacena en el almacén central.");
+              LogPisc.getInstance().escribirEnArchivo("5 de comida comprada por 5 monedas. Se almacena en el almacén central.");
             }
           }else{
             System.out.println("No tienes suficiente espacio");
@@ -544,14 +606,20 @@ public class Simulador {
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + 10);
             if (!(10>Monedero.getInstance().getMonedas())){
               Monedero.getInstance().comprar(10);
-            }          }else{
+              TransPisc.getInstance().escribirEnArchivo("10 de comida comprada por 10 monedas. Se almacena en el almacén central.");
+              LogPisc.getInstance().escribirEnArchivo("10 de comida comprada por 10 monedas. Se almacena en el almacén central.");
+            }
+          }else{
             System.out.println("No tienes suficiente espacio");
+
           }
         } else if (seleccion==3) {
           if (AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida() >= 25) {
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + 25);
             if (!(20>Monedero.getInstance().getMonedas())){
               Monedero.getInstance().comprar(20);
+              TransPisc.getInstance().escribirEnArchivo("20 de comida comprada por 20 monedas. Se almacena en el almacén central.");
+              LogPisc.getInstance().escribirEnArchivo("20 de comida comprada por 20 monedas. Se almacena en el almacén central.");
             }
           }else{
             System.out.println("No tienes suficiente espacio");
@@ -568,6 +636,7 @@ public class Simulador {
             AlmacenCentral.getInstance().setComida(AlmacenCentral.getInstance().getComida() + totalComida);
             if (!(totalDinero>Monedero.getInstance().getMonedas())){
               Monedero.getInstance().comprar(totalDinero);
+              TransPisc.getInstance().escribirEnArchivo(totalComida+" de comida comprada por " + totalDinero + " monedas. Se almacena en el almacén central.");
             }          }
         }
       for (Piscifactoria pisc : piscifactorias) {
@@ -592,12 +661,12 @@ public class Simulador {
     if(valor<1 || valor>piscifactorias.size()){
       addFood(piscifactorias.get(valor));
     }
+
   }
   public void addFish() {
     int valor = selectPisc() - 1;
-      Piscifactoria pisc = piscifactorias.get(valor);
-      pisc.anadirPez(menuSelPez(pisc));
-
+    Piscifactoria pisc = piscifactorias.get(valor);
+    pisc.anadirPez(menuSelPez(pisc));
   }
   public void addFish98() {
     int valor = selectPisc() - 1;
@@ -605,6 +674,8 @@ public class Simulador {
       Piscifactoria pisc = piscifactorias.get(valor);
       for (int i = 0; i < 4; i++) {
         pisc.anadirPez98(menuSelPez98(pisc));
+        TransPisc.getInstance().escribirEnArchivo("Añadidos peces mediante la opción oculta a la piscifactoría "+ pisc.getNombre() + ".");
+        LogPisc.getInstance().escribirEnArchivo("Añadidos peces mediante la opción oculta a la piscifactoría "+ pisc.getNombre() + ".");
       }
     }
   }
@@ -615,6 +686,7 @@ public class Simulador {
   public void sell() {
     int valor = selectPisc() - 1;
       this.piscifactorias.get(valor).sellFish();
+
     }
 
 
@@ -632,6 +704,8 @@ public class Simulador {
           for (Pez pez : peces)
             if (pez.isVida() == false) {
               tanque.limpiarPeces();
+              TransPisc.getInstance().escribirEnArchivo("Limpiado el tanque"+ tanque + "de la piscifactoría" + piscifactoria.getNombre());
+              LogPisc.getInstance().escribirEnArchivo("Limpiado el tanque"+ tanque + "de la piscifactoría" + piscifactoria.getNombre());
             }
         }
       }
@@ -653,6 +727,8 @@ public class Simulador {
         for (Tanque tanque : tanques) {
           for (Pez pez : peces)
             tanque.limpiarPeces();
+          TransPisc.getInstance().escribirEnArchivo("Vaciado el tanque"+ tanque.nombre + "de la piscifactoría" + piscifactoria.getNombre());
+          LogPisc.getInstance().escribirEnArchivo("Vaciado el tanque"+ tanque.nombre + "de la piscifactoría" + piscifactoria.getNombre());
         }
       }
       indice++;
@@ -698,6 +774,8 @@ public class Simulador {
                   this.piscifactorias.add(psr);
                   if (!(500*piscifactorias.size()>Monedero.getInstance().getMonedas())){
                     Monedero.getInstance().comprar(500*piscifactorias.size());
+                    TransPisc.getInstance().escribirEnArchivo("Comprada la piscifactoría de río "+nombre+" por 500 monedas.");
+                    LogPisc.getInstance().escribirEnArchivo("Comprada la piscifactoría de río "+nombre+".");
                   }
                 }else {
                   System.out.println("Dinero Insuficiente");
@@ -710,6 +788,8 @@ public class Simulador {
                   this.piscifactorias.add(psm);
                   if (!(2000*this.piscifactorias.size()>Monedero.getInstance().getMonedas())){
                     Monedero.getInstance().comprar(2000*this.piscifactorias.size());
+                    TransPisc.getInstance().escribirEnArchivo("Comparada la piscifactoría de mar "+nombre+" por 2000 monedas.");
+                    TransPisc.getInstance().escribirEnArchivo("Comparada la piscifactoría de mar "+nombre+" .");
                   }
                 }else {
                   System.out.println("Dinero insuficiente");
@@ -727,6 +807,8 @@ public class Simulador {
               AlmacenCentral.getInstance();
                 if (!(2000>Monedero.getInstance().getMonedas())){
                   Monedero.getInstance().comprar(2000);
+                  TransPisc.getInstance().escribirEnArchivo("Comprado el almacén central.");
+                  LogPisc.getInstance().escribirEnArchivo("Comprado el almacén central.");
                 }
               this.creado=true;
               }
@@ -760,6 +842,11 @@ public class Simulador {
 
                 if(valor<1 || valor>this.piscifactorias.size()){
                   this.piscifactorias.get(valor).addTank(this.piscifactorias.get(valor).obtenerCapacidadMaximaTanq());
+                  int alltanks = piscifactorias.get(valor).getCantTanques();
+                  alltanks++;
+                  TransPisc.getInstance().escribirEnArchivo("Comprado un tanque número"+ alltanks +"de la piscifactoría"+ piscifactorias.get(valor).getNombre());
+                  LogPisc.getInstance().escribirEnArchivo("Comprado un tanque para la piscifactoría"+ piscifactorias.get(valor).getNombre());
+
                 }
                 break;
 
@@ -767,6 +854,12 @@ public class Simulador {
                 int valor2 = selectPisc() - 1;
                 if(valor2<1 || valor2>this.piscifactorias.size()){
                   this.piscifactorias.get(valor2).upgradeFood();
+                  String nombre =  piscifactorias.get(valor2).getNombre();
+                  int comidaMaxima = piscifactorias.get(valor2).getComidaMaxima();
+                  int mejora = comidaMaxima + 25;
+
+                  TransPisc.getInstance().escribirEnArchivo("Mejorada la piscifactoría "+ nombre +" aumentando su capacidad de comida hasta un total de "+mejora+" por 100 monedas");
+                  LogPisc.getInstance().escribirEnArchivo("Mejorada la piscifactoría "+ nombre +" aumentando su capacidad de comida hasta un total de "+mejora+" por 100 monedas");
                 }
                 break;
 
@@ -821,6 +914,11 @@ public class Simulador {
    */
   public void setNombrePiscifactoria(String nombrePiscifactoria) {
     this.nombrePiscifactoria = nombrePiscifactoria;
+  }
+  public void saveAndExit() {
+    LogPisc.getInstance().escribirEnArchivo("Cierre de la partida");
+    System.out.println("Partida cerrada");
+    System.exit(0);
   }
 
 }

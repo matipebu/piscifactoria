@@ -3,8 +3,12 @@ package Tanque;
 import java.util.ArrayList;
 
 
+import Monedero.Monedero;
 import Peces.Pez;
 import Piscifactoria.Piscifactoria;
+import SistemaRegistros.TransPisc;
+import Stats.Stats;
+import propiedades.PecesDatos;
 
 public class Tanque<T extends Pez> {
     public ArrayList<T> peces;
@@ -12,6 +16,8 @@ public class Tanque<T extends Pez> {
     public int capacidadMax;
     public String nombre;
     public  String tipo;
+    private int totalMonedasGanadas;
+    private int totalPecesVendidos;
 
     public void setCapacidadMax(int capacidadMax) {
         this.capacidadMax = capacidadMax;
@@ -69,10 +75,6 @@ public class Tanque<T extends Pez> {
 
     }
 
-    public void limpiarPez(){
-        
-    }
-
     
     /**
      * Simula el avance de un día en el tanque, actualizando el estado de los peces.
@@ -82,8 +84,18 @@ public class Tanque<T extends Pez> {
     public void nextDay(Tanque<? extends Pez> tanque, Piscifactoria piscifactoria) {
         for (T pez : peces) {
             pez.grow(tanque, piscifactoria);
+            if (pez.isVida() && pez.getEdadOptima()) {
+                PecesDatos datos = pez.getDatos();
+                int precio = datos.getMonedas();
+                Monedero.getInstance().vender(precio);
+                Stats.getStats().registrarVenta(pez.getDatos().getNombre(), pez.getDatos().getMonedas());
+                totalMonedasGanadas += precio;
+                totalPecesVendidos++;
+            }
         }
+        TransPisc.getInstance().escribirEnArchivo(totalMonedasGanadas + "Monedas ganadas por un total de "+ totalPecesVendidos );
     }
+
 
     /**
      * Elimina todos los peces.

@@ -3,6 +3,8 @@ package SistemaRegistros;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class LogPisc {
     private static LogPisc instancia;
@@ -19,9 +21,9 @@ public class LogPisc {
     }
 
     public void setNombreArchivo(String nombreArchivo) {
-        // Especifica la ruta de la carpeta donde se almacenarán los archivos de registro
-        String carpetaLogs = "logs";  // Puedes cambiar esto a "transcripciones" u otro nombre si lo deseas
-        File carpeta = new File(carpetaLogs);
+        // Especifica la carpeta donde se almacenarán los archivos de registro
+        String carpetaRegistros = "Log";
+        File carpeta = new File(carpetaRegistros);
 
         // Verifica si la carpeta existe, si no, la crea
         if (!carpeta.exists()) {
@@ -29,7 +31,7 @@ public class LogPisc {
         }
 
         // Establece el nombre del archivo con la ruta de la carpeta
-        this.nombreArchivo = carpetaLogs + File.separator + nombreArchivo + ".log";
+        this.nombreArchivo = carpetaRegistros + File.separator + nombreArchivo + ".log";
 
         // Crea el archivo si no existe
         crearArchivoSiNoExiste();
@@ -48,9 +50,17 @@ public class LogPisc {
 
     public void escribirEnArchivo(String mensaje) {
         try (FileWriter escritor = new FileWriter(nombreArchivo, true)) {
-            escritor.write(mensaje + "\n");
+            String fechaHora = obtenerFechaHoraActual();
+            String mensajeConFecha = "[" + fechaHora + "] " + mensaje;
+            escritor.write(mensajeConFecha + "\n");
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private String obtenerFechaHoraActual() {
+        SimpleDateFormat formatoFechaHora = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        Date fechaHoraActual = new Date();
+        return formatoFechaHora.format(fechaHoraActual);
     }
 }

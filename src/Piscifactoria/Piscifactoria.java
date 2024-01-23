@@ -7,6 +7,8 @@ import Monedero.Monedero;
 import Peces.IRio;
 import Peces.Pez;
 import Simulador.Simulador;
+import SistemaRegistros.LogPisc;
+import SistemaRegistros.TransPisc;
 import Stats.Stats;
 import Tanque.Tanque;
 import estadisticas.Estadisticas;
@@ -117,6 +119,7 @@ public class Piscifactoria {
         for (Tanque<? extends Pez> tanque : tanques) {
             
             tanque.nextDay(tanque, this);
+
             
         }
 
@@ -126,14 +129,20 @@ public class Piscifactoria {
      * Vende peces que son adultos y fértiles, obteniendo monedas y actualizando el monedero.
      */
     public void sellFish() {
+        int totalmon = 0;
+        int totalpez = 0;
          for ( Tanque<? extends Pez> tanque : tanques) {
             for (Pez pez : tanque.getPeces()){
                 if(pez.isVida() && pez.verificarMadurez()){
                     PecesDatos datos = pez.getDatos();
                     int precio = datos.getMonedas();
+                    totalmon += precio;
                     Monedero.getInstance().vender(precio);
+                    totalpez++;
                     System.out.println(Monedero.getInstance().getMonedas());
                     Stats.getStats().registrarVenta(pez.getDatos().getNombre(), pez.getDatos().getMonedas());
+                    TransPisc.getInstance().escribirEnArchivo("Vendidos + totalpez + peces de la piscifactoría + simulador.getNombrePiscifactoria()+ de forma manual.");
+                    LogPisc.getInstance().escribirEnArchivo("Vendidos"+ totalpez +"peces de la piscifactoría"+ simulador.getNombrePiscifactoria()+" de forma manual.");
                 }
             }
              tanque.limpiarPeces();
@@ -206,6 +215,15 @@ public class Piscifactoria {
 
             System.out.println("Se ha comprado: " + pez.getDatos().getNombre());
             Monedero.getInstance().comprar(precio);
+            if (pez.isSexo() == true) {
+                TransPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
+                LogPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
+            } else{
+                TransPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
+                LogPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
+            }
+
+
         }
     }
     public void anadirPez98(Pez pez) {
@@ -342,6 +360,14 @@ public class Piscifactoria {
             vivos+=tanque.getPecesVivos();
         }
         return vivos;
+    }
+
+    public String rioOmar() {
+        if (this instanceof IRio) {
+            return "rio";
+        } else {
+            return "mar";
+        }
     }
     
 

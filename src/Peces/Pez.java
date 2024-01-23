@@ -97,6 +97,14 @@ public abstract class Pez {
         }
     }
 
+    public boolean getEdadOptima(){
+        if (this.edad == datos.getOptimo()){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
 
     /**
      * Método que comprobar si un pez esta alimentado.
