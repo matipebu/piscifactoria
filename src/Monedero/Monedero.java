@@ -1,5 +1,7 @@
 package Monedero;
 
+import SistemaRegistros.LogPisc;
+
 public class Monedero {
     private int monedas;
     private static Monedero instance;
@@ -45,7 +47,7 @@ public class Monedero {
      */
     public void comprar(int cantidad) {
         if(cantidad>this.monedas){
-            System.out.println("No Puede realizar la compra por falta de credito");
+            LogPisc.getInstance().escribirEnArchivoErrores("No Puede realizar la compra por falta de credito");
         }else {
             this.monedas -= cantidad;
         }

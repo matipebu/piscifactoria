@@ -1,6 +1,7 @@
 package Almacen;
 
 import Monedero.Monedero;
+import SistemaRegistros.LogPisc;
 
 public class AlmacenCentral {
     protected int comida;
@@ -41,7 +42,7 @@ public class AlmacenCentral {
             comida-=cantidad;
         }else{
 
-            System.out.println("Sin comida en el Almacen");
+            LogPisc.getInstance().escribirEnArchivoErrores("Sin comida en el Almacen");
         }
     }
 

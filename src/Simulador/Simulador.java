@@ -57,6 +57,9 @@ public class Simulador {
    */
   public void init() {
     Scanner scanner = new Scanner(System.in);
+    try {
+
+      LogPisc.getInstance().crearArchivoErrores();
 
     Monedero monedero = Monedero.getInstance();
     System.out.print("Escribe el nombre de la entidad/empresa/partida: ");
@@ -96,15 +99,21 @@ public class Simulador {
 
     PiscRio inicial = new PiscRio(nombrePiscifactoria);
     piscifactorias.add(inicial);
+    } catch (Exception e) {
+      // Capturar cualquier excepción y escribir en el archivo de errores
+      LogPisc.getInstance().escribirEnArchivoErrores("Error durante la inicialización: " + e.getMessage());
+    }
   }
 
   /**
    * Opciones del usuario.
    */
   public void menu() {
-      int seleccion;
-      do {
+
+    int seleccion = 0;
+    do {
           Scanner scanner = new Scanner(System.in);
+        try {
           System.out.println("=========Menu=========");
           System.out.println("1. Estado general");
           System.out.println("2. Estado piscifactoria");
@@ -122,6 +131,12 @@ public class Simulador {
           System.out.println("14. Salir");
           System.out.print("Selecciona una opcion: ");
           seleccion = newScan.nextInt();
+        } catch (java.util.InputMismatchException e) {
+        // Captura la excepción si el usuario ingresa un valor no entero
+          LogPisc.getInstance().escribirEnArchivoErrores("Error: Se esperaba un número entero.");
+          scanner.nextLine(); // Limpiar el buffer del scanner
+          continue;
+        }
           switch (seleccion) {
               case 1:
                   this.showGeneralStatus();
@@ -550,7 +565,7 @@ public class Simulador {
             LogPisc.getInstance().escribirEnArchivo("5 de comida comprada por 5 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
           }
         } else {
-          System.out.println("No tienes suficiente espacio");
+          LogPisc.getInstance().escribirEnArchivoErrores("No tienes suficiente espacio");
         }
       } else if (seleccion == 2) {
         if (piscifactoria.getComidaMaxima() - piscifactoria.getComidaActual() >= 10) {
@@ -560,7 +575,7 @@ public class Simulador {
             TransPisc.getInstance().escribirEnArchivo("10 de comida comprada por 10 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
             LogPisc.getInstance().escribirEnArchivo("10 de comida comprada por 10 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
           }        }else{
-          System.out.println("No tienes suficiente espacio");
+          LogPisc.getInstance().escribirEnArchivoErrores("No tienes suficiente espacio");
         }
       } else if (seleccion == 3) {
         if (piscifactoria.getComidaMaxima() - piscifactoria.getComidaActual() >= 25) {
@@ -570,7 +585,7 @@ public class Simulador {
             TransPisc.getInstance().escribirEnArchivo("25 de comida comprada por 25 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
             LogPisc.getInstance().escribirEnArchivo("25 de comida comprada por 25 monedas. Se almacena en la piscifactoría "+ piscifactoria.getNombre());
           }        }else{
-          System.out.println("No tienes suficiente espacio");
+          LogPisc.getInstance().escribirEnArchivoErrores("No tienes suficiente espacio");
         }
       } else if (seleccion == 4) {
         int valorAAumentar = piscifactoria.getComidaMaxima() - piscifactoria.getComidaActual();
@@ -600,7 +615,7 @@ public class Simulador {
               LogPisc.getInstance().escribirEnArchivo("5 de comida comprada por 5 monedas. Se almacena en el almacén central.");
             }
           }else{
-            System.out.println("No tienes suficiente espacio");
+            LogPisc.getInstance().escribirEnArchivoErrores("No tienes suficiente espacio");
           }
         } else if (seleccion == 2) {
           if (AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida() >= 10) {
@@ -611,7 +626,7 @@ public class Simulador {
               LogPisc.getInstance().escribirEnArchivo("10 de comida comprada por 10 monedas. Se almacena en el almacén central.");
             }
           }else{
-            System.out.println("No tienes suficiente espacio");
+            LogPisc.getInstance().escribirEnArchivoErrores("No tienes suficiente espacio");
 
           }
         } else if (seleccion==3) {
@@ -623,7 +638,7 @@ public class Simulador {
               LogPisc.getInstance().escribirEnArchivo("20 de comida comprada por 20 monedas. Se almacena en el almacén central.");
             }
           }else{
-            System.out.println("No tienes suficiente espacio");
+            LogPisc.getInstance().escribirEnArchivoErrores("No tienes suficiente espacio");
           }
         } else if (seleccion ==4) {
           int valorAAumentar = AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida();
@@ -779,7 +794,7 @@ public class Simulador {
                     LogPisc.getInstance().escribirEnArchivo("Comprada la piscifactoría de río "+nombre+".");
                   }
                 }else {
-                  System.out.println("Dinero Insuficiente");
+                  LogPisc.getInstance().escribirEnArchivoErrores("Dinero Insuficiente");
                 }
 
                 break;
@@ -793,7 +808,7 @@ public class Simulador {
                     TransPisc.getInstance().escribirEnArchivo("Comparada la piscifactoría de mar "+nombre+" .");
                   }
                 }else {
-                  System.out.println("Dinero insuficiente");
+                  LogPisc.getInstance().escribirEnArchivoErrores("Dinero Insuficiente");
                 }
                 break;
               default:
@@ -817,7 +832,7 @@ public class Simulador {
             break;
 
           default:
-            System.out.println("Opción no válida");
+            LogPisc.getInstance().escribirEnArchivoErrores("Opción no válida");
             break;
         }
 
@@ -865,7 +880,7 @@ public class Simulador {
                 break;
 
               default:
-                System.out.println("Opción no válida");
+                LogPisc.getInstance().escribirEnArchivoErrores("Opción no válida");
                 break;
             }
             break;
@@ -888,13 +903,13 @@ public class Simulador {
             break;
 
           default:
-            System.out.println("Opción no válida");
+            LogPisc.getInstance().escribirEnArchivoErrores("Opción no válida");
             break;
         }
         break;
 
       default:
-        System.out.println("Opción no válida");
+        LogPisc.getInstance().escribirEnArchivoErrores("Opción no válida");
         break;
     }
   }

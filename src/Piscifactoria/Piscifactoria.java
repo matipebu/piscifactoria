@@ -167,7 +167,7 @@ public class Piscifactoria {
                     cantAument = 25;
                     System.out.println("Almacen de la comida de la piscifactoria "+ this.nombre + " mejorado. Su cacidad en " + cantAument + " hasta un total de " + this.capacidadMaxima); 
                 } else{
-                    System.out.println("Dinero Insuficiente");
+                    LogPisc.getInstance().escribirEnArchivoErrores("Dinero Insuficiente");
                 }
             }
         } else {
@@ -178,7 +178,7 @@ public class Piscifactoria {
                     cantAument = 100;
                     System.out.println("Almacen de la comida de la piscifactoria "+ this.nombre + " mejorado. Su cacidad en " + cantAument + " hasta un total de " + this.capacidadMaxima); 
                 } else{
-                    System.out.println("Dinero Insuficiente");
+                    LogPisc.getInstance().escribirEnArchivoErrores("Dinero Insuficiente");
                 }
             }
         }
@@ -190,6 +190,7 @@ public class Piscifactoria {
         if (tanques.get(indice).peces.isEmpty()) {
             tanques.remove(indice);
         } else {
+            LogPisc.getInstance().escribirEnArchivoErrores("El tanque tiene peces, no puede ser eliminado.");
             System.out.println("El tanque tiene peces, no puede ser eliminado.");
         }
     }
@@ -207,6 +208,8 @@ public class Piscifactoria {
         Tanque tanqueOptimo = buscarTanq(pez);
         if (tanqueOptimo == null) {
             System.out.println("No tienes un tanque disponible!");
+            LogPisc.getInstance().escribirEnArchivoErrores("No tienes un tanque disponible!");
+
             return;
         }
         int precio = pez.getDatos().getCoste();
