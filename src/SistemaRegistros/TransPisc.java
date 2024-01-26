@@ -19,19 +19,8 @@ public class TransPisc {
     }
 
     public void setNombreArchivo(String nombreArchivo) {
-        // Especifica la carpeta donde se almacenarán los archivos de transcripción
-        String carpetaTranscripciones = "transcripciones";
-        File carpeta = new File(carpetaTranscripciones);
-
-        // Verifica si la carpeta existe, si no, la crea
-        if (!carpeta.exists()) {
-            carpeta.mkdirs();
-        }
-
-        // Establece el nombre del archivo con la ruta de la carpeta
-        this.nombreArchivo = carpetaTranscripciones + File.separator + nombreArchivo + ".tr";
-
-        // Crea el archivo si no existe
+        // Código para configurar el nombre del archivo
+        this.nombreArchivo = nombreArchivo;
         crearArchivoSiNoExiste();
     }
 
@@ -47,6 +36,14 @@ public class TransPisc {
     }
 
     public void escribirEnArchivo(String mensaje) {
+        try {
+            File archivo = new File(nombreArchivo);
+            if (!archivo.exists()) {
+                archivo.createNewFile();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         try (FileWriter escritor = new FileWriter(nombreArchivo, true)) {
             escritor.write(mensaje + "\n");
         } catch (IOException e) {
