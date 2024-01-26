@@ -24,6 +24,8 @@ public class Piscifactoria {
     protected String nombre;
     protected Simulador simulador;
     protected String tipo;
+
+
     public ArrayList<Tanque<? extends Pez>> tanques;
     
      /**
@@ -375,7 +377,10 @@ public class Piscifactoria {
             return "mar";
         }
     }
-    
+
+    public void setTanques(ArrayList<Tanque<? extends Pez>> tanques) {
+        this.tanques = tanques;
+    }
 
 
 }

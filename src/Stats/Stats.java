@@ -18,7 +18,7 @@ public class Stats {
                                                   AlmacenPropiedades.CABALLA.getNombre(),
                                                   AlmacenPropiedades.BESUGO.getNombre(),
                                                   AlmacenPropiedades.ROBALO.getNombre(),
-                                                  AlmacenPropiedades.LUBINA_RAYADA.getNombre(),
+                                                  AlmacenPropiedades.ARENQUE_ATLANTICO.getNombre(),
                                                   AlmacenPropiedades.LUBINA_EUROPEA.getNombre(),
                                                   AlmacenPropiedades.SALMON_ATLANTICO.getNombre()};
     private static Estadisticas stats = new Estadisticas(pecesImplementados);

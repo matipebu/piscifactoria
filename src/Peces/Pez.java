@@ -20,6 +20,9 @@ public abstract class Pez {
     protected PecesDatos datos;
 
 
+    protected boolean maduro;
+
+
 
     protected int ciclo;
     
@@ -34,26 +37,26 @@ public abstract class Pez {
      * @param sexo El sexo del pez (true --> macho, false --> hembra).
      * @param datos Los datos del pez en la libreria.
      */
-    public Pez (boolean sexo,PecesDatos datos) {
+    public Pez(boolean sexo, PecesDatos datos, boolean maduro) {
         this.edad = 0;
-        this.vida=true;
-
+        this.vida = true;
         this.sexo = sexo;
         this.datos = datos;
-        
+        this.maduro = maduro;
     }
 
     /**
      * Constructor de la clase Pez.
      *
-     * @param datos Los datos del pez en la libreria.
+     * @param datos  Los datos del pez en la librería.
+     * @param maduro Indica si el pez es maduro o no.
      */
-    public Pez (PecesDatos datos) {
+    public Pez(PecesDatos datos, boolean maduro) {
         this.edad = 0;
         this.sexo = false;
-        this.vida=true;
+        this.vida = true;
         this.datos = datos;
-
+        this.maduro = maduro;
     }
      /**
      * Muestra todos los datos del pez.
@@ -266,4 +269,12 @@ public abstract class Pez {
     public void setCiclo(int ciclo) {
         this.ciclo = ciclo;
     }
+    public boolean isMaduro() {
+        return maduro;
+    }
+
+    public void setMaduro(boolean maduro) {
+        this.maduro = maduro;
+    }
+
 }

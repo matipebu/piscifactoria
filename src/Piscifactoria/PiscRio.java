@@ -5,6 +5,8 @@ import Peces.IRio;
 import Peces.Pez;
 import Tanque.Tanque;
 
+import java.util.ArrayList;
+
 public class PiscRio extends Piscifactoria implements IRio {
     public PiscRio(String nombre) {
         super(nombre);
@@ -14,5 +16,15 @@ public class PiscRio extends Piscifactoria implements IRio {
         Tanque tanque = new Tanque<Pez>("Primer Tanque", capacidadMaxima);
         this.tanques.add(tanque);
     }
+    public PiscRio(String nombrePiscifactoria, int comidaGeneralPiscifactoria, int capacidadPiscifactoria) {
+        super(nombrePiscifactoria);
+        this.comidaActual = comidaGeneralPiscifactoria;
+        this.comidaMaxima = comidaGeneralPiscifactoria;
+        this.capacidadMaxima = capacidadPiscifactoria;
+
+    }
+
+
+
 
 }

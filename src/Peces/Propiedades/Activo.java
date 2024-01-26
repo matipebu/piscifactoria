@@ -10,11 +10,11 @@ import propiedades.PecesDatos;
 public class Activo extends Pez {
     public Activo(boolean sexo, PecesDatos datos) {
         
-        super(sexo, datos);
+        super(datos, sexo);
         // TODO Auto-generated constructor stub
     }
     public Activo(PecesDatos datos) {
-        super(false, datos);
+        super(datos, false);
         // TODO Auto-generated constructor stub
     }
     protected boolean alimentado;

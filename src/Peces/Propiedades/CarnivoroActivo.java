@@ -11,11 +11,11 @@ public class CarnivoroActivo extends Pez{
   
 
     public CarnivoroActivo(boolean sexo, PecesDatos datos) {
-        super(sexo, datos);
+        super(datos, sexo);
         //TODO Auto-generated constructor stub
     }
     public CarnivoroActivo(PecesDatos datos) {
-        super(false, datos);
+        super(datos, false);
         //TODO Auto-generated constructor stub
     }
  /**

@@ -12,11 +12,11 @@ import propiedades.PecesDatos;
 public class Filtrador extends Pez {
     
     public Filtrador(boolean sexo, PecesDatos datos) {
-        super(sexo, datos);
+        super(datos, sexo);
         //TODO Auto-generated constructor stub
     }
     public Filtrador(PecesDatos datos) {
-        super(false, datos);
+        super(datos, false);
         //TODO Auto-generated constructor stub
     }
 

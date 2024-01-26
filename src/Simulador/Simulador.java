@@ -1,8 +1,6 @@
 package Simulador;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
@@ -23,10 +21,8 @@ import SistemaRegistros.LogPisc;
 import SistemaRegistros.TransPisc;
 import Stats.Stats;
 import Tanque.Tanque;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
+import com.google.gson.*;
+import com.google.gson.stream.JsonReader;
 import estadisticas.Estadisticas;
 import propiedades.AlmacenPropiedades;
 // Por hacer
@@ -72,6 +68,18 @@ public class Simulador {
   public void init() {
     Scanner scanner = new Scanner(System.in);
     try {
+      File savesDirectory = new File("saves");
+
+      // Verificar si hay archivos en la carpeta "saves"
+      if (savesDirectory.exists() && savesDirectory.listFiles().length > 0) {
+        File[] files = savesDirectory.listFiles();
+
+        // Iterar sobre la lista de archivos y pasar cada nombre como parámetro a la función load
+        for (File file : files) {
+          String fileName = file.getName();
+          load(fileName);
+        }
+      } else {
       LogPisc.getInstance().crearArchivoErrores();
 
       Monedero monedero = Monedero.getInstance();
@@ -94,11 +102,11 @@ public class Simulador {
       TransPisc.getInstance().escribirEnArchivo("- Lenguado Europeo");
       TransPisc.getInstance().escribirEnArchivo("- Caballa");
       TransPisc.getInstance().escribirEnArchivo("- Robalo");
-      TransPisc.getInstance().escribirEnArchivo("- Lubina Europea");
+      TransPisc.getInstance().escribirEnArchivo("- Arenque del Atlantico");
       TransPisc.getInstance().escribirEnArchivo("- Besugo");
       TransPisc.getInstance().escribirEnArchivo("-------------------------------------");
       TransPisc.getInstance().escribirEnArchivo("Dobles: ");
-      TransPisc.getInstance().escribirEnArchivo("- Lubina rallada");
+      TransPisc.getInstance().escribirEnArchivo("- Lubina Europea");
       TransPisc.getInstance().escribirEnArchivo("- Salmon atlantico");
       TransPisc.getInstance().escribirEnArchivo("====================================");
 
@@ -112,7 +120,6 @@ public class Simulador {
 
       PiscRio inicial = new PiscRio(nombrePiscifactoria);
       piscifactorias.add(inicial);
-      File savesDirectory = new File("saves");
       if (!savesDirectory.exists()) {
         savesDirectory.mkdirs();
       }
@@ -125,6 +132,7 @@ public class Simulador {
         LogPisc.getInstance().escribirEnArchivo("Se ha creado el archivo de la partida: " + nombreArchivo);
       }
       guardar();
+      }
     } catch (Exception e) {
       // Capturar cualquier excepción y escribir en el archivo de errores
       LogPisc.getInstance().escribirEnArchivoErrores("Error durante la inicialización: " + e.getMessage());
@@ -280,7 +288,7 @@ public class Simulador {
       System.out.println("6.Lenguado Europeo");
       System.out.println("7.Caballa");
       System.out.println("8.Robalo");
-      System.out.println("9.Lubina Rayada");
+      System.out.println("9.Arenque del Atlantico");
       System.out.println("10.Besugo");
     }
     System.out.println("11.Lubina Europea");
@@ -313,13 +321,13 @@ public class Simulador {
       case 8:
         return new Robalo();
       case 9:
-        return new LubinaEu();
+        return new LubinaRa();
 
       case 10:
         return new Besugo();
 
       case 11:
-        return new LubinaRa();
+        return new LubinaEu();
 
       case 12:
         return new SalmonAt();
@@ -347,10 +355,10 @@ public class Simulador {
       System.out.println("6.Lenguado Europeo");
       System.out.println("7.Caballa");
       System.out.println("8.Robalo");
-      System.out.println("9.Lubina Europea");
+      System.out.println("9.Arenque del Atlántico");
       System.out.println("10.Besugo");
     }
-    System.out.println("11.Lubina Rayada");
+    System.out.println("11.Lubina Europea");
     System.out.println("12. Salmon atlantico");
 
     if(pisc instanceof IRio){
@@ -517,7 +525,7 @@ public class Simulador {
     System.out.println("6.Lenguado Europeo");
     System.out.println("7.Caballa");
     System.out.println("8.Robalo");
-    System.out.println("9.Lubimna Rayada");
+    System.out.println("9.Arenque del Atlántico");
     System.out.println("10.Lubina Europea");
     System.out.println("11. Salmon atlantico");
     System.out.println("12.Besugo");
@@ -1349,7 +1357,7 @@ public class Simulador {
     pecesImplementados.add(AlmacenPropiedades.LUBINA_EUROPEA.getNombre());
     pecesImplementados.add(AlmacenPropiedades.BESUGO.getNombre());
 
-    pecesImplementados.add(AlmacenPropiedades.LUBINA_RAYADA.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.ARENQUE_ATLANTICO.getNombre());
     pecesImplementados.add(AlmacenPropiedades.SALMON_ATLANTICO.getNombre());
 
     estructuraJson.add("implementados", pecesImplementados);
@@ -1473,4 +1481,141 @@ public class Simulador {
       e.printStackTrace();
     }    LogPisc.getInstance().escribirEnArchivo("Sistema guardado.");
   }
+  public void load(String partida) {
+    JsonReader reader = null;
+    JsonObject jsonObject = null;
+    File file = new File("saves/" + partida);
+    try {
+      reader = new JsonReader(new BufferedReader(new FileReader(file)));
+      jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
+      String empresa = jsonObject.getAsJsonPrimitive("empresa").getAsString();
+      int dia = jsonObject.getAsJsonPrimitive("dia").getAsInt();
+      int monedas = jsonObject.getAsJsonPrimitive("monedas").getAsInt();
+      String orca = jsonObject.getAsJsonPrimitive("orca").getAsString();
+      this.nombreEmpresa = empresa;
+      this.dias = dia;
+      Monedero.getInstance().setMonedas(monedas);
+      Estadisticas stats = new Estadisticas(Stats.getPecesImplementados(), orca);
+      // Extraer datos del objeto "edificios"
+      JsonObject edificiosObjeto = jsonObject.getAsJsonObject("edificios");
+      JsonObject almacenObjeto = edificiosObjeto.getAsJsonObject("almacen");
+      boolean almacenDisponible = almacenObjeto.getAsJsonPrimitive("disponible").getAsBoolean();
+      int almacenCapacidad = almacenObjeto.getAsJsonPrimitive("capacidad").getAsInt();
+      int almacenComidaGeneral = almacenObjeto.getAsJsonObject("comida").getAsJsonPrimitive("general")
+              .getAsInt();
+      if (almacenDisponible) {
+        AlmacenCentral.getInstance().setComidaMax(almacenCapacidad);
+        AlmacenCentral.getInstance().setComida(almacenComidaGeneral);
+      }
+      // Extraer datos del array "piscifactorias"
+      JsonArray piscifactoriasArray = jsonObject.getAsJsonArray("piscifactorias");
+
+      for (int i = 0; i < piscifactoriasArray.size(); i++) {
+        JsonObject piscifactoriaObjeto = piscifactoriasArray.get(i).getAsJsonObject();
+        String nombrePiscifactoria = piscifactoriaObjeto.getAsJsonPrimitive("nombre").getAsString();
+        int tipoPiscifactoria = piscifactoriaObjeto.getAsJsonPrimitive("tipo").getAsInt();
+        int capacidadPiscifactoria = piscifactoriaObjeto.getAsJsonPrimitive("capacidad").getAsInt();
+        int comidaGeneralPiscifactoria = piscifactoriaObjeto.getAsJsonObject("comida")
+                .getAsJsonPrimitive("general").getAsInt();
+        Piscifactoria piscAux;
+        if (tipoPiscifactoria == 0) {
+          piscAux = new PiscRio(nombrePiscifactoria, comidaGeneralPiscifactoria, capacidadPiscifactoria);
+        } else {
+          piscAux = new PiscMar(nombrePiscifactoria, comidaGeneralPiscifactoria, capacidadPiscifactoria);
+        }
+        // Extraer datos del array "tanques"
+        JsonArray tanquesArray = piscifactoriaObjeto.getAsJsonArray("tanques");
+        ArrayList<Tanque<? extends Pez>> tanquesAux = new ArrayList<>();
+        for (int idx = 0; idx < tanquesArray.size(); idx++) {
+          JsonObject tanqueObjeto = tanquesArray.get(idx).getAsJsonObject();
+          int numTanque = tanqueObjeto.getAsJsonPrimitive("num").getAsInt();
+          String nombrePez = tanqueObjeto.getAsJsonPrimitive("pez").getAsString();
+          Tanque tanqueAux;
+          if (tipoPiscifactoria == 0) {
+            tanqueAux = new Tanque("Tanque" + idx, 25);
+          } else {
+            tanqueAux = new Tanque("Tanque" + idx, 100);
+          }
+          // Extraer datos del array "peces"
+          JsonArray peces = tanqueObjeto.getAsJsonArray("peces");
+          if (peces != null) {
+            for (int k = 0; k < peces.size(); k++) {
+              JsonObject pezObjeto = peces.get(k).getAsJsonObject();
+              int edadPez = pezObjeto.getAsJsonPrimitive("edad").getAsInt();
+              boolean sexo = pezObjeto.getAsJsonPrimitive("sexo").getAsBoolean();
+              boolean vivo = pezObjeto.getAsJsonPrimitive("vivo").getAsBoolean();
+              boolean maduro = pezObjeto.getAsJsonPrimitive("maduro").getAsBoolean();
+              boolean fertil = pezObjeto.getAsJsonPrimitive("fertil").getAsBoolean();
+              int ciclo = pezObjeto.getAsJsonPrimitive("ciclo").getAsInt();
+              boolean alimentado = pezObjeto.getAsJsonPrimitive("alimentado").getAsBoolean();
+              Pez pez = null;
+              switch (nombrePez) {
+                case "Salmón atlántico":
+                  pez = new SalmonAt();
+                  break;
+                case "Corvina":
+                  pez = new Corvina();
+                  break;
+                case "Besugo":
+                  pez = new Besugo();
+                  break;
+                case "Caballa":
+                  pez = new Caballa();
+                  break;
+                case "Lenguado europeo":
+                  pez = new LenguadoEu();
+                  ;
+                  break;
+                case "Arenque del Atlantico":
+                  pez = new LubinaRa();
+                  break;
+                case "Róbalo":
+                  pez = new Robalo();
+                  break;
+                case "Lubina europea":
+                  pez = new LubinaEu();
+                  break;
+                case "Lucio del norte":
+                  pez = new LucioNor();
+                  break;
+                case "Pejerrey ":
+                  pez = new Pejerrey();
+                  break;
+                case "Salmón chinook":
+                  pez = new SalmonCh();
+                  break;
+                case "Tilapia del Nilo":
+                  pez = new TilapiaNi();
+                  break;
+              }
+              if (pez != null) {
+                pez.setMaduro(maduro);
+                pez.setEdad(edadPez);
+                pez.setVida(vivo);
+                pez.setFertilidad(fertil);
+                pez.setCiclo(ciclo);
+                pez.setAlimentado(alimentado);
+                tanqueAux.getPeces().add(pez);
+              }
+
+            }
+          }
+          tanquesAux.add(tanqueAux);
+        }
+        piscAux.setTanques(tanquesAux);
+        piscifactorias.add(piscAux);
+      }
+      LogPisc.getInstance().escribirEnArchivo("Sistema guardado.");
+    } catch (FileNotFoundException ex) {
+      LogPisc.getInstance().escribirEnArchivo("Error al leer el JSON de guardado\n");
+
+    } finally {
+      try {
+        reader.close();
+      } catch (IOException e) {
+        LogPisc.getInstance().escribirEnArchivoErrores("Error al cerrar el reader de JSON\n");
+      }
+    }
+  }
+
 }

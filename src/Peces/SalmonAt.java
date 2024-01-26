@@ -9,7 +9,6 @@ public class SalmonAt extends Carnivoro implements IMar, IRio{
 
     public SalmonAt() {
         super(AlmacenPropiedades.SALMON_ATLANTICO);
-        //TODO Auto-generated constructor stub
     }
 
 public static void showIctio(){
