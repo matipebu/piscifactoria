@@ -1,6 +1,7 @@
 package Piscifactoria;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import Monedero.Monedero;
@@ -57,7 +58,9 @@ public class Piscifactoria {
         System.out.println("Fértiles: fértiles / vivos");
         System.out.println("Almacén de comida: " + this.getComidaActual()+ "/" + this.getComidaMaxima());
     }
-
+    public List<Tanque<? extends Pez>> getTanques() {
+        return tanques;
+    }
     /**
      * Muestra un menú de la información de cada tanque.
      */
@@ -141,8 +144,8 @@ public class Piscifactoria {
                     totalpez++;
                     System.out.println(Monedero.getInstance().getMonedas());
                     Stats.getStats().registrarVenta(pez.getDatos().getNombre(), pez.getDatos().getMonedas());
-                    TransPisc.getInstance().escribirEnArchivo("Vendidos + totalpez + peces de la piscifactoría + simulador.getNombrePiscifactoria()+ de forma manual.");
-                    LogPisc.getInstance().escribirEnArchivo("Vendidos"+ totalpez +"peces de la piscifactoría"+ simulador.getNombrePiscifactoria()+" de forma manual.");
+                    TransPisc.getInstance().escribirEnArchivo("Vendidos + totalpez + peces de la piscifactoría de forma manual.");
+                    LogPisc.getInstance().escribirEnArchivo("Vendidos"+ totalpez +"peces de la piscifactoría de forma manual.");
                 }
             }
              tanque.limpiarPeces();
@@ -219,11 +222,11 @@ public class Piscifactoria {
             System.out.println("Se ha comprado: " + pez.getDatos().getNombre());
             Monedero.getInstance().comprar(precio);
             if (pez.isSexo() == true) {
-                TransPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
-                LogPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
+                TransPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría");
+                LogPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría");
             } else{
-                TransPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
-                LogPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría"+ simulador.getNombrePiscifactoria());
+                TransPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría");
+                LogPisc.getInstance().escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría");
             }
 
 
