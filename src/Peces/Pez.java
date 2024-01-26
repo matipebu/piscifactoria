@@ -10,6 +10,7 @@ import propiedades.PecesDatos;
 
 public abstract class Pez {
 
+
     protected int edad = 0;
     protected boolean sexo;
 
@@ -17,6 +18,9 @@ public abstract class Pez {
     protected boolean vida;
     protected boolean alimentado;
     protected PecesDatos datos;
+
+
+
     protected int ciclo;
     
     /** Método abstracto para que los subclases implementen la lógica de alimentación.
@@ -247,6 +251,19 @@ public abstract class Pez {
     public void setDatos(PecesDatos datos) {
         this.datos = datos;
     }
-  
-    
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public void setEdad(int edad) {
+        this.edad = edad;
+    }
+    public int getCiclo() {
+        return ciclo;
+    }
+
+    public void setCiclo(int ciclo) {
+        this.ciclo = ciclo;
+    }
 }

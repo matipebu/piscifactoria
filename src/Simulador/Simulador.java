@@ -1,26 +1,38 @@
 package Simulador;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
+
+
 import Almacen.AlmacenCentral;
+import Helper.InputHelper;
 import Monedero.Monedero;
 import Peces.*;
 import Piscifactoria.PiscRio;
 import Piscifactoria.PiscMar;
 
 import Piscifactoria.Piscifactoria;
+import Rewards.Crear;
+import Rewards.Eliminar;
 import SistemaRegistros.LogPisc;
 import SistemaRegistros.TransPisc;
 import Stats.Stats;
 import Tanque.Tanque;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import estadisticas.Estadisticas;
+import propiedades.AlmacenPropiedades;
 // Por hacer
 // Almacen Central
 // Reproducirse
-// Compra p.
-// Estados
+
 // Javadoc : Atributos, Clases
 
 public class Simulador {
@@ -36,6 +48,7 @@ public class Simulador {
   private ArrayList<Piscifactoria> piscifactorias = new ArrayList<Piscifactoria>();
   public ArrayList<Tanque<? extends Pez>> tanques;
   public ArrayList<Pez> peces = new ArrayList<Pez>();
+  public ArrayList<Pez> listaPeces = new ArrayList<Pez>();
   public Scanner newScan = new Scanner(System.in);
 
   public Simulador(int dias) {
@@ -51,6 +64,7 @@ public class Simulador {
 
   }
 
+
   /**
    * Inicializa el simulador y permite al usuario ingresar el nombre de la empresa
    * y la primera piscifactoría.
@@ -58,47 +72,59 @@ public class Simulador {
   public void init() {
     Scanner scanner = new Scanner(System.in);
     try {
-
       LogPisc.getInstance().crearArchivoErrores();
 
-    Monedero monedero = Monedero.getInstance();
-    System.out.print("Escribe el nombre de la entidad/empresa/partida: ");
-    this.nombreEmpresa = scanner.nextLine();
-    LogPisc.getInstance().setNombreArchivo(this.nombreEmpresa);
-    TransPisc.getInstance().setNombreArchivo(this.nombreEmpresa);
-    TransPisc.getInstance().escribirEnArchivo("Inicio de la simulación" + this.nombreEmpresa+" : ");
-    TransPisc.getInstance().escribirEnArchivo("==================Dinero==================");
-    TransPisc.getInstance().escribirEnArchivo("Dinero : "+monedero.getMonedas()+ "monedas");
-    TransPisc.getInstance().escribirEnArchivo("==================Peces==================");
-    TransPisc.getInstance().escribirEnArchivo("Río : ");
-    TransPisc.getInstance().escribirEnArchivo("- Tilapia del nilo");
-    TransPisc.getInstance().escribirEnArchivo("- Lucio del norte");
-    TransPisc.getInstance().escribirEnArchivo("- Corvina");
-    TransPisc.getInstance().escribirEnArchivo("- Salmon Chinook");
-    TransPisc.getInstance().escribirEnArchivo("- Pejerrey");
-    TransPisc.getInstance().escribirEnArchivo("-------------------------------------");
-    TransPisc.getInstance().escribirEnArchivo("Mar : ");
-    TransPisc.getInstance().escribirEnArchivo("- Lenguado Europeo");
-    TransPisc.getInstance().escribirEnArchivo("- Caballa");
-    TransPisc.getInstance().escribirEnArchivo("- Robalo");
-    TransPisc.getInstance().escribirEnArchivo("- Lubina Europea");
-    TransPisc.getInstance().escribirEnArchivo("- Besugo");
-    TransPisc.getInstance().escribirEnArchivo("-------------------------------------");
-    TransPisc.getInstance().escribirEnArchivo("Dobles: ");
-    TransPisc.getInstance().escribirEnArchivo("- Lubina rallada");
-    TransPisc.getInstance().escribirEnArchivo("- Salmon atlantico");
-    TransPisc.getInstance().escribirEnArchivo("====================================");
+      Monedero monedero = Monedero.getInstance();
+      System.out.print("Escribe el nombre de la entidad/empresa/partida: ");
+      this.nombreEmpresa = scanner.nextLine();
+      LogPisc.getInstance().setNombreArchivo(this.nombreEmpresa);
+      TransPisc.getInstance().setNombreArchivo(this.nombreEmpresa);
+      TransPisc.getInstance().escribirEnArchivo("Inicio de la simulación" + this.nombreEmpresa+" : ");
+      TransPisc.getInstance().escribirEnArchivo("==================Dinero==================");
+      TransPisc.getInstance().escribirEnArchivo("Dinero : "+monedero.getMonedas()+ "monedas");
+      TransPisc.getInstance().escribirEnArchivo("==================Peces==================");
+      TransPisc.getInstance().escribirEnArchivo("Río : ");
+      TransPisc.getInstance().escribirEnArchivo("- Tilapia del nilo");
+      TransPisc.getInstance().escribirEnArchivo("- Lucio del norte");
+      TransPisc.getInstance().escribirEnArchivo("- Corvina");
+      TransPisc.getInstance().escribirEnArchivo("- Salmon Chinook");
+      TransPisc.getInstance().escribirEnArchivo("- Pejerrey");
+      TransPisc.getInstance().escribirEnArchivo("-------------------------------------");
+      TransPisc.getInstance().escribirEnArchivo("Mar : ");
+      TransPisc.getInstance().escribirEnArchivo("- Lenguado Europeo");
+      TransPisc.getInstance().escribirEnArchivo("- Caballa");
+      TransPisc.getInstance().escribirEnArchivo("- Robalo");
+      TransPisc.getInstance().escribirEnArchivo("- Lubina Europea");
+      TransPisc.getInstance().escribirEnArchivo("- Besugo");
+      TransPisc.getInstance().escribirEnArchivo("-------------------------------------");
+      TransPisc.getInstance().escribirEnArchivo("Dobles: ");
+      TransPisc.getInstance().escribirEnArchivo("- Lubina rallada");
+      TransPisc.getInstance().escribirEnArchivo("- Salmon atlantico");
+      TransPisc.getInstance().escribirEnArchivo("====================================");
 
 
 
-    System.out.print("Por favor, ingrese el nombre de la piscifactoría:");
-    String nombrePiscifactoria = scanner.nextLine();
-    TransPisc.getInstance().escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
-    LogPisc.getInstance().escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
+      System.out.print("Por favor, ingrese el nombre de la piscifactoría:");
+      String nombrePiscifactoria = scanner.nextLine();
+      TransPisc.getInstance().escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
+      LogPisc.getInstance().escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
 
 
-    PiscRio inicial = new PiscRio(nombrePiscifactoria);
-    piscifactorias.add(inicial);
+      PiscRio inicial = new PiscRio(nombrePiscifactoria);
+      piscifactorias.add(inicial);
+      File savesDirectory = new File("saves");
+      if (!savesDirectory.exists()) {
+        savesDirectory.mkdirs();
+      }
+
+      // Crear archivo con el nombre de la partida en formato JSON
+      String nombreArchivo = "saves/" + this.nombreEmpresa + ".save";
+      File partidaFile = new File(nombreArchivo);
+      if (!partidaFile.exists()) {
+        partidaFile.createNewFile();
+        LogPisc.getInstance().escribirEnArchivo("Se ha creado el archivo de la partida: " + nombreArchivo);
+      }
+      guardar();
     } catch (Exception e) {
       // Capturar cualquier excepción y escribir en el archivo de errores
       LogPisc.getInstance().escribirEnArchivoErrores("Error durante la inicialización: " + e.getMessage());
@@ -127,8 +153,9 @@ public class Simulador {
           System.out.println("10. Limpiar tanques");
           System.out.println("11. Vaciar tanque");
           System.out.println("12. Mejorar");
-          System.out.println("13. Pasar varios dias");
-          System.out.println("14. Salir");
+          System.out.println("13. Reclamar");
+          System.out.println("14. Pasar varios dias");
+          System.out.println("15. Salir");
           System.out.print("Selecciona una opcion: ");
           seleccion = newScan.nextInt();
         } catch (java.util.InputMismatchException e) {
@@ -174,7 +201,10 @@ public class Simulador {
               case 12:
                   this.upgrade();
                   break;
-              case 13:
+            case 13:
+                  existencia();
+                  break;
+              case 14:
                 System.out.print("Cuantos dias avance:");
                 int valor = newScan.nextInt();
                 for (int i = 0; i <= valor; i++) {
@@ -182,9 +212,31 @@ public class Simulador {
 
                 }
                   break;
-              case 14:
+              case 15:
                 this.saveAndExit();
                 break;
+            case 97:
+              Crear.addAlmacen("A");
+              Crear.addAlmacen("B");
+              Crear.addAlmacen("C");
+              Crear.addAlmacen("D");
+              Crear.darComida(1);
+              Crear.darComida(2);
+              Crear.darComida(3);
+              Crear.darComida(4);
+              Crear.darComida(5);
+              Crear.darMonedas(1);
+              Crear.darMonedas(2);
+              Crear.darMonedas(3);
+              Crear.darMonedas(4);
+              Crear.darMonedas(5);
+              Crear.addPisci("A", "m");
+              Crear.addPisci("B", "m");
+              Crear.addPisci("A", "r");
+              Crear.addPisci("B", "r");
+              Crear.addTanque("m");
+              Crear.addTanque("r");
+              break;
               case 98:
                     addFish98();
                   break;
@@ -535,6 +587,7 @@ public class Simulador {
       }
       TransPisc.getInstance().escribirEnArchivo("Peces actuales," + rio + "de rio "+ mar +" de mar");
     }
+    guardar();
     this.dias++;
     TransPisc.getInstance().escribirEnArchivo("-----------------------------");
     TransPisc.getInstance().escribirEnArchivo(">>>Inicio del dia "+ dias);
@@ -932,9 +985,492 @@ public class Simulador {
     this.nombrePiscifactoria = nombrePiscifactoria;
   }
   public void saveAndExit() {
+    guardar();
     LogPisc.getInstance().escribirEnArchivo("Cierre de la partida");
     System.out.println("Partida cerrada");
     System.exit(0);
   }
+  public void existencia() {
 
+    boolean[] recompensas = new boolean[20];
+
+    recompensas[0] = new File("recompensas/almacen_a.xml").exists();
+    recompensas[1] = new File("recompensas/almacen_b.xml").exists();
+    recompensas[2] = new File("recompensas/almacen_c.xml").exists();
+    recompensas[3] = new File("recompensas/almacen_d.xml").exists();
+    recompensas[4] = new File("recompensas/comida_1.xml").exists();
+    recompensas[5] = new File("recompensas/comida_2.xml").exists();
+    recompensas[6] = new File("recompensas/comida_3.xml").exists();
+    recompensas[7] = new File("recompensas/comida_4.xml").exists();
+    recompensas[8] = new File("recompensas/comida_5.xml").exists();
+    recompensas[9] = new File("recompensas/monedas_1.xml").exists();
+    recompensas[10] = new File("recompensas/monedas_2.xml").exists();
+    recompensas[11] = new File("recompensas/monedas_3.xml").exists();
+    recompensas[12] = new File("recompensas/monedas_4.xml").exists();
+    recompensas[13] = new File("recompensas/monedas_5.xml").exists();
+    recompensas[14] = new File("recompensas/pisci_m_a.xml").exists();
+    recompensas[15] = new File("recompensas/pisci_m_b.xml").exists();
+    recompensas[16] = new File("recompensas/pisci_r_a.xml").exists();
+    recompensas[17] = new File("recompensas/pisci_r_b.xml").exists();
+    recompensas[18] = new File("recompensas/tanque_m.xml").exists();
+    recompensas[19] = new File("recompensas/tanque_r.xml").exists();
+
+    mostrar(recompensas);
+
+  }
+
+  public void mostrar(boolean[] recompensas) {
+
+    String almacenA = "x";
+    String almacenB = "x";
+    String almacenC = "x";
+    String almacenD = "x";
+
+    String PiscMA = "x";
+    String PiscMB = "x";
+
+    String PiscRA = "x";
+    String PiscRB = "x";
+
+    almacenA = (recompensas[0]) ? "A" : almacenA;
+    almacenB = (recompensas[1]) ? "B" : almacenB;
+    almacenC = (recompensas[2]) ? "C" : almacenC;
+    almacenD = (recompensas[3]) ? "D" : almacenD;
+
+    PiscMA = (recompensas[14]) ? "A" : PiscMA;
+    PiscMB = (recompensas[15]) ? "B" : PiscMB;
+
+    PiscRA = (recompensas[16]) ? "A" : PiscRA;
+    PiscRB = (recompensas[17]) ? "B" : PiscRB;
+
+    if (almacenA.contains("x") || almacenB.contains("x") || almacenC.contains("x") || almacenD.contains("x")) {
+      System.out.println("Faltan partes de almacén central: " + almacenA + almacenB + almacenC + almacenD);
+    } else {
+      System.out.println("1. Reclamar almacén " + almacenA + almacenB + almacenC + almacenD + ":");
+    }
+    System.out.print((recompensas[4]) ? "2. Reclamar comida I\n" : "");
+    System.out.print((recompensas[5]) ? "3. Reclamar comida II\n" : "");
+    System.out.print((recompensas[6]) ? "4. Reclamar comida III\n" : "");
+    System.out.print((recompensas[7]) ? "5. Reclamar comida IV\n" : "");
+    System.out.print((recompensas[8]) ? "6. Reclamar comida V\n" : "");
+    System.out.print((recompensas[9]) ? "7. Reclamar monedas I\n" : "");
+    System.out.print((recompensas[10]) ? "8. Reclamar monedas II\n" : "");
+    System.out.print((recompensas[11]) ? "9. Reclamar monedas III\n" : "");
+    System.out.print((recompensas[12]) ? "10. Reclamar monedas IV\n" : "");
+    System.out.print((recompensas[13]) ? "11. Reclamar monedas V" : "");
+    if (PiscMA.contains("x") || PiscMB.contains("x")) {
+      System.out.println("Faltan partes de la piscifactoría marina: " + PiscMA + PiscMB);
+    } else {
+      System.out.println("12. Reclamar piscifactoría de mar " + PiscMA + PiscMB + ":");
+    }
+    if (PiscRA.contains("x") || PiscRB.contains("x")) {
+      System.out.print("Faltan partes de la piscifactoria fluvial: " + PiscRA + PiscRB);
+    } else {
+      System.out.println("13. Reclamar piscifactoría de río " + PiscRA + PiscRB + ":");
+    }
+    System.out.print((recompensas[18]) ? "14. Reclamar tanque de mar" : "");
+    System.out.print((recompensas[19]) ? "15. Reclamar tanque de río" : "");
+    System.out.println("\n 0. Salir");
+
+    seleccionarOpcion(recompensas);
+
+  }
+  public PiscRio selectPiscRio() {
+    selectPisc();
+    PiscRio pisc = null;
+    int eleccion = InputHelper.inputOption(1, this.piscifactorias.size());
+    pisc = (PiscRio) this.piscifactorias.get(eleccion - 1);
+    return pisc;
+  }
+
+  public PiscMar selectPiscMar() {
+    selectPisc();
+    PiscMar pisc = null;
+    int eleccion = InputHelper.inputOption(1, piscifactorias.size());
+    pisc = (PiscMar) piscifactorias.get(eleccion - 1);
+    return pisc;
+  }
+
+
+
+  public void seleccionarOpcion(boolean[] recompensas) {
+
+    boolean control = true;
+    int opcion;
+
+    do {
+      System.out.print("Selecciona una opción: ");
+      opcion = InputHelper.inputOption(0, 15);
+
+      switch (opcion) {
+        case 1:
+          if (Eliminar.obtenerDatos("recompensas/almacen_a.xml") >= 1 && Eliminar.obtenerDatos("recompensas/almacen_b.xml") >= 1 && Eliminar.obtenerDatos("recompensas/almacen_c.xml") >= 1 && Eliminar.obtenerDatos("recompensas/almacen_d.xml") >= 1) {
+            System.out.println("Reclamando almacén...");
+            if (AlmacenCentral.getInstance() == null) {
+              Eliminar.dismnuirRecompensas("recompensas/almacen_a.xml");
+              Eliminar.dismnuirRecompensas("recompensas/almacen_b.xml");
+              Eliminar.dismnuirRecompensas("recompensas/almacen_c.xml");
+              Eliminar.dismnuirRecompensas("recompensas/almacen_d.xml");
+              Eliminar.obtenerDatos("recompensas/almacen_a.xml");
+              if (Eliminar.obtenerDatos("recompensas/almacen_a.xml") < 1) {
+                Eliminar.borrarXML("recompensas/almacen_a.xml");
+              }
+              if (Eliminar.obtenerDatos("recompensas/almacen_b.xml") < 1) {
+                Eliminar.borrarXML("recompensas/almacen_b.xml");
+              }
+              if (Eliminar.obtenerDatos("recompensas/almacen_c.xml") < 1) {
+                Eliminar.borrarXML("recompensas/almacen_c.xml");
+              }
+              if (Eliminar.obtenerDatos("recompensas/almacen_d.xml") < 1) {
+                Eliminar.borrarXML("recompensas/almacen_d.xml");
+              }
+            } else {
+              System.out.println("Ya tienes el almacén central");
+            }
+          }
+          control = false;
+          break;
+        case 2:
+          if (Eliminar.obtenerDatos("recompensas/comida_1.xml") >= 1) {
+            System.out.println("Reclamando comida I...");
+            int restante1 = AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida();
+            if (restante1 < 50) {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + restante1));
+            } else {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + 50));
+            }
+            Eliminar.dismnuirRecompensas("recompensas/comida_1.xml");
+            if (Eliminar.obtenerDatos("recompensas/comida_1.xml") < 1) {
+              Eliminar.borrarXML("recompensas/comida_1.xml");
+            }
+          }
+          control = false;
+          break;
+        case 3:
+          if (Eliminar.obtenerDatos("recompensas/comida_2.xml") >= 1) {
+            System.out.println("Reclamando comida II...");
+            int restante2 = AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida();
+            if (restante2 < 100) {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + restante2));
+            } else {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + 100));
+            }
+            Eliminar.dismnuirRecompensas("recompensas/comida_2.xml");
+            if (Eliminar.obtenerDatos("recompensas/comida_2.xml") < 1) {
+              Eliminar.borrarXML("recompensas/comida_2.xml");
+            }
+          }
+          control = false;
+          break;
+        case 4:
+          if (Eliminar.obtenerDatos("recompensas/comida_3.xml") >= 1) {
+            System.out.println("Reclamando comida III...");
+            int restante2 = AlmacenCentral.getInstance().getComidaMax() -  AlmacenCentral.getInstance().getComida();
+            if (restante2 < 100) {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + restante2));
+            } else {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + 250));
+            }
+            Eliminar.dismnuirRecompensas("recompensas/comida_3.xml");
+            if (Eliminar.obtenerDatos("recompensas/comida_3.xml") < 1) {
+              Eliminar.borrarXML("recompensas/comida_3.xml");
+            }
+          }
+          control = false;
+          break;
+        case 5:
+          if (Eliminar.obtenerDatos("recompensas/comida_4.xml") >= 1) {
+            System.out.println("Reclamando comida IV...");
+            int restante2 = AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida();
+            if (restante2 < 100) {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + restante2));
+            } else {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + 500));
+            }
+            Eliminar.dismnuirRecompensas("recompensas/comida_4.xml");
+            if (Eliminar.obtenerDatos("recompensas/comida_4.xml") < 1) {
+              Eliminar.borrarXML("recompensas/comida_4.xml");
+            }
+          }
+          control = false;
+          break;
+        case 6:
+          if (Eliminar.obtenerDatos("recompensas/comida_5.xml") >= 1) {
+            System.out.println("Reclamando comida V...");
+            int restante2 = AlmacenCentral.getInstance().getComidaMax() - AlmacenCentral.getInstance().getComida();
+            if (restante2 < 100) {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + restante2));
+            } else {
+              AlmacenCentral.getInstance().setComida((AlmacenCentral.getInstance().getComida() + 1000));
+            }
+            Eliminar.dismnuirRecompensas("recompensas/comida_5.xml");
+            if (Eliminar.obtenerDatos("recompensas/comida_5.xml") < 1) {
+              Eliminar.borrarXML("recompensas/comida_5.xml");
+            }
+          }
+          control = false;
+          break;
+        case 7:
+          if (Eliminar.obtenerDatos("recompensas/monedas_1.xml") >= 1) {
+            System.out.println("Reclamando monedas I...");
+            Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas() +100);
+          }
+          Eliminar.dismnuirRecompensas("recompensas/monedas_1.xml");
+          if (Eliminar.obtenerDatos("recompensas/monedas_1.xml") < 1) {
+            Eliminar.borrarXML("recompensas/monedas_1.xml");
+          }
+          control = false;
+          break;
+        case 8:
+          if (Eliminar.obtenerDatos("recompensas/monedas_2.xml") >= 1) {
+            System.out.println("Reclamando monedas II...");
+            Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas() +300);
+          }
+          Eliminar.dismnuirRecompensas("recompensas/monedas_2.xml");
+          if (Eliminar.obtenerDatos("recompensas/monedas_2.xml") < 1) {
+            Eliminar.borrarXML("recompensas/monedas_2.xml");
+          }
+          control = false;
+          break;
+        case 9:
+          if (Eliminar.obtenerDatos("recompensas/monedas_3.xml") >= 1) {
+            System.out.println("Reclamando monedas III...");
+            Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas() +500);
+          }
+          Eliminar.dismnuirRecompensas("recompensas/monedas_3.xml");
+          if (Eliminar.obtenerDatos("recompensas/monedas_3.xml") < 1) {
+            Eliminar.borrarXML("recompensas/monedas_3.xml");
+          }
+          control = false;
+          break;
+        case 10:
+          if (Eliminar.obtenerDatos("recompensas/monedas_4.xml") >= 1) {
+            System.out.println("Reclamando monedas IV...");
+            Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas() +750);
+          }
+          Eliminar.dismnuirRecompensas("recompensas/monedas_4.xml");
+          if (Eliminar.obtenerDatos("recompensas/monedas_4.xml") < 1) {
+            Eliminar.borrarXML("recompensas/monedas_4.xml");
+          }
+          control = false;
+          break;
+        case 11:
+          if (Eliminar.obtenerDatos("recompensas/monedas_5.xml") >= 1) {
+            System.out.println("Reclamando monedas V...");
+            Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas() +1000);
+          }
+          Eliminar.dismnuirRecompensas("recompensas/monedas_5.xml");
+          if (Eliminar.obtenerDatos("recompensas/monedas_5.xml") < 1) {
+            Eliminar.borrarXML("recompensas/monedas_5.xml");
+          }
+          control = false;
+          break;
+        case 12:
+          if (Eliminar.obtenerDatos("recompensas/pisci_m_a.xml") >= 1 && Eliminar.obtenerDatos("recompensas/pisci_m_b.xml") >= 1) {
+            System.out.println("Reclamando piscifactoría de mar...");
+            System.out.print("Nombre de la Piscifactoria: ");
+            String nombrePiscMar = InputHelper.inputOption();
+            piscifactorias.add(new PiscMar(nombrePiscMar));
+          }
+          Eliminar.dismnuirRecompensas("recompensas/pisci_m_a.xml");
+          Eliminar.dismnuirRecompensas("recompensas/pisci_m_b.xml");
+          if (Eliminar.obtenerDatos("recompensas/pisci_m_a.xml") < 1) {
+            Eliminar.borrarXML("recompensas/pisci_m_a.xml");
+          }
+          if (Eliminar.obtenerDatos("recompensas/pisci_m_b.xml") < 1) {
+            Eliminar.borrarXML("recompensas/pisci_m_b.xml");
+          }
+          control = false;
+          break;
+        case 13:
+          if (Eliminar.obtenerDatos("recompensas/pisci_r_a.xml") >= 1 && Eliminar.obtenerDatos("recompensas/pisci_r_b.xml") >= 1) {
+            System.out.println("Reclamando piscifactoría de río...");
+            System.out.print("Nombre de la Piscifactoria: ");
+            String nombrePiscMar = InputHelper.inputOption();
+            piscifactorias.add(new PiscMar(nombrePiscMar));
+          }
+          Eliminar.dismnuirRecompensas("recompensas/pisci_r_a.xml");
+          Eliminar.dismnuirRecompensas("recompensas/pisci_r_b.xml");
+          if (Eliminar.obtenerDatos("recompensas/pisci_r_a.xml") < 1) {
+            Eliminar.borrarXML("recompensas/pisci_r_a.xml");
+          }
+          if (Eliminar.obtenerDatos("recompensas/pisci_r_b.xml") < 1) {
+            Eliminar.borrarXML("recompensas/pisci_r_b.xml");
+          }
+          control = false;
+          break;
+        case 14:
+          if (Eliminar.obtenerDatos("recompensas/tanque_m.xml") >= 1) {
+            System.out.println("Reclamando tanque de mar...");
+
+            PiscMar eleccionMarina = selectPiscMar();
+            if (eleccionMarina.getCantTanques() < 10) {
+              eleccionMarina.addTank(100);
+            }
+          }
+          Eliminar.dismnuirRecompensas("recompensas/tanque_m.xml");
+          if (Eliminar.obtenerDatos("recompensas/tanque_m.xml") < 1) {
+            Eliminar.borrarXML("recompensas/tanque_m.xml");
+          }
+          control = false;
+          break;
+        case 15:
+          if (Eliminar.obtenerDatos("recompensas/tanque_r.xml") >= 1) {
+            System.out.println("Reclamando tanque de río...");
+
+            PiscRio eleccionMarina = selectPiscRio();
+            if (eleccionMarina.getCantTanques() < 10) {
+              eleccionMarina.addTank(25);
+            }
+          }
+          Eliminar.dismnuirRecompensas("recompensas/tanque_r.xml");
+          if (Eliminar.obtenerDatos("recompensas/tanque_r.xml") < 1) {
+            Eliminar.borrarXML("recompensas/tanque_r.xml");
+          }
+          control = false;
+          break;
+        default:
+          System.out.println("Selecciona una opción válida :(");
+      }
+    } while(control);
+  }
+  public void guardar() {
+    JsonObject estructuraJson = new JsonObject();
+    JsonArray pecesImplementados = new JsonArray();
+    pecesImplementados.add(AlmacenPropiedades.TILAPIA_NILO.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.LUCIO_NORTE.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.CORVINA.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.SALMON_CHINOOK.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.PEJERREY.getNombre());
+
+    pecesImplementados.add(AlmacenPropiedades.LENGUADO_EUROPEO.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.CABALLA.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.ROBALO.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.LUBINA_EUROPEA.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.BESUGO.getNombre());
+
+    pecesImplementados.add(AlmacenPropiedades.LUBINA_RAYADA.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.SALMON_ATLANTICO.getNombre());
+
+    estructuraJson.add("implementados", pecesImplementados);
+    // Añadir campos al objeto JSON
+    estructuraJson.addProperty("empresa", nombreEmpresa);
+    estructuraJson.addProperty("dia", dias);
+    estructuraJson.addProperty("monedas", Monedero.getInstance().getMonedas());
+    estructuraJson.addProperty("orca", Stats.getStats().exportarDatos(Stats.getPecesImplementados()));
+
+    // Añadir el objeto "edificios"
+    JsonObject edificiosObjeto = new JsonObject();
+    JsonObject almacenObjeto = new JsonObject();
+    JsonObject comidaObjeto = new JsonObject();
+    if (AlmacenCentral.getInstance() != null) {
+      almacenObjeto.addProperty("disponible", true);
+      almacenObjeto.addProperty("capacidad", AlmacenCentral.getInstance().getComidaMax());
+      comidaObjeto.addProperty("general", AlmacenCentral.getInstance().getComida());;
+    } else {
+      almacenObjeto.addProperty("disponible", false);
+      almacenObjeto.addProperty("capacidad", 200);
+      comidaObjeto.addProperty("general", 0);
+    }
+    almacenObjeto.add("comida", comidaObjeto);
+    edificiosObjeto.add("almacen", almacenObjeto);
+    estructuraJson.add("edificios", edificiosObjeto);
+
+    // Añadir el array "piscifactorias"
+    JsonArray piscifactoriasArray = new JsonArray();
+    for (Piscifactoria pisc : piscifactorias) {
+      JsonObject piscifactoriaObjeto = new JsonObject();
+      piscifactoriaObjeto.addProperty("nombre", pisc.getNombre());
+      if (pisc instanceof IRio) {
+        piscifactoriaObjeto.addProperty("tipo", 0);
+      } else {
+        piscifactoriaObjeto.addProperty("tipo", 1);
+      }
+      piscifactoriaObjeto.addProperty("capacidad", pisc.getComidaMaxima());
+      JsonObject comidaPiscifactoriaObjeto = new JsonObject();
+      comidaPiscifactoriaObjeto.addProperty("general", pisc.getComidaActual());
+      piscifactoriaObjeto.add("comida", comidaPiscifactoriaObjeto);
+
+      // Añadir el array "tanques" dentro de "piscifactorias"
+      JsonArray tanquesArray = new JsonArray();
+     for (Tanque<? extends Pez> tanque: pisc.getTanques()) {
+        JsonObject tanqueObjeto = new JsonObject();
+        if (!tanque.getPeces().isEmpty()) {
+          tanqueObjeto.addProperty("pez", tanque.getPeces().get(0).getDatos().getNombre());
+          tanqueObjeto.addProperty("num", tanque.getPeces().size());
+          JsonObject datosObjeto = new JsonObject();
+          datosObjeto.addProperty("vivos", tanque.getPecesVivos());
+          datosObjeto.addProperty("maduros", tanque.getPecesMaduros());
+          datosObjeto.addProperty("fertiles", tanque.getPecesFertiles());
+          tanqueObjeto.add("datos", datosObjeto);
+
+          // Añadir el array "peces" dentro de "tanques"
+          JsonArray pecesArray = new JsonArray();
+          for (Pez pez : tanque.getPeces()) {
+            JsonObject pezObjeto = new JsonObject();
+            pezObjeto.addProperty("edad", pez.getEdad());
+            if (pez.isSexo()) {
+              pezObjeto.addProperty("sexo", true);
+            } else {
+              pezObjeto.addProperty("sexo", false);
+            }
+            if (pez.isVida()) {
+              pezObjeto.addProperty("vivo", true);
+            } else {
+              pezObjeto.addProperty("vivo", false);
+            }
+            if (pez.verificarMadurez()) {
+              pezObjeto.addProperty("maduro", true);
+            } else {
+              pezObjeto.addProperty("maduro", false);
+            }
+            if (pez.isFertilidad()) {
+              pezObjeto.addProperty("fertil", true);
+            } else {
+              pezObjeto.addProperty("fertil", false);
+            }
+            pezObjeto.addProperty("ciclo", pez.getCiclo());
+            if (pez.isAlimentado()) {
+              pezObjeto.addProperty("alimentado", true);
+            } else {
+              pezObjeto.addProperty("alimentado", false);
+            }
+            pecesArray.add(pezObjeto);
+          }
+          tanqueObjeto.add("peces", pecesArray);
+        } else {
+          tanqueObjeto.addProperty("pez", "");
+          tanqueObjeto.addProperty("num", 0);
+          JsonObject datosObjeto = new JsonObject();
+          datosObjeto.addProperty("vivos", 0);
+          datosObjeto.addProperty("maduros", 0);
+          datosObjeto.addProperty("fertiles", 0);
+          tanqueObjeto.add("datos", datosObjeto);
+
+        }
+        tanquesArray.add(tanqueObjeto);
+      }
+      piscifactoriaObjeto.add("tanques", tanquesArray);
+      piscifactoriasArray.add(piscifactoriaObjeto);
+    }
+
+    estructuraJson.add("piscifactorias", piscifactoriasArray);
+    Gson gson = new GsonBuilder().setPrettyPrinting().create();
+    String json = gson.toJson(estructuraJson);
+    String nombreArchivo = "saves" + File.separator + this.nombreEmpresa + ".save";
+
+// Crear un objeto File con la ruta del archivo
+    File archivo = new File(nombreArchivo);
+
+    try (FileWriter writer = new FileWriter(archivo)) {
+      // Escribir el JSON en el archivo
+      writer.write(json);
+
+      // Log para indicar que el sistema ha sido guardado
+      LogPisc.getInstance().escribirEnArchivo("Sistema guardado en: " + nombreArchivo);
+    } catch (IOException e) {
+      // Manejar la excepción en caso de error al escribir en el archivo
+      e.printStackTrace();
+    }    LogPisc.getInstance().escribirEnArchivo("Sistema guardado.");
+  }
 }

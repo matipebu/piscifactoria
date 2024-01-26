@@ -23,7 +23,7 @@ public class LogPisc {
     }
 
     public void setNombreArchivo(String nombreArchivo) {
-        // Especifica la carpeta donde se almacenarán los archivos de registro
+
         String carpetaRegistros = "Log";
         File carpeta = new File(carpetaRegistros);
 
