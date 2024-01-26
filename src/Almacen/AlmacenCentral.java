@@ -1,6 +1,7 @@
 package Almacen;
 
 import Monedero.Monedero;
+import Simulador.Simulador;
 import SistemaRegistros.LogPisc;
 
 public class AlmacenCentral {
@@ -42,7 +43,7 @@ public class AlmacenCentral {
             comida-=cantidad;
         }else{
 
-            LogPisc.getInstance().escribirEnArchivoErrores("Sin comida en el Almacen");
+            Simulador.logPisc.escribirEnArchivoErrores("Sin comida en el Almacen");
         }
     }
 

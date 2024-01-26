@@ -43,19 +43,11 @@ public class Simulador {
   }
 
   public static void main(String[] args) {
-    logPisc = LogPisc.getInstance();
-    transPisc = TransPisc.getInstance();
 
-    if (logPisc != null && transPisc != null) {
-      logPisc.setNombreArchivo("log");
-      transPisc.setNombreArchivo("transcripcion");
       Simulador simulador = new Simulador();
       simulador.init();
       simulador.menu();
-    } else {
-      System.err.println("Error: LogPisc is null");
-      System.err.println("Error: TransPisc is null");
-    }
+
   }
 
   /**
@@ -66,86 +58,99 @@ public class Simulador {
 
   private void init() {
     try {
+
       File savesDirectory = new File("saves");
 
       // Verificar si hay archivos en la carpeta "saves"
       if (savesDirectory.exists() && savesDirectory.listFiles().length > 0) {
         File[] files = savesDirectory.listFiles();
         System.out.println("--------------Partidas disponibles-------------");
-
-        for (int i = 1; i < files.length; i++) {
-          System.out.println((i + 1) + ". " + files[i].getName());
+        System.out.println("0. Nueva Partida");
+        for (int ind = 0; ind < files.length; ind++) {
+          System.out.println((ind+1)+"." + files[ind].getName());
         }
         System.out.print("Escribe el número del archivo que quieres cargar: ");
-        int opcion = scanner.nextInt();
-
-        // Verificar si la opción es válida
-        if (opcion >= 0 && opcion <= files.length) {
-          String fileName = files[opcion - 1].getName();
-          System.out.println("Cargando Partida ....");
-          load(fileName);
-          menu();
-        } else {
-          System.out.println("Opción no válida. Saliendo...");
+        String opcionita = scanner.nextLine();
+        int opcion=Integer.parseInt(opcionita);
+          if (opcion >= 1 && opcion <= files.length) {
+            String fileName = files[opcion - 1].getName();
+            System.out.println("Cargando Partida ....");
+            load(fileName);
+            menu();
+          } else {
+            crearGame();
         }
+
+
       } else {
-        logPisc.crearArchivoErrores();
-
-        Monedero monedero = Monedero.getInstance();
-        System.out.print("Escribe el nombre de la entidad/empresa/partida: ");
-        this.nombreEmpresa = scanner.nextLine();
-        logPisc.setNombreArchivo(this.nombreEmpresa);
-        transPisc.setNombreArchivo(this.nombreEmpresa);
-        transPisc.escribirEnArchivo("Inicio de la simulación" + this.nombreEmpresa+" : ");
-        transPisc.escribirEnArchivo("==================Dinero==================");
-        transPisc.escribirEnArchivo("Dinero : "+monedero.getMonedas()+ "monedas");
-        transPisc.escribirEnArchivo("==================Peces==================");
-        transPisc.escribirEnArchivo("Río : ");
-        transPisc.escribirEnArchivo("- Tilapia del nilo");
-        transPisc.escribirEnArchivo("- Lucio del norte");
-        transPisc.escribirEnArchivo("- Corvina");
-        transPisc.escribirEnArchivo("- Salmon Chinook");
-        transPisc.escribirEnArchivo("- Pejerrey");
-        transPisc.escribirEnArchivo("-------------------------------------");
-        transPisc.escribirEnArchivo("Mar : ");
-        transPisc.escribirEnArchivo("- Lenguado Europeo");
-        transPisc.escribirEnArchivo("- Caballa");
-        transPisc.escribirEnArchivo("- Robalo");
-        transPisc.escribirEnArchivo("- Arenque del Atlantico");
-        transPisc.escribirEnArchivo("- Besugo");
-        transPisc.escribirEnArchivo("-------------------------------------");
-        transPisc.escribirEnArchivo("Dobles: ");
-        transPisc.escribirEnArchivo("- Lubina Europea");
-        transPisc.escribirEnArchivo("- Salmon atlantico");
-        transPisc.escribirEnArchivo("====================================");
-
-
-
-        System.out.print("Por favor, ingrese el nombre de la piscifactoría:");
-        String nombrePiscifactoria = scanner.nextLine();
-        transPisc.escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
-        logPisc.escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
-
-
-        PiscRio inicial = new PiscRio(nombrePiscifactoria);
-        piscifactorias.add(inicial);
-        if (!savesDirectory.exists()) {
-          savesDirectory.mkdirs();
-        }
-
-        // Crear archivo con el nombre de la partida en formato JSON
-        String nombreArchivo = "saves/" + this.nombreEmpresa + ".save";
-        File partidaFile = new File(nombreArchivo);
-        if (!partidaFile.exists()) {
-          partidaFile.createNewFile();
-          logPisc.escribirEnArchivo("Se ha creado el archivo de la partida: " + nombreArchivo);
-        }
-        guardar();
+        crearGame();
       }
     } catch (Exception e) {
       // Capturar cualquier excepción y escribir en el archivo de errores
       logPisc.escribirEnArchivoErrores("Error durante la inicialización: " + e.getMessage());
     }
+  }
+
+  public  void  crearGame() {
+    try{
+      File savesDirectory = new File("saves");
+      logPisc.crearArchivoErrores();
+
+      Monedero monedero = Monedero.getInstance();
+      System.out.print("Escribe el nombre de la entidad/empresa/partida: ");
+      String nombre = scanner.nextLine();
+      this.nombreEmpresa=nombre;
+      transPisc = TransPisc.getInstance(nombre);
+      logPisc = LogPisc.getInstance(nombre);
+      transPisc.escribirEnArchivo("Inicio de la simulación" + nombre+" : ");
+      transPisc.escribirEnArchivo("==================Dinero==================");
+      transPisc.escribirEnArchivo("Dinero : "+monedero.getMonedas()+ "monedas");
+      transPisc.escribirEnArchivo("==================Peces==================");
+      transPisc.escribirEnArchivo("Río : ");
+      transPisc.escribirEnArchivo("- Tilapia del nilo");
+      transPisc.escribirEnArchivo("- Lucio del norte");
+      transPisc.escribirEnArchivo("- Corvina");
+      transPisc.escribirEnArchivo("- Salmon Chinook");
+      transPisc.escribirEnArchivo("- Pejerrey");
+      transPisc.escribirEnArchivo("-------------------------------------");
+      transPisc.escribirEnArchivo("Mar : ");
+      transPisc.escribirEnArchivo("- Lenguado Europeo");
+      transPisc.escribirEnArchivo("- Caballa");
+      transPisc.escribirEnArchivo("- Robalo");
+      transPisc.escribirEnArchivo("- Arenque del Atlantico");
+      transPisc.escribirEnArchivo("- Besugo");
+      transPisc.escribirEnArchivo("-------------------------------------");
+      transPisc.escribirEnArchivo("Dobles: ");
+      transPisc.escribirEnArchivo("- Lubina Europea");
+      transPisc.escribirEnArchivo("- Salmon atlantico");
+      transPisc.escribirEnArchivo("====================================");
+
+
+
+      System.out.print("Por favor, ingrese el nombre de la piscifactoría:");
+      String nombrePiscifactoria = scanner.nextLine();
+      transPisc.escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
+      logPisc.escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
+
+
+      PiscRio inicial = new PiscRio(nombrePiscifactoria);
+      piscifactorias.add(inicial);
+      if (!savesDirectory.exists()) {
+        savesDirectory.mkdirs();
+      }
+
+      // Crear archivo con el nombre de la partida en formato JSON
+      String nombreArchivo = "saves/" + this.nombreEmpresa + ".save";
+      File partidaFile = new File(nombreArchivo);
+      if (!partidaFile.exists()) {
+        partidaFile.createNewFile();
+        logPisc.escribirEnArchivo("Se ha creado el archivo de la partida: " + nombreArchivo);
+      }
+      guardar();
+    } catch (IOException e){
+      System.out.println("Excecion");
+    }
+
   }
 
   /**
@@ -1499,6 +1504,8 @@ public class Simulador {
       reader = new JsonReader(new BufferedReader(new FileReader(file)));
       jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
       String empresa = jsonObject.getAsJsonPrimitive("empresa").getAsString();
+      transPisc = TransPisc.getInstance(empresa);
+      logPisc = LogPisc.getInstance(empresa);
       int dia = jsonObject.getAsJsonPrimitive("dia").getAsInt();
       int monedas = jsonObject.getAsJsonPrimitive("monedas").getAsInt();
       String orca = jsonObject.getAsJsonPrimitive("orca").getAsString();

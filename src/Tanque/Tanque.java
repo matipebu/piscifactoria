@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import Monedero.Monedero;
 import Peces.Pez;
 import Piscifactoria.Piscifactoria;
+import Simulador.Simulador;
 import SistemaRegistros.TransPisc;
 import Stats.Stats;
 import propiedades.PecesDatos;
@@ -93,7 +94,7 @@ public class Tanque<T extends Pez> {
                 totalPecesVendidos++;
             }
         }
-        TransPisc.getInstance().escribirEnArchivo(totalMonedasGanadas + "Monedas ganadas por un total de "+ totalPecesVendidos );
+        Simulador.transPisc.escribirEnArchivo(totalMonedasGanadas + "Monedas ganadas por un total de "+ totalPecesVendidos );
     }
 
 

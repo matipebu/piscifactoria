@@ -1,5 +1,6 @@
 package Rewards;
 
+import Simulador.Simulador;
 import SistemaRegistros.LogPisc;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -69,7 +70,7 @@ public class Crear {
             transformer.transform(source, result);
 
         } catch (Exception e) {
-            LogPisc.getInstance().escribirEnArchivoErrores("Fallo al crear recompensa almacen");
+            Simulador.logPisc.escribirEnArchivoErrores("Fallo al crear recompensa almacen");
         }
     }
 
@@ -133,7 +134,7 @@ public class Crear {
             transformer.transform(source, result);
 
         } catch (Exception e) {
-            LogPisc.getInstance().escribirEnArchivoErrores("Fallo al crear recompensa comida");
+            Simulador.logPisc.escribirEnArchivoErrores("Fallo al crear recompensa comida");
         }
     }
 
@@ -202,7 +203,7 @@ public class Crear {
             transformer.transform(source, result);
 
         } catch (Exception e) {
-            LogPisc.getInstance().escribirEnArchivoErrores("Fallo al crear recompensa monedas");
+            Simulador.logPisc.escribirEnArchivoErrores("Fallo al crear recompensa monedas");
         }
     }
 
@@ -271,7 +272,7 @@ public class Crear {
             transformer.transform(source, result);
 
         } catch (Exception e) {
-            LogPisc.getInstance().escribirEnArchivoErrores("Fallo al recompensa piscifactoria");
+            Simulador.logPisc.escribirEnArchivoErrores("Fallo al recompensa piscifactoria");
         }
     }
 
@@ -340,7 +341,7 @@ public class Crear {
             transformer.transform(source, result);
 
         } catch (Exception e) {
-            LogPisc.getInstance().escribirEnArchivoErrores("Fallo al crear recompensa tanque");
+            Simulador.logPisc.escribirEnArchivoErrores("Fallo al crear recompensa tanque");
         }
     }
 
@@ -381,7 +382,7 @@ public class Crear {
                 return Integer.parseInt(quantityValue);
             }
         } catch (Exception e) {
-            LogPisc.getInstance().escribirEnArchivoErrores("Fallo  de recompensa");
+            Simulador.logPisc.escribirEnArchivoErrores("Fallo  de recompensa");
         }
 
         return 1; // Valor predeterminado si hay un error

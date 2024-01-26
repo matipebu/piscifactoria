@@ -1,5 +1,6 @@
 package Monedero;
 
+import Simulador.Simulador;
 import SistemaRegistros.LogPisc;
 
 public class Monedero {
@@ -47,7 +48,7 @@ public class Monedero {
      */
     public void comprar(int cantidad) {
         if(cantidad>this.monedas){
-            LogPisc.getInstance().escribirEnArchivoErrores("No Puede realizar la compra por falta de credito");
+            Simulador.logPisc.escribirEnArchivoErrores("No Puede realizar la compra por falta de credito");
         }else {
             this.monedas -= cantidad;
         }

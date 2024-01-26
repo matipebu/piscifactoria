@@ -1,5 +1,6 @@
 package SistemaRegistros;
 
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -9,67 +10,67 @@ import java.util.Date;
 public class LogPisc {
     private static LogPisc instancia;
     private String nombreArchivo;
-    private String nombreArchivoError;
+    private static String nombreArchivoError;
+    private BufferedWriter streamTrans = null;
+    private LogPisc(String nombre)  {
+        try {
+            File ficherito = crearArchivoSiNoExiste(nombre);
+            if(ficherito!=null){
+                streamTrans = new BufferedWriter(new FileWriter(ficherito, true));
+            }
+        } catch (IOException e){
 
+        }
 
-    private LogPisc() {
     }
 
-    public static LogPisc getInstance() {
+    public static LogPisc getInstance(String nome) {
         if (instancia == null) {
-            instancia = new LogPisc();
+            instancia = new LogPisc(nome);
         }
         return instancia;
     }
 
-    public void setNombreArchivo(String nombreArchivo) {
 
-        String carpetaRegistros = "Log";
-        File carpeta = new File(carpetaRegistros);
-
-        // Verifica si la carpeta existe, si no, la crea
-        if (!carpeta.exists()) {
-            carpeta.mkdirs();
-        }
-
-        // Establece el nombre del archivo con la ruta de la carpeta
-        this.nombreArchivo = carpetaRegistros + File.separator + nombreArchivo + ".log";
-
-        // Crea el archivo si no existe
-        crearArchivoSiNoExiste();
-    }
-
-    private void crearArchivoSiNoExiste() {
+    private File crearArchivoSiNoExiste(String nombre) {
+        File savesDirectory = new File("Log");
+        File archivo=null;
         try {
-            File archivo = new File(nombreArchivo);
+            savesDirectory.mkdir();
+            archivo = new File("Log/" +  nombre + ".log");
             if (!archivo.exists()) {
                 archivo.createNewFile();
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+        return archivo;
+
     }
 
     public void escribirEnArchivo(String mensaje) {
-        try (FileWriter escritor = new FileWriter(nombreArchivo, true)) {
-            String fechaHora = obtenerFechaHoraActual();
-            String mensajeConFecha = "[" + fechaHora + "] " + mensaje;
-            escritor.write(mensajeConFecha + "\n");
+        try {
+            if(streamTrans!= null){
+                streamTrans.write(mensaje);
+                streamTrans.flush();
+            }
+
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
 
-    private String obtenerFechaHoraActual() {
+
+    }
+    private static String obtenerFechaHoraActual() {
         SimpleDateFormat formatoFechaHora = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         Date fechaHoraActual = new Date();
         return formatoFechaHora.format(fechaHoraActual);
     }
-    public void crearArchivoErrores() {
+    public static void crearArchivoErrores() {
         String nombreArchivoErrores = "0_errors";
-        this.nombreArchivoError = "Log" + File.separator + nombreArchivoErrores + ".log";
+        nombreArchivoError = "Log" + File.separator + nombreArchivoErrores + ".log";
 
-        File archivoErrores = new File(this.nombreArchivoError);
+        File archivoErrores = new File(nombreArchivoError);
 
         try {
             if (archivoErrores.createNewFile()) {
@@ -81,7 +82,7 @@ public class LogPisc {
             System.err.println("Error al crear el archivo de errores: " + e.getMessage());
         }
     }
-    public void escribirEnArchivoErrores(String mensaje) {
+    public static void escribirEnArchivoErrores(String mensaje) {
         crearArchivoErrores(); // Asegúrate de que el archivo de errores esté creado
 
         try (FileWriter escritor = new FileWriter(nombreArchivoError, true)) {
