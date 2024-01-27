@@ -3,10 +3,25 @@ package Monedero;
 import Simulador.Simulador;
 import SistemaRegistros.LogPisc;
 
+/**
+ * Clase que representa el monedero del juego, encargado de gestionar las monedas.
+ */
 public class Monedero {
+
+    /**
+     * Cantidad actual de monedas en el monedero.
+     */
     private int monedas;
+
+    /**
+     * Instancia única del Monedero (patrón Singleton).
+     */
     private static Monedero instance;
 
+    /**
+     * Constructor privado de la clase Monedero.
+     * Inicializa la cantidad inicial de monedas.
+     */
     private Monedero() {
         this.monedas = 100;
     }

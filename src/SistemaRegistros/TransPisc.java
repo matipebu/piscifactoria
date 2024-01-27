@@ -5,10 +5,27 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
+
+/**
+ * La clase TransPisc proporciona funcionalidades para la gestión de archivos de transcripciones.
+ */
 public class TransPisc {
+    /**
+     * Instancia única de la clase TransPisc.
+     */
     private static TransPisc instancia;
-    private String nombreArchivo;
+
+    /**
+     * Flujo de escritura para el archivo de transcripciones.
+     */
     private BufferedWriter streamTrans = null;
+
+
+    /**
+     * Constructor privado para la clase TransPisc.
+     *
+     * @param nombre Nombre del archivo de transcripciones.
+     */
     private TransPisc(String nombre)  {
         try {
             File ficherito = crearArchivoSiNoExiste(nombre);
@@ -21,6 +38,12 @@ public class TransPisc {
 
     }
 
+    /**
+     * Obtiene una instancia única de la clase TransPisc.
+     *
+     * @param nome Nombre del archivo de transcripciones.
+     * @return Instancia única de la clase TransPisc.
+     */
     public static TransPisc getInstance(String nome) {
         if (instancia == null) {
             instancia = new TransPisc(nome);
@@ -28,7 +51,12 @@ public class TransPisc {
         return instancia;
     }
 
-
+    /**
+     * Crea un archivo de transcripciones si no existe.
+     *
+     * @param nombre Nombre del archivo de transcripciones.
+     * @return Referencia al archivo creado o existente.
+     */
     private File crearArchivoSiNoExiste(String nombre) {
         File savesDirectory = new File("trascripciones");
         File archivo=null;
@@ -45,6 +73,11 @@ public class TransPisc {
 
     }
 
+    /**
+     * Escribe un mensaje en el archivo de transcripciones.
+     *
+     * @param mensaje Mensaje a escribir en el archivo.
+     */
     public void escribirEnArchivo(String mensaje) {
         try {
            if(streamTrans!= null){

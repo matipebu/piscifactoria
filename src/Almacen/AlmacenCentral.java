@@ -5,12 +5,25 @@ import Simulador.Simulador;
 import SistemaRegistros.LogPisc;
 
 public class AlmacenCentral {
+    /**
+     * Cantidad actual de comida en el almacén.
+     */
     protected int comida;
+
+    /**
+     * Capacidad máxima de comida que puede almacenar el almacén.
+     */
     protected int comidaMax;
 
+    /**
+     * Instancia única del AlmacenCentral (patrón Singleton).
+     */
     private static AlmacenCentral instance;
 
-
+    /**
+     * Constructor privado de la clase AlmacenCentral.
+     * Inicializa la cantidad de comida y su capacidad máxima.
+     */
     public AlmacenCentral() {
         this.comida = 200;
         this.comidaMax= 200;
@@ -26,7 +39,10 @@ public class AlmacenCentral {
         return instance;   
 
     }
-    
+
+    /**
+     * Mejora el almacén central aumentando su capacidad máxima y descontando monedas.
+     */
     public void upgradeAlmacen(){
         if (!(100>Monedero.getInstance().getMonedas())){
             Monedero.getInstance().comprar(100);
@@ -64,10 +80,17 @@ public class AlmacenCentral {
     public void setComida(int comida) {
         this.comida = comida;
     }
-    
+
+    /**
+     * Obtiene la cantidad de comida máxima.
+     */
      public int getComidaMax() {
         return comidaMax;
     }
+
+    /**
+     * Establece la cantidad de comida máxima.
+     */
     public void setComidaMax(int comidaMax) {
         this.comidaMax = comidaMax;
     }

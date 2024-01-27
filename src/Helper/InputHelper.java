@@ -76,8 +76,13 @@ public final class InputHelper {
 
         return sc.nextLine();
     }
+
+    public static int inputIntOption() {
+
+        return sc.nextInt();
+    }
     /**
-     * Solicita al usuario una opciÃ³n numÃ©rica dentro de un rango mÃ¡s las aÃ±adidas
+     * Solicita al usuario una opción numÃ©rica dentro de un rango mÃ¡s las aÃ±adidas
      * @param min La opciÃ³n mÃ­nima.
      * @param max La opciÃ³n mÃ¡xima.
      * @param extra Los valores aÃ±adidos.

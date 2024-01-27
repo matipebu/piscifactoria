@@ -8,24 +8,46 @@ import Monedero.Monedero;
 import Peces.IRio;
 import Peces.Pez;
 import Simulador.Simulador;
-import SistemaRegistros.LogPisc;
-import SistemaRegistros.TransPisc;
 import Stats.Stats;
 import Tanque.Tanque;
-import estadisticas.Estadisticas;
 import propiedades.PecesDatos;
 
+/**
+ * La clase piscifactoría representa el lugar en el que se crían y cuidan los peces. Hay de dos tipos,
+ * de río y de mar, las cuales solo pueden albergar especies de dichos lugares.
+ */
 public class Piscifactoria {
+    /**
+     * Cantidad actual de comida en la piscifactoria.
+     */
     protected int comidaActual;
+
+    /**
+     * Escáner utilizado para la entrada de datos.
+     */
     public Scanner newScan = new Scanner(System.in);
+
+    /**
+     * Cantidad máxima de comida que puede almacenar la piscifactoria.
+     */
     protected int comidaMaxima;
-   
+    /**
+     * Capacidad máxima total de tanques en la piscifactoria.
+     */
     protected int capacidadMaxima;
+    /**
+     * Nombre de la piscifactoria.
+     */
     protected String nombre;
-    protected Simulador simulador;
+
+    /**
+     * Tipo de la piscifactoria ("rio" o "mar").
+     */
     protected String tipo;
 
-
+    /**
+     * Lista de tanques en la piscifactoria.
+     */
     public ArrayList<Tanque<? extends Pez>> tanques;
     
      /**
@@ -38,6 +60,13 @@ public class Piscifactoria {
         this.comidaMaxima = obtenerComidaMaximaTanq();
         this.capacidadMaxima = obtenerCapacidadMaximaTanq();
     }
+
+    /**
+     * Calcula el porcentaje dado dos números.
+     * @param numero1 Numerador.
+     * @param numero2 Denominador.
+     * @return Porcentaje calculado.
+     */
     public double porcentaje(int numero1, int numero2){
         if (numero2 == 0) {
             return 0.0;
@@ -60,9 +89,7 @@ public class Piscifactoria {
         System.out.println("Fértiles: fértiles / vivos");
         System.out.println("Almacén de comida: " + this.getComidaActual()+ "/" + this.getComidaMaxima());
     }
-    public List<Tanque<? extends Pez>> getTanques() {
-        return tanques;
-    }
+
     /**
      * Muestra un menú de la información de cada tanque.
      */
@@ -77,6 +104,11 @@ public class Piscifactoria {
 
     }
 
+    /**
+     * Añade un nuevo tanque a la piscifactoria.
+     *
+     * @param tipo Tipo de tanque a agregar.
+     */
     public void addTank(int tipo){
         System.out.print("Dime Nombre del tanque");
         String nom = newScan.nextLine();
@@ -190,16 +222,13 @@ public class Piscifactoria {
 
     }
 
-    public  void deleteEmptyTank(int indice){
-
-        if (tanques.get(indice).peces.isEmpty()) {
-            tanques.remove(indice);
-        } else {
-            Simulador.logPisc.escribirEnArchivoErrores("El tanque tiene peces, no puede ser eliminado.");
-            System.out.println("El tanque tiene peces, no puede ser eliminado.");
-        }
-    }
-        public Tanque<? extends Pez> buscarTanq(Pez p) {
+    /**
+     * Busca un tanque óptimo para añadir un pez.
+     *
+     * @param p Pez que se desea añadir.
+     * @return Tanque óptimo.
+     */
+    public Tanque<? extends Pez> buscarTanq(Pez p) {
             ArrayList<Tanque<? extends Pez>> compatibles = new ArrayList<>();
             for (Tanque<? extends Pez> tanque : tanques) {
                 if (tanque.compararTipo(p)) {
@@ -209,6 +238,11 @@ public class Piscifactoria {
             return compatibles.get(0);
         }
 
+    /**
+     * Añade un pez a la piscifactoria, comprándolo y colocándolo en el tanque óptimo.
+     *
+     * @param pez Pez que se desea añadir.
+     */
     public void anadirPez(Pez pez) {
         Tanque tanqueOptimo = buscarTanq(pez);
         if (tanqueOptimo == null) {
@@ -223,7 +257,7 @@ public class Piscifactoria {
 
             System.out.println("Se ha comprado: " + pez.getDatos().getNombre());
             Monedero.getInstance().comprar(precio);
-            if (pez.isSexo() == true) {
+            if (pez.isSexo()) {
                 Simulador.transPisc.escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría");
                 Simulador.logPisc.escribirEnArchivo(pez.getDatos().getNombre()+"(M) comprado por" + pez.getDatos().getMonedas() +" monedas. Añadido al tanque "+tanqueOptimo+" de la piscifactoría");
             } else{
@@ -234,6 +268,13 @@ public class Piscifactoria {
 
         }
     }
+
+    /**
+     * Añade un pez al tanque óptimo en la piscifactoria.
+     *Es una de las opciones ocultas para meter un pez en la piscifactoria.
+     *
+     * @param pez Pez que se desea añadir.
+     */
     public void anadirPez98(Pez pez) {
         Tanque tanqueOptimo = buscarTanq(pez);
         if (tanqueOptimo == null) {
@@ -243,7 +284,6 @@ public class Piscifactoria {
         tanqueOptimo.addFish(pez);
 
         System.out.println("Se ha comprado: " + pez.getDatos().getNombre());
-        int precio = pez.getDatos().getCoste();
     }
 
      /**
@@ -255,7 +295,6 @@ public class Piscifactoria {
     }
     /**
      * Establece el nombre de la piscifactoria.
-     * @return Nombre de la piscifactoria.
      */
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -271,9 +310,7 @@ public class Piscifactoria {
             return 100;
         }
     }
-    public void buscarTanqueOptimo(){
 
-    }
     /**
      * Obtiene la canpacidad máxima de comida de un tanque, dependiendo del tipo de piscifactoria.
      * @return La capacidad máxima comida de un tanque.
@@ -348,7 +385,10 @@ public class Piscifactoria {
         }
         return total;
     }
-
+    /**
+     * Obtiene el número total de peces alimentados en la piscifactoria.
+     * @return número total de peces.
+     */
     public  int getPecesAlimentadossTotales(){
         int total=0;
         for (Tanque<? extends Pez> tanque : tanques){
@@ -376,6 +416,15 @@ public class Piscifactoria {
         } else {
             return "mar";
         }
+    }
+
+    /**
+     * Obtiene la lista de tanques en la piscifactoria.
+     *
+     * @return Lista de tanques.
+     */
+    public List<Tanque<? extends Pez>> getTanques() {
+        return tanques;
     }
 
     public void setTanques(ArrayList<Tanque<? extends Pez>> tanques) {

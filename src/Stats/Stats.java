@@ -3,6 +3,9 @@ package Stats;
 import estadisticas.Estadisticas;
 import propiedades.AlmacenPropiedades;
 
+/**
+ * La clase Stats proporciona acceso a las estadísticas del juego, incluidos los peces implementados.
+ */
 public class Stats {
 
 
@@ -21,14 +24,28 @@ public class Stats {
                                                   AlmacenPropiedades.ARENQUE_ATLANTICO.getNombre(),
                                                   AlmacenPropiedades.LUBINA_EUROPEA.getNombre(),
                                                   AlmacenPropiedades.SALMON_ATLANTICO.getNombre()};
+    /**
+     * Instancia única que gestiona las estadísticas del juego.
+     */
     private static Estadisticas stats = new Estadisticas(pecesImplementados);
 
+    /**
+     * Instancia única de la clase Stats.
+     */
     private static Stats instancia = null;
 
+    /**
+     * Constructor privado para la clase Stats. Inicializa las estadísticas con los peces implementados.
+     */
     private Stats() {
         stats = new Estadisticas(pecesImplementados);
     }
 
+    /**
+     * Obtiene la instancia única de la clase Stats. Si no existe, crea una nueva instancia.
+     *
+     * @return Instancia única de la clase Stats.
+     */
     public static Stats getInstancia() {
         if (instancia == null) {
             instancia = new Stats();

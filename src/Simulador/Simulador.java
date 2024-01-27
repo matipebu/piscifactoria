@@ -2,8 +2,8 @@ package Simulador;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Random;
-import java.util.Scanner;
 import Almacen.AlmacenCentral;
 import Helper.InputHelper;
 import Monedero.Monedero;
@@ -22,26 +22,82 @@ import com.google.gson.stream.JsonReader;
 import estadisticas.Estadisticas;
 import propiedades.AlmacenPropiedades;
 
+/**
+ * Clase que representa el simulador del juego de piscifactorías.
+ */
 public class Simulador {
 
+  /**
+   * Número de días transcurridos en el simulador.
+   */
   public int dias;
+
+  /**
+   * Número de piscifactorías en el simulador.
+   */
   public int numeroPiscifactorias;
+
+  /**
+   * Nombre de la empresa o entidad del juego.
+   */
   public String nombreEmpresa;
-  public  boolean creado=false;
+
+  /**
+   * Indica si el simulador ha sido creado.
+   */
+  public boolean creado = false;
+
+  /**
+   * Nombre de la piscifactoría actual.
+   */
   public String nombrePiscifactoria;
+
+  /**
+   * Instancia de las estadísticas.
+   */
   private Estadisticas stats = Stats.getStats();
 
+  /**
+   * Lista de piscifactorías en el simulador.
+   */
   private ArrayList<Piscifactoria> piscifactorias = new ArrayList<Piscifactoria>();
+
+  /**
+   * Lista de tanques en el simulador.
+   */
   public ArrayList<Tanque<? extends Pez>> tanques;
+
+  /**
+   * Lista de peces en el simulador.
+   */
   public ArrayList<Pez> peces = new ArrayList<Pez>();
+
+  /**
+   * Lista de peces general en el simulador.
+   */
   public ArrayList<Pez> listaPeces = new ArrayList<Pez>();
-  public Scanner scanner = new Scanner(System.in);
+
+
+  /**
+   * Instancia de LogPisc para el registro de eventos.
+   */
   public static LogPisc logPisc;
+
+  /**
+   * Instancia de TransPisc para el registro de transacciones.
+   */
   public static TransPisc transPisc;
 
+  /**
+   * Constructor de la clase Simulador.
+   */
   public Simulador() {
   }
 
+  /**
+   * Método principal para iniciar el simulador.
+   * @param args Argumentos de la línea de comandos.
+   */
   public static void main(String[] args) {
 
       Simulador simulador = new Simulador();
@@ -54,11 +110,8 @@ public class Simulador {
    * Inicializa el simulador y permite al usuario ingresar el nombre de la empresa
    * y la primera piscifactoría.
    */
-
-
   private void init() {
     try {
-
       File savesDirectory = new File("saves");
 
       // Verificar si hay archivos en la carpeta "saves"
@@ -66,22 +119,24 @@ public class Simulador {
         File[] files = savesDirectory.listFiles();
         System.out.println("--------------Partidas disponibles-------------");
         System.out.println("0. Nueva Partida");
+
         for (int ind = 0; ind < files.length; ind++) {
-          System.out.println((ind+1)+"." + files[ind].getName());
+          System.out.println((ind + 1) + "." + files[ind].getName());
         }
+
         System.out.print("Escribe el número del archivo que quieres cargar: ");
-        String opcionita = scanner.nextLine();
-        int opcion=Integer.parseInt(opcionita);
-          if (opcion >= 1 && opcion <= files.length) {
-            String fileName = files[opcion - 1].getName();
-            System.out.println("Cargando Partida ....");
-            load(fileName);
-            menu();
-          } else {
-            crearGame();
+
+        // Utilizar el método inputOption de InputHelper para obtener la opción del usuario
+        int opcion = InputHelper.inputOption(0, files.length, "Por favor, introduce un valor válido.");
+
+        if (opcion == 0) {
+          crearGame();
+        } else {
+          String fileName = files[opcion - 1].getName();
+          System.out.println("Cargando Partida ....");
+          load(fileName);
+          menu();
         }
-
-
       } else {
         crearGame();
       }
@@ -91,15 +146,18 @@ public class Simulador {
     }
   }
 
-  public  void  crearGame() {
+
+  public void crearGame() {
     try{
       File savesDirectory = new File("saves");
       logPisc.crearArchivoErrores();
 
       Monedero monedero = Monedero.getInstance();
+
       System.out.print("Escribe el nombre de la entidad/empresa/partida: ");
-      String nombre = scanner.nextLine();
-      this.nombreEmpresa=nombre;
+      String nombre = InputHelper.inputOption();
+      this.nombreEmpresa = nombre;
+
       transPisc = TransPisc.getInstance(nombre);
       logPisc = LogPisc.getInstance(nombre);
       transPisc.escribirEnArchivo("Inicio de la simulación" + nombre+" : ");
@@ -128,18 +186,18 @@ public class Simulador {
 
 
       System.out.print("Por favor, ingrese el nombre de la piscifactoría:");
-      String nombrePiscifactoria = scanner.nextLine();
-      transPisc.escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
-      logPisc.escribirEnArchivo("Piscifactoría inicial: "+ nombrePiscifactoria);
+      String nombrePiscifactoria = InputHelper.inputOption();
+      transPisc.escribirEnArchivo("Piscifactoría inicial: " + nombrePiscifactoria);
+      logPisc.escribirEnArchivo("Piscifactoría inicial: " + nombrePiscifactoria);
 
 
       PiscRio inicial = new PiscRio(nombrePiscifactoria);
       piscifactorias.add(inicial);
+
       if (!savesDirectory.exists()) {
         savesDirectory.mkdirs();
       }
 
-      // Crear archivo con el nombre de la partida en formato JSON
       String nombreArchivo = "saves/" + this.nombreEmpresa + ".save";
       File partidaFile = new File(nombreArchivo);
       if (!partidaFile.exists()) {
@@ -157,10 +215,8 @@ public class Simulador {
    * Opciones del usuario.
    */
   public void menu() {
-
     int seleccion = 0;
     do {
-      Scanner scanner = new Scanner(System.in);
       try {
         System.out.println("=========Menu=========");
         System.out.println("1. Estado general");
@@ -179,13 +235,16 @@ public class Simulador {
         System.out.println("14. Pasar varios dias");
         System.out.println("15. Salir");
         System.out.print("Selecciona una opcion: ");
-        seleccion = scanner.nextInt();
+
+        // Utilizar inputOption de InputHelper para obtener la opción del usuario
+        seleccion = InputHelper.inputIntOption();
+
       } catch (java.util.InputMismatchException e) {
         // Captura la excepción si el usuario ingresa un valor no entero
         logPisc.escribirEnArchivoErrores("Error: Se esperaba un número entero.");
-        scanner.nextLine(); // Limpiar el buffer del scanner
         continue;
       }
+
       switch (seleccion) {
         case 1:
           this.showGeneralStatus();
@@ -228,10 +287,9 @@ public class Simulador {
           break;
         case 14:
           System.out.print("Cuantos dias avance:");
-          int valor = scanner.nextInt();
+          int valor = InputHelper.inputIntOption();
           for (int i = 0; i <= valor; i++) {
             nextDay();
-
           }
           break;
         case 15:
@@ -264,14 +322,15 @@ public class Simulador {
           break;
         case 99:
           System.out.println("1000 monedas mas");
-          Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas()+1000);
+          Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas() + 1000);
           int monedasAct = Monedero.getInstance().getMonedas();
-          transPisc.escribirEnArchivo("Añadidas 1000 monedas mediante la opción oculta. Monedas actuales, "+ monedasAct + ".");
+          transPisc.escribirEnArchivo("Añadidas 1000 monedas mediante la opción oculta. Monedas actuales, " + monedasAct + ".");
           logPisc.escribirEnArchivo("Añadidas monedas mediante la opción oculta.");
           break;
       }
-    } while (seleccion != 14);
+    } while (seleccion != 15);
   }
+
 
   /**
    * Muestra un menú para seleccionar una piscifactoría.
@@ -290,9 +349,10 @@ public class Simulador {
    * @param pisc piscifactoria en la que se añadira el pez seleccionado
    * @return devuelve null si no se usa escoge ningún Pez
    */
-  public Pez menuSelPez(Piscifactoria pisc){
+  public Pez menuSelPez(Piscifactoria pisc) {
     int sel;
-    if (pisc instanceof IRio){
+
+    if (pisc instanceof IRio) {
       System.out.println("1.Tilapia del Nilo");
       System.out.println("2.Lucio del norte");
       System.out.println("3.PercaEuropea");
@@ -305,51 +365,43 @@ public class Simulador {
       System.out.println("9.Arenque del Atlantico");
       System.out.println("10.Besugo");
     }
+
     System.out.println("11.Lubina Europea");
     System.out.println("12. Salmon atlantico");
 
+    // Utilizar inputOption de InputHelper para obtener la selección del usuario
+    sel = InputHelper.inputOption(1, 12, "Por favor, selecciona un número válido.");
 
-    System.out.print("Selecciona un Pez para comprar: ");
-    sel = scanner.nextInt();
-    switch (sel){
+    switch (sel) {
       case 1:
         return new TilapiaNi();
       case 2:
-        return  new LucioNor();
-
+        return new LucioNor();
       case 3:
         return new Corvina();
-
       case 4:
         return new SalmonCh();
-
       case 5:
         return new Pejerrey();
-
       case 6:
         return new LenguadoEu();
-
       case 7:
         return new Caballa();
-
       case 8:
         return new Robalo();
       case 9:
         return new LubinaRa();
-
       case 10:
         return new Besugo();
-
       case 11:
         return new LubinaEu();
-
       case 12:
         return new SalmonAt();
-
     }
 
     return null;
   }
+
 
   /**
    * Metodo para añadir peces en la opcion oculta
@@ -443,15 +495,11 @@ public class Simulador {
    */
 
   public int selectPisc() {
-    Scanner scanner = new Scanner(System.in);
     menuPisc();
     System.out.print("Seleccione una piscifactoría (0-" + (piscifactorias.size()) + "): ");
-    int selPisc = scanner.nextInt();
-    if (selPisc > 0) {
-      return selPisc;
-    } else {
-      return 0;
-    }
+    int selPisc = InputHelper.inputOption(0, piscifactorias.size(), "Por favor, selecciona un número válido.");
+
+    return selPisc;
   }
 
   /**
@@ -461,9 +509,8 @@ public class Simulador {
    */
   public int selectTank() {
     int valor = selectPisc() - 1;
-    Scanner scanner = new Scanner(System.in);
-    int indice = 0;
 
+    int indice = 0;
     for (Piscifactoria piscifactoria : piscifactorias) {
       if (indice == valor) {
         System.out.println();
@@ -472,9 +519,11 @@ public class Simulador {
       indice++;
     }
     System.out.print("Selecciona el indice de un tanque: ");
-    int seleccion = scanner.nextInt();
+    int seleccion = InputHelper.inputOption(1, Integer.MAX_VALUE, "Por favor, selecciona un índice válido.");
+
     return seleccion;
   }
+
 
   /**
    * Muestra el estado general de las piscifactorías, incluyendo sus nombres,
@@ -530,7 +579,6 @@ public class Simulador {
    * Llamar a los datos de un pez en concreto
    */
   public void showIctio() {
-    int sel;
     System.out.println("1.Tilapia del Nilo");
     System.out.println("2.Lucio del norte");
     System.out.println("3.Corvina");
@@ -543,9 +591,11 @@ public class Simulador {
     System.out.println("10.Lubina Europea");
     System.out.println("11. Salmon atlantico");
     System.out.println("12.Besugo");
+
+    // Utilizar inputOption de InputHelper para obtener la selección del usuario
     System.out.print("Selecciona un Pez: ");
-    sel = scanner.nextInt();
-    scanner.nextLine();
+    int sel = InputHelper.inputOption(1, 12, "Por favor, selecciona un número válido.");
+
     switch (sel) {
       case 1:
         TilapiaNi.showIctio();
@@ -583,7 +633,6 @@ public class Simulador {
       case 12:
         Besugo.showIctio();
         break;
-
 
       default:
         break;
@@ -629,7 +678,9 @@ public class Simulador {
     System.out.println("3. 25 de comida");
     System.out.println("4. Llenar");
     System.out.print("Seleccione una opcion: ");
-    int seleccion = scanner.nextInt();
+
+    int seleccion = InputHelper.inputOption(1, 4, "Seleccione una opción válida.");
+
     if (AlmacenCentral.getInstance() == null) {
       if (seleccion == 1) {
         if (piscifactoria.getComidaMaxima() - piscifactoria.getComidaActual() >= 5) {
@@ -747,6 +798,9 @@ public class Simulador {
     }
   }
 
+  /**
+   * Añade comida a una piscifactoría seleccionada por el usuario.
+   */
   public void AddComidaFin(){
     int valor = selectPisc() - 1;
     if(valor<1 || valor>piscifactorias.size()){
@@ -754,11 +808,20 @@ public class Simulador {
     }
 
   }
+
+  /**
+   * Permite al usuario seleccionar una piscifactoría y añadir un pez a la misma.
+   */
   public void addFish() {
     int valor = selectPisc() - 1;
     Piscifactoria pisc = piscifactorias.get(valor);
     pisc.anadirPez(menuSelPez(pisc));
   }
+
+  /**
+   * Permite al usuario seleccionar una piscifactoría y añadir cuatro peces mediante la opción oculta.
+   * Además, registra la acción en los archivos de transacciones y eventos.
+   */
   public void addFish98() {
     int valor = selectPisc() - 1;
     if(valor<1 || valor>piscifactorias.size()){
@@ -834,160 +897,159 @@ public class Simulador {
     String val2;
     String val3;
 
+    try {
+      System.out.println("1. Comprar edificios");
+      System.out.println("2. Mejorar edificios");
+      System.out.println("3. Cancelar");
+      System.out.print("Seleccione una opcion: ");
+      int sel1 = InputHelper.inputOption(1, 3, "Seleccione una opción válida.");
 
-    System.out.println("1. Comprar edificios");
-    System.out.println("2. Mejorar edificios");
-    System.out.println("3. Cancelar");
-    System.out.print("Seleccione una opcion: ");
-    int sel1 = scanner.nextInt();
-    scanner.nextLine(); // Consume the newline character after reading the integer
+      switch (sel1) {
+        case 1:
+          System.out.println("a. Piscifactoría ");
+          System.out.println("b. Almacén central");
+          System.out.print("Selecciona una opcion: ");
+          val2 = InputHelper.inputOption();
 
-    switch (sel1) {
-      case 1:
-        System.out.println("a. Piscifactoría ");
-        System.out.println("b. Almacén central");
-        System.out.print("Selecciona una opcion: ");
-        val2 = scanner.nextLine().trim();
+          switch (val2) {
+            case "a":
+              System.out.print("Selecciona un nombre: ");
+              String nombre = InputHelper.inputOption();
+              System.out.println("1. Rio");
+              System.out.println("2. Mar");
+              System.out.print("Seleccione una opción para Piscifactoría (1/2): ");
+              int habitatOption = InputHelper.inputOption(1, 2);
 
-        switch (val2) {
-          case "a":
-            System.out.print("Selecciona un nombre: ");
-            String nombre = scanner.nextLine();
-            System.out.println("1. Rio");
-            System.out.println("2. Mar");
-            System.out.print("Seleccione una opción para Piscifactoría (1/2): ");
-            int habitatOption = scanner.nextInt();
-
-            switch (habitatOption) {
-              case 1:
-                if (Monedero.getInstance().getMonedas() >= 500*piscifactorias.size()){
-                  PiscRio psr = new PiscRio(nombre);
-                  this.piscifactorias.add(psr);
-                  if (!(500*piscifactorias.size()>Monedero.getInstance().getMonedas())){
-                    Monedero.getInstance().comprar(500*piscifactorias.size());
-                    transPisc.escribirEnArchivo("Comprada la piscifactoría de río "+nombre+" por 500 monedas.");
-                    logPisc.escribirEnArchivo("Comprada la piscifactoría de río "+nombre+".");
+              switch (habitatOption) {
+                case 1:
+                  if (Monedero.getInstance().getMonedas() >= 500 * piscifactorias.size()) {
+                    PiscRio psr = new PiscRio(nombre);
+                    this.piscifactorias.add(psr);
+                    if (!(500 * piscifactorias.size() > Monedero.getInstance().getMonedas())) {
+                      Monedero.getInstance().comprar(500 * piscifactorias.size());
+                      transPisc.escribirEnArchivo("Comprada la piscifactoría de río " + nombre + " por 500 monedas.");
+                      logPisc.escribirEnArchivo("Comprada la piscifactoría de río " + nombre + ".");
+                    }
+                  } else {
+                    logPisc.escribirEnArchivoErrores("Dinero Insuficiente");
                   }
-                }else {
-                  logPisc.escribirEnArchivoErrores("Dinero Insuficiente");
-                }
-
-                break;
-              case 2:
-                if (Monedero.getInstance().getMonedas() >= 2000*this.piscifactorias.size()) {
-                  PiscMar psm = new PiscMar(nombre);
-                  this.piscifactorias.add(psm);
-                  if (!(2000*this.piscifactorias.size()>Monedero.getInstance().getMonedas())){
-                    Monedero.getInstance().comprar(2000*this.piscifactorias.size());
-                    transPisc.escribirEnArchivo("Comparada la piscifactoría de mar "+nombre+" por 2000 monedas.");
-                    transPisc.escribirEnArchivo("Comparada la piscifactoría de mar "+nombre+" .");
+                  break;
+                case 2:
+                  if (Monedero.getInstance().getMonedas() >= 2000 * this.piscifactorias.size()) {
+                    PiscMar psm = new PiscMar(nombre);
+                    this.piscifactorias.add(psm);
+                    if (!(2000 * this.piscifactorias.size() > Monedero.getInstance().getMonedas())) {
+                      Monedero.getInstance().comprar(2000 * this.piscifactorias.size());
+                      transPisc.escribirEnArchivo("Comparada la piscifactoría de mar " + nombre + " por 2000 monedas.");
+                      transPisc.escribirEnArchivo("Comparada la piscifactoría de mar " + nombre + " .");
+                    }
+                  } else {
+                    logPisc.escribirEnArchivoErrores("Dinero Insuficiente");
                   }
-                }else {
-                  logPisc.escribirEnArchivoErrores("Dinero Insuficiente");
-                }
-                break;
-              default:
-                break;
-            }
-
-            break;
-
-          case "b":
-            if(!this.creado){
-              if (Monedero.getInstance().getMonedas() >= 2000) {
-                AlmacenCentral.getInstance();
-                if (!(2000>Monedero.getInstance().getMonedas())){
-                  Monedero.getInstance().comprar(2000);
-                  transPisc.escribirEnArchivo("Comprado el almacén central.");
-                  logPisc.escribirEnArchivo("Comprado el almacén central.");
-                }
-                this.creado=true;
+                  break;
+                default:
+                  break;
               }
-            }
-            break;
+              break;
 
-          default:
-            logPisc.escribirEnArchivoErrores("Opción no válida");
-            break;
-        }
-
-        break;
-
-      case 2:
-        System.out.println("a. Piscifactoria");
-        System.out.println("b. Almacén Central");
-        System.out.print("Seleccione una opción: ");
-        val3 = scanner.nextLine().trim();
-
-        switch (val3) {
-          case "a":
-            System.out.println("i. Comprar tanque.");
-            System.out.println("ii. Aumentar almacén de comida.");
-            System.out.print("Seleccione una opción: ");
-            String val4 = scanner.nextLine().trim();
-
-            switch (val4) {
-              case "i":
-
-                int valor = selectPisc() - 1;
-
-                if(valor<1 || valor>this.piscifactorias.size()){
-                  this.piscifactorias.get(valor).addTank(this.piscifactorias.get(valor).obtenerCapacidadMaximaTanq());
-                  int alltanks = piscifactorias.get(valor).getCantTanques();
-                  alltanks++;
-                  transPisc.escribirEnArchivo("Comprado un tanque número"+ alltanks +"de la piscifactoría"+ piscifactorias.get(valor).getNombre());
-                  logPisc.escribirEnArchivo("Comprado un tanque para la piscifactoría"+ piscifactorias.get(valor).getNombre());
-
+            case "b":
+              if (!this.creado) {
+                if (Monedero.getInstance().getMonedas() >= 2000) {
+                  AlmacenCentral.getInstance();
+                  if (!(2000 > Monedero.getInstance().getMonedas())) {
+                    Monedero.getInstance().comprar(2000);
+                    transPisc.escribirEnArchivo("Comprado el almacén central.");
+                    logPisc.escribirEnArchivo("Comprado el almacén central.");
+                  }
+                  this.creado = true;
                 }
-                break;
+              }
+              break;
 
-              case "ii":
-                int valor2 = selectPisc() - 1;
-                if(valor2<1 || valor2>this.piscifactorias.size()){
-                  this.piscifactorias.get(valor2).upgradeFood();
-                  String nombre =  piscifactorias.get(valor2).getNombre();
-                  int comidaMaxima = piscifactorias.get(valor2).getComidaMaxima();
-                  int mejora = comidaMaxima + 25;
+            default:
+              logPisc.escribirEnArchivoErrores("Opción no válida");
+              break;
+          }
+          break;
 
-                  transPisc.escribirEnArchivo("Mejorada la piscifactoría "+ nombre +" aumentando su capacidad de comida hasta un total de "+mejora+" por 100 monedas");
-                  logPisc.escribirEnArchivo("Mejorada la piscifactoría "+ nombre +" aumentando su capacidad de comida hasta un total de "+mejora+" por 100 monedas");
-                }
-                break;
+        case 2:
+          System.out.println("a. Piscifactoria");
+          System.out.println("b. Almacén Central");
+          System.out.print("Seleccione una opción: ");
+          val3 = InputHelper.inputOption();
 
-              default:
-                logPisc.escribirEnArchivoErrores("Opción no válida");
-                break;
-            }
-            break;
+          switch (val3) {
+            case "a":
+              System.out.println("i. Comprar tanque.");
+              System.out.println("ii. Aumentar almacén de comida.");
+              System.out.print("Seleccione una opción: ");
+              String val4 = InputHelper.inputOption();
 
-          case "b":
-            System.out.println("i. Aumentar Capacidad");
-            System.out.print("Seleccione una opción: ");
-            String val5 = scanner.nextLine().trim();
-            switch (val5) {
-              case "i":
-                if(!this.creado){
-                  System.out.println("Sin Almacen");
-                }else{
-                  AlmacenCentral.getInstance().upgradeAlmacen();
-                }
-                break;
-              default:
-                break;
-            }
-            break;
+              switch (val4) {
+                case "i":
+                  int valor = selectPisc() - 1;
 
-          default:
-            logPisc.escribirEnArchivoErrores("Opción no válida");
-            break;
-        }
-        break;
+                  if (valor < 1 || valor > this.piscifactorias.size()) {
+                    this.piscifactorias.get(valor).addTank(this.piscifactorias.get(valor).obtenerCapacidadMaximaTanq());
+                    int alltanks = piscifactorias.get(valor).getCantTanques();
+                    alltanks++;
+                    transPisc.escribirEnArchivo("Comprado un tanque número" + alltanks + "de la piscifactoría" + piscifactorias.get(valor).getNombre());
+                    logPisc.escribirEnArchivo("Comprado un tanque para la piscifactoría" + piscifactorias.get(valor).getNombre());
 
-      default:
-        logPisc.escribirEnArchivoErrores("Opción no válida");
-        break;
+                  }
+                  break;
+
+                case "ii":
+                  int valor2 = selectPisc() - 1;
+                  if (valor2 < 1 || valor2 > this.piscifactorias.size()) {
+                    this.piscifactorias.get(valor2).upgradeFood();
+                    String nombre = piscifactorias.get(valor2).getNombre();
+                    int comidaMaxima = piscifactorias.get(valor2).getComidaMaxima();
+                    int mejora = comidaMaxima + 25;
+
+                    transPisc.escribirEnArchivo("Mejorada la piscifactoría " + nombre + " aumentando su capacidad de comida hasta un total de " + mejora + " por 100 monedas");
+                    logPisc.escribirEnArchivo("Mejorada la piscifactoría " + nombre + " aumentando su capacidad de comida hasta un total de " + mejora + " por 100 monedas");
+                  }
+                  break;
+
+                default:
+                  logPisc.escribirEnArchivoErrores("Opción no válida");
+                  break;
+              }
+              break;
+
+            case "b":
+              System.out.println("i. Aumentar Capacidad");
+              System.out.print("Seleccione una opción: ");
+              String val5 = InputHelper.inputOption();
+              switch (val5) {
+                case "i":
+                  if (!this.creado) {
+                    System.out.println("Sin Almacen");
+                  } else {
+                    AlmacenCentral.getInstance().upgradeAlmacen();
+                  }
+                  break;
+                default:
+                  break;
+              }
+              break;
+
+            default:
+              logPisc.escribirEnArchivoErrores("Opción no válida");
+              break;
+          }
+          break;
+
+        default:
+          logPisc.escribirEnArchivoErrores("Opción no válida");
+          break;
+      }
+    } catch (InputMismatchException e) {
+      logPisc.escribirEnArchivoErrores("Error: Se esperaba un valor numérico.");
     }
   }
+
 
   /**
    * Obtiene el nombre de la piscifactoría.
@@ -1006,6 +1068,10 @@ public class Simulador {
   public void setNombrePiscifactoria(String nombrePiscifactoria) {
     this.nombrePiscifactoria = nombrePiscifactoria;
   }
+
+  /**
+   *Guarda la partida y la cierra.
+   */
   public void saveAndExit() {
     guardar();
     System.out.println("Save");
@@ -1013,6 +1079,13 @@ public class Simulador {
     System.out.println("Partida cerrada");
     System.exit(0);
   }
+
+  /**
+   * Verifica la existencia de archivos de recompensas y muestra los resultados.
+   * Se crean valores booleanos en un array para cada tipo de recompensa,
+   * indicando si el archivo correspondiente existe o no.
+   * Luego, se muestra el estado de las recompensas en la consola.
+   */
   public void existencia() {
 
     boolean[] recompensas = new boolean[20];
@@ -1042,6 +1115,10 @@ public class Simulador {
 
   }
 
+  /**
+   * Muestra el estado de las recompensas en la consola y proporciona opciones para reclamar cada recompensa.
+   * @param recompensas Un array de booleanos que indica la existencia de cada tipo de recompensa.
+   */
   public void mostrar(boolean[] recompensas) {
 
     String almacenA = "x";
@@ -1098,6 +1175,12 @@ public class Simulador {
     seleccionarOpcion(recompensas);
 
   }
+
+  /**
+   * Permite al usuario seleccionar una Piscifactoría de río de la lista actual y la devuelve.
+   * Se asume que la lista de piscifactorías (this.piscifactorias) está previamente inicializada.
+   * @return Una instancia de la clase PiscRio seleccionada por el usuario.
+   */
   public PiscRio selectPiscRio() {
     selectPisc();
     PiscRio pisc = null;
@@ -1106,6 +1189,11 @@ public class Simulador {
     return pisc;
   }
 
+  /**
+   * Permite al usuario seleccionar una Piscifactoría marina de la lista actual y la devuelve.
+   * Se asume que la lista de piscifactorías (this.piscifactorias) está previamente inicializada.
+   * @return Una instancia de la clase PiscMar seleccionada por el usuario.
+   */
   public PiscMar selectPiscMar() {
     selectPisc();
     PiscMar pisc = null;
@@ -1115,7 +1203,10 @@ public class Simulador {
   }
 
 
-
+  /**
+   * Permite al usuario seleccionar una opción para reclamar una recompensa específica.
+   * @param recompensas Un array de booleanos que indica la existencia de cada tipo de recompensa.
+   */
   public void seleccionarOpcion(boolean[] recompensas) {
 
     boolean control = true;
@@ -1357,6 +1448,12 @@ public class Simulador {
       }
     } while(control);
   }
+
+  /**
+   * Guarda el estado actual del una partida en un archivo JSON.
+   * Los datos guardados incluyen la información de la empresa, día, monedas, estadísticas y detalles de las piscifactorías,
+   * tanques y peces en el sistema.
+   */
   public void guardar() {
     JsonObject estructuraJson = new JsonObject();
     JsonArray pecesImplementados = new JsonArray();
@@ -1496,6 +1593,11 @@ public class Simulador {
       e.printStackTrace();
     }    logPisc.escribirEnArchivo("Sistema guardado.");
   }
+
+  /**
+   * Carga una partida previamente guardada desde un archivo JSON.
+   * @param partida Nombre del archivo de guardado.
+   */
   public void load(String partida) {
     JsonReader reader = null;
     JsonObject jsonObject = null;

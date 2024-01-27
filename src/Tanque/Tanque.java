@@ -11,19 +11,54 @@ import SistemaRegistros.TransPisc;
 import Stats.Stats;
 import propiedades.PecesDatos;
 
+/**
+ * La clase tanque representa el lugar en el que están los peces. Cada uno solo puede albergar un
+ * único tipo de pez. Esta clase dispone de todos los métodos necesarios para la gestión de los peces desde la clase
+ * piscifactoría, intentando conservar los nombres.
+ */
 public class Tanque<T extends Pez> {
+    /**
+     * Lista de peces en el tanque.
+     */
     public ArrayList<T> peces;
 
+    /**
+     * Capacidad máxima de peces que puede albergar el tanque.
+     */
     public int capacidadMax;
+
+    /**
+     * Nombre del tanque.
+     */
     public String nombre;
+
+    /**
+     * Tipo de pez alojado en el tanque.
+     */
     public  String tipo;
+
+    /**
+     * Total de monedas ganadas por la venta de peces.
+     */
     private int totalMonedasGanadas;
+
+    /**
+     * Total de peces vendidos.
+     */
     private int totalPecesVendidos;
 
+    /**
+     * Establece la capacidad máxima del tanque.
+     * @param capacidadMax La nueva capacidad máxima del tanque.
+     */
     public void setCapacidadMax(int capacidadMax) {
         this.capacidadMax = capacidadMax;
     }
 
+    /**
+     * Obtiene la capacidad máxima del tanque.
+     * @return La capacidad máxima del tanque.
+     */
     public int getCapacidadMax() {
         return capacidadMax;
     }
@@ -33,15 +68,21 @@ public class Tanque<T extends Pez> {
      * @param nombre El nombre del tanque.
      * @param capacidadMax La capacidad máxima de peces que puede albergar el tanque.
      */
-
     public Tanque(String nombre, int capacidadMax) {
 
         this.peces = new ArrayList<>();
         this.nombre = nombre;
         this.capacidadMax = capacidadMax;
-       
+
 
     }
+
+    /**
+     * Calcula el porcentaje entre dos números.
+     * @param numero1 El numerador.
+     * @param numero2 El denominador.
+     * @return El porcentaje calculado.
+     */
     public double porcentaje(int numero1, int numero2){
         if (numero2 == 0) {
             return 0.0;
@@ -68,7 +109,6 @@ public class Tanque<T extends Pez> {
     /**
      * Muestra la información de todos los peces del Tanque.
      */
-
     public void showFishStatus() {
         for (T pez : peces) {
             pez.showStatus();
@@ -76,7 +116,7 @@ public class Tanque<T extends Pez> {
 
     }
 
-    
+
     /**
      * Simula el avance de un día en el tanque, actualizando el estado de los peces.
      * @param tanque El tanque actual.
@@ -104,8 +144,11 @@ public class Tanque<T extends Pez> {
     public void limpiarPeces() {
         peces.clear();
     }
- 
 
+    /**
+     * Realiza la reproducción de los peces en el tanque.
+     * @param fertilidad Indica si los peces son fértiles.
+     */
     public void reproduccion(boolean fertilidad) {
         boolean machoFertil = false;
         boolean hembraFertil = false;
@@ -120,7 +163,7 @@ public class Tanque<T extends Pez> {
                     int machos = cantHuevos/2;
                     for (int i=0; i <= machos; i++){
                        // Pez pezChico = new Pez(true, pez.getDatos());
-                    }   
+                    }
                 }
             }
 
@@ -218,7 +261,7 @@ public class Tanque<T extends Pez> {
         }
         return getHembras;
     }
- 
+
     /**
      * Obtiene la cantidad de peces vivos en el tanque.
      * @return La cantidad de peces vivos en el tanque.

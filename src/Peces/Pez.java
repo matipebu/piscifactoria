@@ -7,24 +7,52 @@ import Piscifactoria.Piscifactoria;
 import Tanque.Tanque;
 import propiedades.PecesDatos;
 
-
+/**
+ * Clase abstracta que representa a un pez.
+ */
 public abstract class Pez {
-
-
+    /**
+     * Edad del pez en días.
+     */
     protected int edad = 0;
+
+    /**
+     * Sexo del pez (true para macho, false para hembra).
+     */
     protected boolean sexo;
 
+    /**
+     * Indica si el pez es fértil.
+     */
     public boolean fertilidad;
+
+    /**
+     * Estado de vida del pez (true para vivo, false para muerto).
+     */
     protected boolean vida;
+
+    /**
+     * Estado de alimentación del pez (true si está alimentado, false si no lo está).
+     */
     protected boolean alimentado;
+
+    /**
+     * Datos del pez almacenados en la librería.
+     */
     protected PecesDatos datos;
 
-
+    /**
+     * Indica si el pez es maduro.
+     */
     protected boolean maduro;
 
 
-
+    /**
+     * Ciclo de reproducción del pez.
+     */
     protected int ciclo;
+
+
     
     /** Método abstracto para que los subclases implementen la lógica de alimentación.
      * @param tanque
@@ -104,6 +132,10 @@ public abstract class Pez {
         }
     }
 
+    /**
+     * Obtiene si el pez está en su edad óptima.
+     * @return true si el pez está en su edad óptima, false en caso contrario.
+     */
     public boolean getEdadOptima(){
         if (this.edad == datos.getOptimo()){
             return true;

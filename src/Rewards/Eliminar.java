@@ -12,8 +12,17 @@ import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.File;
 
+/**
+ * La clase Eliminar proporciona métodos estáticos para obtener datos, disminuir recompensas y borrar archivos XML.
+ */
 public class Eliminar {
 
+    /**
+     * Obtiene el valor numérico de la etiqueta "quantity" de un archivo XML.
+     *
+     * @param ruta Ruta del archivo XML.
+     * @return Valor numérico de la etiqueta "quantity" o -1 si hay un error.
+     */
     public static int obtenerDatos(String ruta) {
         try {
             File fichero = new File(ruta);
@@ -44,6 +53,11 @@ public class Eliminar {
         return -1;
     }
 
+    /**
+     * Disminuye el valor de la etiqueta "quantity" en 1 en un archivo XML y guarda los cambios.
+     *
+     * @param filePath Ruta del archivo XML.
+     */
     public static void dismnuirRecompensas(String filePath) {
         try {
             File xmlFile = new File(filePath);
@@ -81,6 +95,12 @@ public class Eliminar {
         }
     }
 
+    /**
+     * Borra un archivo XML en la ruta especificada.
+     *
+     * @param filePath Ruta del archivo XML a borrar.
+     * @return `true` si se eliminó correctamente, `false` si no se pudo eliminar o el archivo no existe.
+     */
     public static boolean borrarXML(String filePath) {
         File xmlFile = new File(filePath);
 

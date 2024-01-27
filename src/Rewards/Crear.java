@@ -14,9 +14,16 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.File;
-
+/**
+ * La clase Crear proporciona métodos estáticos para la creación de diferentes tipos de recompensas.
+ * Se encarga de generar archivos XML para representar recompensas como almacenes, comida, monedas, piscifactorías y tanques.
+ */
 public class Crear {
-
+    /**
+     * Añade un almacén central como recompensa.
+     *
+     * @param botin Tipo de botín para el almacén.
+     */
     public static void addAlmacen(String botin) {
         try {
             int almacenados = 1;
@@ -74,6 +81,11 @@ public class Crear {
         }
     }
 
+    /**
+     * Da comida como recompensa.
+     *
+     * @param botin Tipo de botín para la comida.
+     */
     public static void darComida(int botin) {
         try {
             int almacenados = 1;
@@ -138,6 +150,11 @@ public class Crear {
         }
     }
 
+    /**
+     * Da monedas como recompensa.
+     *
+     * @param botin Tipo de botín para las monedas.
+     */
     public static void darMonedas(int botin) {
         try {
             int almacenados = 1;
@@ -207,6 +224,12 @@ public class Crear {
         }
     }
 
+    /**
+     * Añade una piscifactoría como recompensa.
+     *
+     * @param botin     Tipo de botín para la piscifactoría.
+     * @param tipoPisc  Tipo de piscifactoría (río o mar).
+     */
     public static void addPisci(String botin, String tipoPisc) {
         try {
             int almacenados = 1;
@@ -276,6 +299,11 @@ public class Crear {
         }
     }
 
+    /**
+     * Añade un tanque como recompensa.
+     *
+     * @param tipo_pisc Tipo de piscifactoría para el tanque (río o mar).
+     */
     public static void addTanque(String tipo_pisc) {
         try {
             int almacenados = 1;
@@ -345,6 +373,15 @@ public class Crear {
         }
     }
 
+    /**
+     * Crea un elemento XML con el nombre del tag, contenido de texto y atributos dados.
+     *
+     * @param document    Documento XML.
+     * @param tagName     Nombre del tag.
+     * @param textContent Contenido de texto del tag.
+     * @param attributes  Atributos del tag en pares nombre-valor.
+     * @return Elemento XML creado.
+     */
     private static Element createElement(Document document, String tagName, String textContent, String... attributes) {
         Element element = document.createElement(tagName);
         element.setTextContent(textContent);
@@ -356,16 +393,33 @@ public class Crear {
         return element;
     }
 
+    /**
+     * Verifica si un archivo existe en la ruta especificada.
+     *
+     * @param rutaArchivo Ruta del archivo.
+     * @return `true` si el archivo existe, `false` en caso contrario.
+     */
     private static boolean existeArchivo(String rutaArchivo) {
         File archivo = new File(rutaArchivo);
         return archivo.exists();
     }
 
+    /**
+     * Borra un archivo en la ruta especificada.
+     *
+     * @param rutaArchivo Ruta del archivo a borrar.
+     */
     private static void borrarArchivo(String rutaArchivo) {
         File archivo = new File(rutaArchivo);
         archivo.delete();
     }
 
+    /**
+     * Obtiene el valor de la etiqueta "quantity" de un archivo XML.
+     *
+     * @param rutaArchivo Ruta del archivo XML.
+     * @return Valor de "quantity" o 1 si hay un error.
+     */
     public static int obtenerValor(String rutaArchivo) {
         try {
             File archivoXML = new File(rutaArchivo);
@@ -385,6 +439,6 @@ public class Crear {
             Simulador.logPisc.escribirEnArchivoErrores("Fallo  de recompensa");
         }
 
-        return 1; // Valor predeterminado si hay un error
+        return 1;
     }
 }
