@@ -80,15 +80,13 @@ public class TransPisc {
      */
     public void escribirEnArchivo(String mensaje) {
         try {
-           if(streamTrans!= null){
-               streamTrans.write(mensaje);
-               streamTrans.flush();
-           }
-
+            if (streamTrans != null) {
+                streamTrans.write(mensaje + System.lineSeparator());
+                streamTrans.flush();
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
-
-
     }
+
 }

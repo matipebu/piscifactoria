@@ -80,7 +80,7 @@ public class LogPisc {
     public void escribirEnArchivo(String mensaje) {
         try {
             if(streamTrans!= null){
-                streamTrans.write(mensaje);
+                streamTrans.write(mensaje + System.lineSeparator());
                 streamTrans.flush();
             }
 

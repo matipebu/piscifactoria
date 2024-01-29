@@ -1,11 +1,12 @@
 package Peces;
 
 import Peces.Propiedades.Carnivoro;
+import Peces.Propiedades.Omnivoro;
 import propiedades.AlmacenPropiedades;
 import propiedades.PecesDatos;
 import propiedades.PecesProps;
 
-public class Sargo extends Carnivoro implements IMar {
+public class Sargo extends Omnivoro implements IMar {
 
   public Sargo() {
     super(AlmacenPropiedades.SARGO);

@@ -1,14 +1,13 @@
 package Peces;
 
-import Peces.Propiedades.Carnivoro;
 import Peces.Propiedades.Filtrador;
 import propiedades.AlmacenPropiedades;
 import propiedades.PecesDatos;
 import propiedades.PecesProps;
 
-public class LubinaRa extends Filtrador implements IMar{
+public class Arenque extends Filtrador implements IMar{
 
-   public LubinaRa() {
+   public Arenque() {
       super(AlmacenPropiedades.ARENQUE_ATLANTICO);
 
       //TODO Auto-generated constructor stub

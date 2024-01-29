@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;
+
 import Almacen.AlmacenCentral;
 import Helper.InputHelper;
 import Monedero.Monedero;
@@ -179,7 +180,7 @@ public class Simulador {
       transPisc.escribirEnArchivo("- Sargo");
       transPisc.escribirEnArchivo("-------------------------------------");
       transPisc.escribirEnArchivo("Dobles: ");
-      transPisc.escribirEnArchivo("- Lubina Europea");
+      transPisc.escribirEnArchivo("- Dorada");
       transPisc.escribirEnArchivo("- Salmon atlantico");
       transPisc.escribirEnArchivo("====================================");
 
@@ -206,7 +207,7 @@ public class Simulador {
       }
       guardar();
     } catch (IOException e){
-      System.out.println("Excecion");
+      logPisc.escribirEnArchivoErrores("Excepcion");
     }
 
   }
@@ -215,6 +216,7 @@ public class Simulador {
    * Opciones del usuario.
    */
   public void menu() {
+
     int seleccion = 0;
     do {
       try {
@@ -329,6 +331,7 @@ public class Simulador {
           break;
       }
     } while (seleccion != 15);
+
   }
 
 
@@ -366,7 +369,7 @@ public class Simulador {
       System.out.println("10.Sargo");
     }
 
-    System.out.println("11.Lubina Europea");
+    System.out.println("11. Dorada");
     System.out.println("12. Salmon atlantico");
 
     // Utilizar inputOption de InputHelper para obtener la selección del usuario
@@ -390,11 +393,11 @@ public class Simulador {
       case 8:
         return new Robalo();
       case 9:
-        return new LubinaRa();
+        return new Arenque();
       case 10:
         return new Sargo();
       case 11:
-        return new LubinaEu();
+        return new Dorada();
       case 12:
         return new SalmonAt();
     }
@@ -424,7 +427,7 @@ public class Simulador {
       System.out.println("9.Arenque del Atlántico");
       System.out.println("10.Sargo");
     }
-    System.out.println("11.Lubina Europea");
+    System.out.println("11.Dorada");
     System.out.println("12. Salmon atlantico");
 
     if(pisc instanceof IRio){
@@ -457,13 +460,13 @@ public class Simulador {
       case 8:
         return new Robalo();
       case 9:
-        return new LubinaEu();
+        return new Dorada();
 
       case 10:
         return new Sargo();
 
       case 11:
-        return new LubinaRa();
+        return new Arenque();
 
       case 12:
         return new SalmonAt();
@@ -588,7 +591,7 @@ public class Simulador {
     System.out.println("7.Caballa");
     System.out.println("8.Robalo");
     System.out.println("9.Arenque del Atlántico");
-    System.out.println("10.Lubina Europea");
+    System.out.println("10.Dorada");
     System.out.println("11. Salmon atlantico");
     System.out.println("12.Sargo");
 
@@ -622,10 +625,10 @@ public class Simulador {
         Robalo.showIctio();
         break;
       case 9:
-        LubinaRa.showIctio();
+        Arenque.showIctio();
         break;
       case 10:
-        LubinaEu.showIctio();
+        Dorada.showIctio();
         break;
       case 11:
         SalmonAt.showIctio();
@@ -826,11 +829,10 @@ public class Simulador {
     int valor = selectPisc() - 1;
     if(valor<1 || valor>piscifactorias.size()){
       Piscifactoria pisc = piscifactorias.get(valor);
-      for (int i = 0; i < 4; i++) {
         pisc.anadirPez98(menuSelPez98(pisc));
         transPisc.escribirEnArchivo("Añadidos peces mediante la opción oculta a la piscifactoría "+ pisc.getNombre() + ".");
         logPisc.escribirEnArchivo("Añadidos peces mediante la opción oculta a la piscifactoría "+ pisc.getNombre() + ".");
-      }
+
     }
   }
 
@@ -1466,7 +1468,7 @@ public class Simulador {
     pecesImplementados.add(AlmacenPropiedades.LENGUADO_EUROPEO.getNombre());
     pecesImplementados.add(AlmacenPropiedades.CABALLA.getNombre());
     pecesImplementados.add(AlmacenPropiedades.ROBALO.getNombre());
-    pecesImplementados.add(AlmacenPropiedades.LUBINA_EUROPEA.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.DORADA.getNombre());
     pecesImplementados.add(AlmacenPropiedades.SARGO.getNombre());
 
     pecesImplementados.add(AlmacenPropiedades.ARENQUE_ATLANTICO.getNombre());
@@ -1589,8 +1591,7 @@ public class Simulador {
       // Log para indicar que el sistema ha sido guardado
       logPisc.escribirEnArchivo("Sistema guardado en: " + nombreArchivo);
     } catch (IOException e) {
-      // Manejar la excepción en caso de error al escribir en el archivo
-      e.printStackTrace();
+    logPisc.escribirEnArchivoErrores("Error al guardar la partida");
     }    logPisc.escribirEnArchivo("Sistema guardado.");
   }
 
@@ -1686,13 +1687,13 @@ public class Simulador {
                   ;
                   break;
                 case "Arenque del Atlantico":
-                  pez = new LubinaRa();
+                  pez = new Arenque();
                   break;
                 case "Róbalo":
                   pez = new Robalo();
                   break;
-                case "Lubina europea":
-                  pez = new LubinaEu();
+                case "Dorada":
+                  pez = new Dorada();
                   break;
                 case "Lucio del norte":
                   pez = new LucioNor();
@@ -1726,7 +1727,7 @@ public class Simulador {
       }
       logPisc.escribirEnArchivo("Sistema guardado.");
     } catch (FileNotFoundException ex) {
-      logPisc.escribirEnArchivo("Error al leer el JSON de guardado\n");
+      logPisc.escribirEnArchivoErrores("Error al leer el JSON de guardado\n");
 
     } finally {
       try {

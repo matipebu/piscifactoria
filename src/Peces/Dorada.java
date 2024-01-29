@@ -1,19 +1,20 @@
 package Peces;
 
 import Peces.Propiedades.Carnivoro;
+import Peces.Propiedades.Omnivoro;
 import propiedades.AlmacenPropiedades;
 import propiedades.PecesDatos;
 import propiedades.PecesProps;
 
-public class LubinaEu extends Carnivoro implements IMar,IRio {
+public class Dorada extends Omnivoro implements IMar,IRio {
 
- public LubinaEu() {
-    super(AlmacenPropiedades.LUBINA_EUROPEA);
+ public Dorada() {
+    super(AlmacenPropiedades.DORADA);
 
         //TODO Auto-generated constructor stub
     }
     public static void showIctio(){
-    PecesDatos pez= AlmacenPropiedades.LUBINA_EUROPEA; 
+    PecesDatos pez= AlmacenPropiedades.DORADA;
       System.out.println("Nombre: " + pez.getNombre());
       System.out.println("Nombre Cientifico: " + pez.getCientifico());
       System.out.println("Madurez: " + pez.getMadurez());

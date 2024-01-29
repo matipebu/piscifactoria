@@ -168,24 +168,24 @@ public class Piscifactoria {
     public void sellFish() {
         int totalmon = 0;
         int totalpez = 0;
-         for ( Tanque<? extends Pez> tanque : tanques) {
-            for (Pez pez : tanque.getPeces()){
-                if(pez.isVida() && pez.verificarMadurez()){
+
+        for (Tanque<? extends Pez> tanque : tanques) {
+            for (Pez pez : tanque.getPeces()) {
+                if (pez.isVida()) {
                     PecesDatos datos = pez.getDatos();
-                    int precio = datos.getMonedas();
+                    double precioDecimal = datos.getMonedas() / 2.0; // Convertir a double para obtener resultado decimal
+                    int precio = (int) Math.floor(precioDecimal); // Redondear hacia abajo
                     totalmon += precio;
                     Monedero.getInstance().vender(precio);
                     totalpez++;
                     System.out.println(Monedero.getInstance().getMonedas());
                     Stats.getStats().registrarVenta(pez.getDatos().getNombre(), pez.getDatos().getMonedas());
-                    Simulador.transPisc.escribirEnArchivo("Vendidos + totalpez + peces de la piscifactoría de forma manual.");
-                    Simulador.logPisc.escribirEnArchivo("Vendidos"+ totalpez +"peces de la piscifactoría de forma manual.");
+                    Simulador.transPisc.escribirEnArchivo("Vendidos " + totalpez + " peces de la piscifactoría de forma manual.");
+                    Simulador.logPisc.escribirEnArchivo("Vendidos " + totalpez + " peces de la piscifactoría de forma manual.");
                 }
             }
-             tanque.limpiarPeces();
-
-
-         }
+            tanque.limpiarPeces();
+        }
     }
      /**
      * Realiza una mejora en la cantidad de comida disponible en la piscifactoria.
@@ -282,6 +282,10 @@ public class Piscifactoria {
             return;
         }
         tanqueOptimo.addFish(pez);
+        tanqueOptimo.addFish(pez);
+        tanqueOptimo.addFish(pez);
+        tanqueOptimo.addFish(pez);
+
 
         System.out.println("Se ha comprado: " + pez.getDatos().getNombre());
     }

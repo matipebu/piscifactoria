@@ -17,7 +17,10 @@ public abstract class Omnivoro extends Pez {
     public Omnivoro(PecesDatos datos, boolean maduro) {
         super(datos, maduro);
     }
-
+    public Omnivoro(PecesDatos datos) {
+        super(datos, false);
+        //TODO Auto-generated constructor stub
+    }
     private boolean probabilidadComer() {
         Random r = new Random();
         if (r.nextInt(1, 4) == 1) {
