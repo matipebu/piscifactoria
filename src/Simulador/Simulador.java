@@ -176,7 +176,7 @@ public class Simulador {
       transPisc.escribirEnArchivo("- Caballa");
       transPisc.escribirEnArchivo("- Robalo");
       transPisc.escribirEnArchivo("- Arenque del Atlantico");
-      transPisc.escribirEnArchivo("- Besugo");
+      transPisc.escribirEnArchivo("- Sargo");
       transPisc.escribirEnArchivo("-------------------------------------");
       transPisc.escribirEnArchivo("Dobles: ");
       transPisc.escribirEnArchivo("- Lubina Europea");
@@ -283,7 +283,7 @@ public class Simulador {
           this.upgrade();
           break;
         case 13:
-          existencia();
+          existenciasRecompensa();
           break;
         case 14:
           System.out.print("Cuantos dias avance:");
@@ -363,7 +363,7 @@ public class Simulador {
       System.out.println("7.Caballa");
       System.out.println("8.Robalo");
       System.out.println("9.Arenque del Atlantico");
-      System.out.println("10.Besugo");
+      System.out.println("10.Sargo");
     }
 
     System.out.println("11.Lubina Europea");
@@ -392,7 +392,7 @@ public class Simulador {
       case 9:
         return new LubinaRa();
       case 10:
-        return new Besugo();
+        return new Sargo();
       case 11:
         return new LubinaEu();
       case 12:
@@ -422,7 +422,7 @@ public class Simulador {
       System.out.println("7.Caballa");
       System.out.println("8.Robalo");
       System.out.println("9.Arenque del Atlántico");
-      System.out.println("10.Besugo");
+      System.out.println("10.Sargo");
     }
     System.out.println("11.Lubina Europea");
     System.out.println("12. Salmon atlantico");
@@ -460,7 +460,7 @@ public class Simulador {
         return new LubinaEu();
 
       case 10:
-        return new Besugo();
+        return new Sargo();
 
       case 11:
         return new LubinaRa();
@@ -590,7 +590,7 @@ public class Simulador {
     System.out.println("9.Arenque del Atlántico");
     System.out.println("10.Lubina Europea");
     System.out.println("11. Salmon atlantico");
-    System.out.println("12.Besugo");
+    System.out.println("12.Sargo");
 
     // Utilizar inputOption de InputHelper para obtener la selección del usuario
     System.out.print("Selecciona un Pez: ");
@@ -631,7 +631,7 @@ public class Simulador {
         SalmonAt.showIctio();
         break;
       case 12:
-        Besugo.showIctio();
+        Sargo.showIctio();
         break;
 
       default:
@@ -1086,7 +1086,7 @@ public class Simulador {
    * indicando si el archivo correspondiente existe o no.
    * Luego, se muestra el estado de las recompensas en la consola.
    */
-  public void existencia() {
+  public void existenciasRecompensa() {
 
     boolean[] recompensas = new boolean[20];
 
@@ -1450,7 +1450,7 @@ public class Simulador {
   }
 
   /**
-   * Guarda el estado actual del una partida en un archivo JSON.
+   * Guarda el estado actual una partida en un archivo JSON.
    * Los datos guardados incluyen la información de la empresa, día, monedas, estadísticas y detalles de las piscifactorías,
    * tanques y peces en el sistema.
    */
@@ -1467,7 +1467,7 @@ public class Simulador {
     pecesImplementados.add(AlmacenPropiedades.CABALLA.getNombre());
     pecesImplementados.add(AlmacenPropiedades.ROBALO.getNombre());
     pecesImplementados.add(AlmacenPropiedades.LUBINA_EUROPEA.getNombre());
-    pecesImplementados.add(AlmacenPropiedades.BESUGO.getNombre());
+    pecesImplementados.add(AlmacenPropiedades.SARGO.getNombre());
 
     pecesImplementados.add(AlmacenPropiedades.ARENQUE_ATLANTICO.getNombre());
     pecesImplementados.add(AlmacenPropiedades.SALMON_ATLANTICO.getNombre());
@@ -1675,8 +1675,8 @@ public class Simulador {
                 case "Corvina":
                   pez = new Corvina();
                   break;
-                case "Besugo":
-                  pez = new Besugo();
+                case "Sargo":
+                  pez = new Sargo();
                   break;
                 case "Caballa":
                   pez = new Caballa();

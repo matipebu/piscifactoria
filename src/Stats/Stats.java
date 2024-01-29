@@ -19,7 +19,7 @@ public class Stats {
                                                   AlmacenPropiedades.PEJERREY.getNombre(),
                                                   AlmacenPropiedades.LENGUADO_EUROPEO.getNombre(),
                                                   AlmacenPropiedades.CABALLA.getNombre(),
-                                                  AlmacenPropiedades.BESUGO.getNombre(),
+                                                  AlmacenPropiedades.SARGO.getNombre(),
                                                   AlmacenPropiedades.ROBALO.getNombre(),
                                                   AlmacenPropiedades.ARENQUE_ATLANTICO.getNombre(),
                                                   AlmacenPropiedades.LUBINA_EUROPEA.getNombre(),

@@ -27,6 +27,8 @@ public class Tanque<T extends Pez> {
      */
     public int capacidadMax;
 
+
+    public int pecesMuertos;
     /**
      * Nombre del tanque.
      */
@@ -280,13 +282,21 @@ public class Tanque<T extends Pez> {
      * @return La cantidad de peces muertos en el tanque.
      */
     public int getPecesMuertos() {
-        int pecesMuertos = 0;
+
         for (T pez : peces) {
             if (!pez.isVida()) {
                 pecesMuertos++;
             }
         }
         return pecesMuertos;
+    }
+    public void borrarMuerto() {
+        for (T pez : peces) {
+            if (!pez.isVida()) {
+                peces.remove(pez);
+                break;
+            }
+        }
     }
     /**
      * Obtiene la cantidad de peces vivos en el tanque.

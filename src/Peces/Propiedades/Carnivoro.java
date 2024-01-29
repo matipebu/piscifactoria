@@ -29,13 +29,13 @@ public class Carnivoro extends Pez{
        Random random = new Random();
         int pecesMuertos = tanque.getPecesMuertos();
        
-        if (this.alimentado == false){ //Primero comprobar si esta alimentado
+        if (!this.alimentado){ //Primero comprobar si esta alimentado
       
             if(pecesMuertos> 0){
                 this.alimentado=true;
                 if(random.nextBoolean()){ //comprobamos si se elimina o no
                     pecesMuertos--;
-                }                
+                }
             }else{
                 piscifactoria.setComidaActual(piscifactoria.getComidaActual()-1);
                 this.alimentado=true;

@@ -5,14 +5,14 @@ import propiedades.AlmacenPropiedades;
 import propiedades.PecesDatos;
 import propiedades.PecesProps;
 
-public class Besugo extends Carnivoro implements IMar {
+public class Sargo extends Carnivoro implements IMar {
 
-  public Besugo() {
-    super(AlmacenPropiedades.BESUGO);
+  public Sargo() {
+    super(AlmacenPropiedades.SARGO);
   }
 
   public static void showIctio(){
-    PecesDatos pez= AlmacenPropiedades.BESUGO; 
+    PecesDatos pez= AlmacenPropiedades.SARGO;
       System.out.println("Nombre: " + pez.getNombre());
       System.out.println("Nombre Cientifico: " + pez.getCientifico());
       System.out.println("Madurez: " + pez.getMadurez());
