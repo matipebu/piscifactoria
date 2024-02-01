@@ -1166,12 +1166,12 @@ public class Simulador {
       System.out.println("12. Reclamar piscifactoría de mar " + PiscMA + PiscMB + ":");
     }
     if (PiscRA.contains("x") || PiscRB.contains("x")) {
-      System.out.print("Faltan partes de la piscifactoria fluvial: " + PiscRA + PiscRB);
+      System.out.println("Faltan partes de la piscifactoria fluvial: " + PiscRA + PiscRB);
     } else {
       System.out.println("13. Reclamar piscifactoría de río " + PiscRA + PiscRB + ":");
     }
-    System.out.print((recompensas[18]) ? "14. Reclamar tanque de mar" : "");
-    System.out.print((recompensas[19]) ? "15. Reclamar tanque de río" : "");
+    System.out.println((recompensas[18]) ? "14. Reclamar tanque de mar" : "");
+    System.out.println((recompensas[19]) ? "15. Reclamar tanque de río" : "");
     System.out.println("\n 0. Salir");
 
     seleccionarOpcion(recompensas);
@@ -1219,6 +1219,9 @@ public class Simulador {
       opcion = InputHelper.inputOption(0, 15);
 
       switch (opcion) {
+        case 0:
+          menu();
+          break;
         case 1:
           if (Eliminar.obtenerDatos("recompensas/almacen_a.xml") >= 1 && Eliminar.obtenerDatos("recompensas/almacen_b.xml") >= 1 && Eliminar.obtenerDatos("recompensas/almacen_c.xml") >= 1 && Eliminar.obtenerDatos("recompensas/almacen_d.xml") >= 1) {
             System.out.println("Reclamando almacén...");
@@ -1230,16 +1233,25 @@ public class Simulador {
               Eliminar.obtenerDatos("recompensas/almacen_a.xml");
               if (Eliminar.obtenerDatos("recompensas/almacen_a.xml") < 1) {
                 Eliminar.borrarXML("recompensas/almacen_a.xml");
+                logPisc.escribirEnArchivoErrores("Recompensa almacen_a usada.");
+                transPisc.escribirEnArchivo("Recompensa almacen_a usada.");
               }
               if (Eliminar.obtenerDatos("recompensas/almacen_b.xml") < 1) {
                 Eliminar.borrarXML("recompensas/almacen_b.xml");
+                logPisc.escribirEnArchivoErrores("Recompensa almacen_b usada.");
+                transPisc.escribirEnArchivo("Recompensa almacen_b usada.");
               }
               if (Eliminar.obtenerDatos("recompensas/almacen_c.xml") < 1) {
                 Eliminar.borrarXML("recompensas/almacen_c.xml");
+                logPisc.escribirEnArchivoErrores("Recompensa almacen_c usada.");
+                transPisc.escribirEnArchivo("Recompensa almacen_c usada.");
               }
               if (Eliminar.obtenerDatos("recompensas/almacen_d.xml") < 1) {
                 Eliminar.borrarXML("recompensas/almacen_d.xml");
+                logPisc.escribirEnArchivoErrores("Recompensa almacen_d usada.");
+                transPisc.escribirEnArchivo("Recompensa almacen_d usada.");
               }
+
             } else {
               System.out.println("Ya tienes el almacén central");
             }
@@ -1258,7 +1270,10 @@ public class Simulador {
             Eliminar.dismnuirRecompensas("recompensas/comida_1.xml");
             if (Eliminar.obtenerDatos("recompensas/comida_1.xml") < 1) {
               Eliminar.borrarXML("recompensas/comida_1.xml");
+
             }
+            logPisc.escribirEnArchivoErrores("Recompensa comida I usada.");
+            transPisc.escribirEnArchivo("Recompensa comida I usada.");
           }
           control = false;
           break;
@@ -1275,6 +1290,8 @@ public class Simulador {
             if (Eliminar.obtenerDatos("recompensas/comida_2.xml") < 1) {
               Eliminar.borrarXML("recompensas/comida_2.xml");
             }
+            logPisc.escribirEnArchivoErrores("Recompensa comida II usada.");
+            transPisc.escribirEnArchivo("Recompensa comida II usada.");
           }
           control = false;
           break;
@@ -1291,6 +1308,8 @@ public class Simulador {
             if (Eliminar.obtenerDatos("recompensas/comida_3.xml") < 1) {
               Eliminar.borrarXML("recompensas/comida_3.xml");
             }
+            logPisc.escribirEnArchivoErrores("Recompensa comida III usada.");
+            transPisc.escribirEnArchivo("Recompensa comida III usada.");
           }
           control = false;
           break;
@@ -1307,6 +1326,8 @@ public class Simulador {
             if (Eliminar.obtenerDatos("recompensas/comida_4.xml") < 1) {
               Eliminar.borrarXML("recompensas/comida_4.xml");
             }
+            logPisc.escribirEnArchivoErrores("Recompensa comida IV usada.");
+            transPisc.escribirEnArchivo("Recompensa comida IV usada.");
           }
           control = false;
           break;
@@ -1323,6 +1344,8 @@ public class Simulador {
             if (Eliminar.obtenerDatos("recompensas/comida_5.xml") < 1) {
               Eliminar.borrarXML("recompensas/comida_5.xml");
             }
+            logPisc.escribirEnArchivoErrores("Recompensa comida V usada.");
+            transPisc.escribirEnArchivo("Recompensa comida V usada.");
           }
           control = false;
           break;
@@ -1341,10 +1364,14 @@ public class Simulador {
           if (Eliminar.obtenerDatos("recompensas/monedas_2.xml") >= 1) {
             System.out.println("Reclamando monedas II...");
             Monedero.getInstance().setMonedas(Monedero.getInstance().getMonedas() +300);
+            logPisc.escribirEnArchivoErrores("Recompensa monedas_2 usada.");
+            transPisc.escribirEnArchivo("Recompensa monedas_2 usada.");
           }
           Eliminar.dismnuirRecompensas("recompensas/monedas_2.xml");
           if (Eliminar.obtenerDatos("recompensas/monedas_2.xml") < 1) {
             Eliminar.borrarXML("recompensas/monedas_2.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa monedas_2 usada.");
+            transPisc.escribirEnArchivo("Recompensa monedas_2 usada.");
           }
           control = false;
           break;
@@ -1356,6 +1383,8 @@ public class Simulador {
           Eliminar.dismnuirRecompensas("recompensas/monedas_3.xml");
           if (Eliminar.obtenerDatos("recompensas/monedas_3.xml") < 1) {
             Eliminar.borrarXML("recompensas/monedas_3.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa monedas III usada.");
+            transPisc.escribirEnArchivo("Recompensa monedas III usada.");
           }
           control = false;
           break;
@@ -1367,6 +1396,8 @@ public class Simulador {
           Eliminar.dismnuirRecompensas("recompensas/monedas_4.xml");
           if (Eliminar.obtenerDatos("recompensas/monedas_4.xml") < 1) {
             Eliminar.borrarXML("recompensas/monedas_4.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa monedas IV usada.");
+            transPisc.escribirEnArchivo("Recompensa monedas IV usada.");
           }
           control = false;
           break;
@@ -1378,6 +1409,9 @@ public class Simulador {
           Eliminar.dismnuirRecompensas("recompensas/monedas_5.xml");
           if (Eliminar.obtenerDatos("recompensas/monedas_5.xml") < 1) {
             Eliminar.borrarXML("recompensas/monedas_5.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa monedas V usada.");
+            transPisc.escribirEnArchivo("Recompensa monedas V usada.");
+
           }
           control = false;
           break;
@@ -1392,9 +1426,13 @@ public class Simulador {
           Eliminar.dismnuirRecompensas("recompensas/pisci_m_b.xml");
           if (Eliminar.obtenerDatos("recompensas/pisci_m_a.xml") < 1) {
             Eliminar.borrarXML("recompensas/pisci_m_a.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa pisci_m_a usada.");
+            transPisc.escribirEnArchivo("Recompensa pisci_m_a usada.");
           }
           if (Eliminar.obtenerDatos("recompensas/pisci_m_b.xml") < 1) {
             Eliminar.borrarXML("recompensas/pisci_m_b.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa pisci_m_b usada.");
+            transPisc.escribirEnArchivo("Recompensa pisci_m_b usada.");
           }
           control = false;
           break;
@@ -1409,9 +1447,13 @@ public class Simulador {
           Eliminar.dismnuirRecompensas("recompensas/pisci_r_b.xml");
           if (Eliminar.obtenerDatos("recompensas/pisci_r_a.xml") < 1) {
             Eliminar.borrarXML("recompensas/pisci_r_a.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa pisci_r_a usada.");
+            transPisc.escribirEnArchivo("Recompensa pisci_r_a usada.");
           }
           if (Eliminar.obtenerDatos("recompensas/pisci_r_b.xml") < 1) {
             Eliminar.borrarXML("recompensas/pisci_r_b.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa pisci_r_b usada.");
+            transPisc.escribirEnArchivo("Recompensa pisci_r_b usada.");
           }
           control = false;
           break;
@@ -1423,10 +1465,14 @@ public class Simulador {
             if (eleccionMarina.getCantTanques() < 10) {
               eleccionMarina.addTank(100);
             }
+            logPisc.escribirEnArchivoErrores("Recompensa tanque_m usada.");
+            transPisc.escribirEnArchivo("Recompensa tanque_m usada.");
           }
           Eliminar.dismnuirRecompensas("recompensas/tanque_m.xml");
           if (Eliminar.obtenerDatos("recompensas/tanque_m.xml") < 1) {
             Eliminar.borrarXML("recompensas/tanque_m.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa tanque_m usada.");
+            transPisc.escribirEnArchivo("Recompensa tanque_m usada.");
           }
           control = false;
           break;
@@ -1438,10 +1484,14 @@ public class Simulador {
             if (eleccionMarina.getCantTanques() < 10) {
               eleccionMarina.addTank(25);
             }
+            logPisc.escribirEnArchivoErrores("Recompensa tanque_r usada.");
+            transPisc.escribirEnArchivo("Recompensa tanque_r usada.");
           }
           Eliminar.dismnuirRecompensas("recompensas/tanque_r.xml");
           if (Eliminar.obtenerDatos("recompensas/tanque_r.xml") < 1) {
             Eliminar.borrarXML("recompensas/tanque_r.xml");
+            logPisc.escribirEnArchivoErrores("Recompensa tanque_r usada.");
+            transPisc.escribirEnArchivo("Recompensa tanque_r usada.");
           }
           control = false;
           break;
