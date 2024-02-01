@@ -239,6 +239,14 @@ public class Piscifactoria {
                                     default:
                                         break;
                                 }
+                                if(!pez.isSexo()&& pez.getCiclo()<=0){
+                                    pez.setCiclo(pez.getDatos().getCiclo());
+                                    pez.setReproducido(false);
+                                }
+                                 if(!pez2.isSexo()&& pez2.getCiclo()<=0){
+                                     pez2.setCiclo(pez2.getDatos().getCiclo());
+                                     pez.setReproducido(false);
+                                 }
                             }
                         }
                     }
@@ -337,9 +345,11 @@ public class Piscifactoria {
                                 }
                                if(!pez.isSexo()&& pez.getCiclo()<=0){
                                    pez.setCiclo(pez.getDatos().getCiclo());
+                                   pez.setReproducido(false);
                                }
                                 if(!pez2.isSexo()&& pez2.getCiclo()<=0){
                                     pez2.setCiclo(pez2.getDatos().getCiclo());
+                                    pez.setReproducido(false);
                                 }
                             }
                         }
