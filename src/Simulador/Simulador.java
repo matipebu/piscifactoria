@@ -244,7 +244,6 @@ public class Simulador {
       } catch (java.util.InputMismatchException e) {
         // Captura la excepción si el usuario ingresa un valor no entero
         logPisc.escribirEnArchivoErrores("Error: Se esperaba un número entero.");
-        continue;
       }
 
       switch (seleccion) {
@@ -1079,7 +1078,6 @@ public class Simulador {
     System.out.println("Save");
     logPisc.escribirEnArchivo("Cierre de la partida");
     System.out.println("Partida cerrada");
-    System.exit(0);
   }
 
   /**
