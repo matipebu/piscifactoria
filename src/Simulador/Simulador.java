@@ -264,6 +264,7 @@ public class Simulador {
           this.showIctio();
           break;
         case 6:
+          AlmacenCentral.getInstance().distribuir(piscifactorias);
           this.nextDay();
           break;
         case 7:
