@@ -21,25 +21,12 @@ public abstract class Omnivoro extends Pez {
         super(datos, false);
         //TODO Auto-generated constructor stub
     }
-    private boolean probabilidadComer() {
-        Random r = new Random();
-        if (r.nextInt(1, 4) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void grow(Tanque tanque, Piscifactoria pisc) {
-        if (!this.probabilidadComer()) {
-            this.edad++;
-        } else {
-            super.grow(tanque, pisc);
-        }
+    public Omnivoro(PecesDatos datos, int edad, boolean sexo, boolean vivo) {
+        super(datos, edad, sexo, vivo);
     }
 
     /**
-     * Implementacion para que un pez Carnivoro coma.
+     * Implementacion para que un pez Omnivoro coma.
      *
      * @param tanque El tanque en el que se encuentra el pez.
      * @param piscifactoria La piscifactoria a la que pertenece el tanque.
@@ -48,18 +35,28 @@ public abstract class Omnivoro extends Pez {
     public void comer(Tanque tanque, Piscifactoria piscifactoria) {
         Random random = new Random();
         int pecesMuertos = tanque.getPecesMuertos();
-        if (!this.alimentado) { // Primero comprobar si esta alimentado
 
-            if( pecesMuertos> 0) {
+        if (!this.alimentado) { // Primero comprobar si está alimentado
+
+            if (pecesMuertos > 0) {
                 this.alimentado = true;
+
                 if (random.nextBoolean()) {
+                    // 50% de probabilidad de eliminar al pez muerto tras comer
                     tanque.borrarMuerto();
-
                 }
-            } else {
 
-                this.alimentado = true;
+            } else {
+                // 25% de probabilidad de no consumir comida
+                if (random.nextInt(4) == 0) {
+                    this.alimentado = false;
+                } else {
+                    this.alimentado = true;
+                    // Consumir 1 unidad de comida
+                    piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);
+                }
             }
         }
     }
+
 }

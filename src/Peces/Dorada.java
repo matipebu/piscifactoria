@@ -13,6 +13,9 @@ public class Dorada extends Omnivoro implements IMar,IRio {
 
         //TODO Auto-generated constructor stub
     }
+    public Dorada(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.DORADA, edad, sexo, estaVivo);
+    }
     public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.DORADA;
       System.out.println("Nombre: " + pez.getNombre());

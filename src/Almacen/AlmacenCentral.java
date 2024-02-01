@@ -1,8 +1,11 @@
 package Almacen;
 
 import Monedero.Monedero;
+import Piscifactoria.Piscifactoria;
 import Simulador.Simulador;
 import SistemaRegistros.LogPisc;
+
+import java.util.ArrayList;
 
 public class AlmacenCentral {
     /**
@@ -38,6 +41,34 @@ public class AlmacenCentral {
          }
         return instance;   
 
+    }
+    public void distribuir(ArrayList<Piscifactoria> piscifactorias) {
+
+        ArrayList<Piscifactoria> seleccionable = new ArrayList<>();
+
+        for (Piscifactoria pisc : piscifactorias) {
+            if (pisc.getComidaActual() != pisc.getComidaMaxima()) {
+                seleccionable.add(pisc);
+            }
+        }
+        if(!seleccionable.isEmpty()){
+            int reparto = this.getComida() / seleccionable.size();
+
+            for (Piscifactoria pisc : seleccionable) {
+                if (pisc.getComidaMaxima() > (pisc.getComidaActual() + reparto)) {
+
+                    setComida(this.getComida() - reparto);
+                    pisc.setComidaActual(pisc.getComidaActual() + reparto);
+
+                } else {
+
+                    int necesaria = pisc.getComidaMaxima() - pisc.getComidaActual();
+                    this.setComida(this.getComida() - necesaria);
+                    pisc.setComidaActual(pisc.getComidaActual() +necesaria);
+
+                }
+            }
+        }
     }
 
     /**

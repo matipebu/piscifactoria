@@ -12,6 +12,9 @@ public class LenguadoEu extends  Carnivoro implements IMar{
         super(AlmacenPropiedades.LENGUADO_EUROPEO);
         
     }
+    public LenguadoEu(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.LENGUADO_EUROPEO, edad, sexo, estaVivo);
+    }
      public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.LENGUADO_EUROPEO; 
       System.out.println("Nombre: " + pez.getNombre());

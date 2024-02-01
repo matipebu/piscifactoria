@@ -6,6 +6,7 @@ import java.util.Random;
 import Peces.Pez;
 import Piscifactoria.Piscifactoria;
 import Tanque.Tanque;
+import propiedades.AlmacenPropiedades;
 import propiedades.PecesDatos;
 
 
@@ -19,6 +20,9 @@ public class Filtrador extends Pez {
         super(datos, false);
         //TODO Auto-generated constructor stub
     }
+    public Filtrador(PecesDatos datos, int edad, boolean sexo, boolean vivo) {
+        super(datos, edad, sexo, vivo);
+    }
 
     private boolean alimentado;
 
@@ -30,16 +34,15 @@ public class Filtrador extends Pez {
     @Override
     public void comer(Tanque tanque, Piscifactoria piscifactoria) {
        Random random = new Random();
-       int comida = piscifactoria.getComidaActual();
        boolean comer = random.nextBoolean();
        if(alimentado == false){
-        if(comer==true){
-            comida--;
+        if(comer){
+            piscifactoria.setComidaActual(piscifactoria.getComidaActual()-1);
             alimentado=true;
         } else{
-
+            piscifactoria.setComidaActual(piscifactoria.getComidaActual());
+            alimentado=true;
         }
-
        }
     }
 

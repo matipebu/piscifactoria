@@ -5,11 +5,12 @@ import java.util.List;
 import java.util.Scanner;
 
 import Monedero.Monedero;
-import Peces.IRio;
-import Peces.Pez;
+import Peces.*;
 import Simulador.Simulador;
 import Stats.Stats;
 import Tanque.Tanque;
+import estadisticas.Estadisticas;
+import propiedades.AlmacenPropiedades;
 import propiedades.PecesDatos;
 
 /**
@@ -21,6 +22,7 @@ public class Piscifactoria {
      * Cantidad actual de comida en la piscifactoria.
      */
     protected int comidaActual;
+
 
     /**
      * Escáner utilizado para la entrada de datos.
@@ -59,6 +61,7 @@ public class Piscifactoria {
         this.tanques = new ArrayList<Tanque<? extends Pez>>() ;
         this.comidaMaxima = obtenerComidaMaximaTanq();
         this.capacidadMaxima = obtenerCapacidadMaximaTanq();
+
     }
 
     /**
@@ -149,6 +152,215 @@ public class Piscifactoria {
             tanque.showCapacity(this.nombre);
         }
     }
+
+    public void repro(Tanque<? extends Pez> tanque, Estadisticas stats){
+        if(this instanceof IRio){
+            reproRio(tanque, stats);
+        }else {
+            reproMar(tanque, stats);
+        }
+    }
+
+    private void reproMar(Tanque<? extends Pez> tanque, Estadisticas stats) {
+        ArrayList<? extends Pez> peces = tanque.getPeces();
+        ArrayList<Pez> pecesNacidos = new ArrayList<>();
+        if (!tanque.completo()) {
+            for (Pez pez : peces) {
+                boolean sexo;
+                if (tanque.getSiguienteSexo()) {
+                    sexo = true;
+                } else {
+                    sexo = false;
+                }
+                if (pez.isVida() && pez.isFertilidad() && !pez.isReproducido()) {
+                    for (Pez pez2 : peces) {
+                        if (!pez.equals(pez2)) {
+                            if (pez2.isFertilidad() && !pez.isSexo()==pez2.isSexo()
+                                    && !pez2.isReproducido()) {
+                                String nombre = pez.getDatos().getNombre();
+                                switch (nombre) {
+                                    case "Lenguado europeo":
+                                        for (int i = 0; i < AlmacenPropiedades.LENGUADO_EUROPEO.getHuevos(); i++) {
+                                            pecesNacidos.add(new TilapiaNi(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Lenguado europeo");
+                                        break;
+                                    case "Caballa":
+                                        for (int i = 0; i < AlmacenPropiedades.CABALLA.getHuevos(); i++) {
+                                            pecesNacidos.add(new LucioNor(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Caballa");
+                                        break;
+                                    case "Sargo":
+                                        for (int i = 0; i < AlmacenPropiedades.SARGO.getHuevos(); i++) {
+                                            pecesNacidos.add(new Sargo(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Sargo");
+                                        break;
+                                    case "Robalo":
+                                        for (int i = 0; i < AlmacenPropiedades.ROBALO.getHuevos(); i++) {
+                                            pecesNacidos.add(new SalmonCh(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Robalo");
+                                        break;
+                                    case "Arenque del atlantico ":
+                                        for (int i = 0; i < AlmacenPropiedades.ARENQUE_ATLANTICO.getHuevos(); i++) {
+                                            pecesNacidos.add(new Pejerrey(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Arenque del atlantico");
+                                        break;
+
+                                    case "Dorada":
+                                        for (int i = 0; i < AlmacenPropiedades.DORADA.getHuevos(); i++) {
+                                            pecesNacidos.add(new Dorada(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Dorada");
+                                        break;
+                                    case "Salmon atlantico":
+                                        for (int i = 0; i < AlmacenPropiedades.SALMON_ATLANTICO.getHuevos(); i++) {
+                                            pecesNacidos.add(new SalmonAt(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Salmon atlantico");
+                                        break;
+                                    default:
+                                        break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            for (Pez pez3 : pecesNacidos) {
+                tanque.addFish(pez3);
+            }
+            if (pecesNacidos.size() != 0) {
+                System.out.println("Han nacido " + pecesNacidos.size() + " pez/peces.");
+            }
+
+        } else {
+            System.out.println("No pueden nacer más peces porque el tanque esta lleno.");
+
+        }
+    }
+
+    private void reproRio(Tanque<? extends Pez> tanque, Estadisticas stats) {
+        ArrayList<? extends Pez> peces = tanque.getPeces();
+        ArrayList<Pez> pecesNacidos = new ArrayList<>();
+        if (!tanque.completo()) {
+            for (Pez pez : peces) {
+                boolean sexo;
+                if (tanque.getSiguienteSexo()) {
+                    sexo = true;
+                } else {
+                    sexo = false;
+                }
+                if (pez.isVida() && pez.isFertilidad() && !pez.isReproducido()) {
+                    for (Pez pez2 : peces) {
+                        if (!pez.equals(pez2)) {
+                            if (pez2.isFertilidad() && !pez.isSexo()==pez2.isSexo()
+                                    && !pez2.isReproducido()) {
+                                String nombre = pez.getDatos().getNombre();
+                                switch (nombre) {
+                                    case "Tilapia del nilo":
+                                        for (int i = 0; i < AlmacenPropiedades.TILAPIA_NILO.getHuevos(); i++) {
+                                            pecesNacidos.add(new TilapiaNi(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Tilapia del nilo");
+                                        break;
+                                    case "Lucio del norte":
+                                        for (int i = 0; i < AlmacenPropiedades.LUCIO_NORTE.getHuevos(); i++) {
+                                            pecesNacidos.add(new LucioNor(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Lucio del norte");
+                                        break;
+                                    case "Corvina":
+                                        for (int i = 0; i < AlmacenPropiedades.CORVINA.getHuevos(); i++) {
+                                            pecesNacidos.add(new Corvina(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Corvina");
+                                        break;
+                                    case "Salmon chinook":
+                                        for (int i = 0; i < AlmacenPropiedades.SALMON_CHINOOK.getHuevos(); i++) {
+                                            pecesNacidos.add(new SalmonCh(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Salmon chinook");
+                                        break;
+                                    case "Pejerrey ":
+                                        for (int i = 0; i < AlmacenPropiedades.PEJERREY.getHuevos(); i++) {
+                                            pecesNacidos.add(new Pejerrey(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Pejerrey");
+                                        break;
+
+                                    case "Dorada":
+                                        for (int i = 0; i < AlmacenPropiedades.DORADA.getHuevos(); i++) {
+                                            pecesNacidos.add(new Dorada(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Dorada");
+                                        break;
+                                    case "Salmon atlantico":
+                                        for (int i = 0; i < AlmacenPropiedades.SALMON_ATLANTICO.getHuevos(); i++) {
+                                            pecesNacidos.add(new SalmonAt(0, sexo, true));
+                                        }
+                                        pez.setReproducido(true);
+                                        pez2.setReproducido(true);
+                                        stats.registrarNacimiento("Salmon atlantico");
+                                        break;
+                                    default:
+                                        break;
+                                }
+                               if(!pez.isSexo()&& pez.getCiclo()<=0){
+                                   pez.setCiclo(pez.getDatos().getCiclo());
+                               }
+                                if(!pez2.isSexo()&& pez2.getCiclo()<=0){
+                                    pez2.setCiclo(pez2.getDatos().getCiclo());
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+            for (Pez pez3 : pecesNacidos) {
+                tanque.addFish(pez3);
+            }
+            if (pecesNacidos.size() != 0) {
+                System.out.println("Han nacido " + pecesNacidos.size() + " pez/peces.");
+            }
+
+        } else {
+            System.out.println("No pueden nacer más peces porque el tanque esta lleno.");
+
+        }
+
+    }
+
     /**
      * Simula el avance de un día en la piscifactoria, actualizando el estado de los tanques.
      */
@@ -156,7 +368,7 @@ public class Piscifactoria {
         for (Tanque<? extends Pez> tanque : tanques) {
             
             tanque.nextDay(tanque, this);
-
+            repro(tanque, Simulador.stats);
             
         }
 
@@ -245,6 +457,9 @@ public class Piscifactoria {
      */
     public void anadirPez(Pez pez) {
         Tanque tanqueOptimo = buscarTanq(pez);
+        boolean sexo= tanqueOptimo.contarSexo();
+        pez.setSexo(sexo);
+
         if (tanqueOptimo == null) {
             System.out.println("No tienes un tanque disponible!");
             Simulador.logPisc.escribirEnArchivoErrores("No tienes un tanque disponible!");
@@ -268,7 +483,18 @@ public class Piscifactoria {
 
         }
     }
-
+    public boolean checkSexoNextPez() {
+        int votosMacho = 0;
+        int votosHembra = 0;
+        for (Tanque myTanque : tanques) {
+            if (myTanque.checkSexoNextPez()) {
+                votosMacho += 1;
+            } else {
+                votosHembra += 1;
+            }
+        }
+        return votosMacho >= votosHembra;
+    }
     /**
      * Añade un pez al tanque óptimo en la piscifactoria.
      *Es una de las opciones ocultas para meter un pez en la piscifactoria.
@@ -277,6 +503,8 @@ public class Piscifactoria {
      */
     public void anadirPez98(Pez pez) {
         Tanque tanqueOptimo = buscarTanq(pez);
+        boolean sexo= tanqueOptimo.contarSexo();
+        pez.setSexo(sexo);
         if (tanqueOptimo == null) {
             System.out.println("No tienes un tanque disponible!");
             return;

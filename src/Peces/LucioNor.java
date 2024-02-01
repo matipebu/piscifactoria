@@ -12,6 +12,9 @@ public class LucioNor extends CarnivoroActivo implements IRio{
 
       //TODO Auto-generated constructor stub
    }
+    public LucioNor(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.LUCIO_NORTE, edad, sexo, estaVivo);
+    }
 public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.LUCIO_NORTE; 
       System.out.println("Nombre: " + pez.getNombre());

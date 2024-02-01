@@ -79,6 +79,14 @@ public class Tanque<T extends Pez> {
 
     }
 
+    public boolean completo(){
+        if(this.peces.size()==this.capacidadMax){
+            return true;
+        }else {
+            return false;
+        }
+    }
+
     /**
      * Calcula el porcentaje entre dos números.
      * @param numero1 El numerador.
@@ -191,7 +199,18 @@ public class Tanque<T extends Pez> {
     public void addFish(Pez pez){
         this.peces.add((T) pez);
     }
-
+    public boolean checkSexoNextPez() {
+        int pecesMachos = 0;
+        int pecesHembras = 0;
+        for (Pez pez : this.peces) {
+            if (pez.isSexo()) {
+                pecesMachos += 1;
+            } else {
+                pecesHembras += 1;
+            }
+        }
+        return pecesMachos <= pecesHembras;
+    }
      /**
      * Muestra información sobre la capacidad actual del tanque y el porcentaje de ocupación.
      * @param nombrePisc El nombre de la piscifactoria a la que pertenece el tanque.
@@ -223,6 +242,23 @@ public class Tanque<T extends Pez> {
      */
     public void setPeces(ArrayList<T> peces) {
         this.peces = peces;
+    }
+
+    public Boolean contarSexo(){
+        int machos=0;
+        int hembras=0;
+        for (Pez pez: peces){
+            if(pez.isSexo()){
+                machos++;
+            }else {
+                hembras++;
+            }
+        }
+        if (machos>hembras){
+            return false;
+        }else {
+            return true;
+        }
     }
     /**
     * Obtiene la cantidad de peces vivos en el tanque.
@@ -350,5 +386,13 @@ public class Tanque<T extends Pez> {
      */
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public boolean getSiguienteSexo() {
+        if(getHembras() < getMachos() || getHembras()==getMachos()){
+            return false;
+        }else {
+            return true;
+        }
     }
 }

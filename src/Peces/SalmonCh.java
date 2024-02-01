@@ -11,7 +11,9 @@ public class SalmonCh extends Carnivoro implements IRio {
       super(AlmacenPropiedades.BESUGO);
       //TODO Auto-generated constructor stub
    }
-
+    public SalmonCh(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.SALMON_CHINOOK, edad, sexo, estaVivo);
+    }
    public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.SALMON_CHINOOK; 
       System.out.println("Nombre: " + pez.getNombre());

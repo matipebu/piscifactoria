@@ -10,7 +10,9 @@ public class TilapiaNi extends Filtrador implements IRio {
     public TilapiaNi() {
         super(AlmacenPropiedades.TILAPIA_NILO);
     }
-
+    public TilapiaNi(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.TILAPIA_NILO, edad, sexo, estaVivo);
+    }
     public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.TILAPIA_NILO; 
       System.out.println("Nombre: " + pez.getNombre());

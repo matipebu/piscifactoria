@@ -11,7 +11,9 @@ public class Sargo extends Omnivoro implements IMar {
   public Sargo() {
     super(AlmacenPropiedades.SARGO);
   }
-
+  public Sargo(int edad, boolean sexo, boolean estaVivo) {
+    super(AlmacenPropiedades.SARGO, edad, sexo, estaVivo);
+  }
   public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.SARGO;
       System.out.println("Nombre: " + pez.getNombre());

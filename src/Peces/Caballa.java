@@ -12,6 +12,9 @@ public class Caballa extends Carnivoro implements IMar {
         super(AlmacenPropiedades.CABALLA);
         
     }
+    public Caballa(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.CABALLA, edad, sexo, estaVivo);
+    }
 
    public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.CABALLA; 

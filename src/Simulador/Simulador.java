@@ -56,7 +56,7 @@ public class Simulador {
   /**
    * Instancia de las estadísticas.
    */
-  private Estadisticas stats = Stats.getStats();
+  public static Estadisticas stats = Stats.getStats();
 
   /**
    * Lista de piscifactorías en el simulador.
@@ -114,6 +114,7 @@ public class Simulador {
   private void init() {
     try {
       File savesDirectory = new File("saves");
+      stats = Stats.getStats();
 
       // Verificar si hay archivos en la carpeta "saves"
       if (savesDirectory.exists() && savesDirectory.listFiles().length > 0) {
@@ -959,6 +960,7 @@ public class Simulador {
                   AlmacenCentral.getInstance();
                   if (!(2000 > Monedero.getInstance().getMonedas())) {
                     Monedero.getInstance().comprar(2000);
+                    AlmacenCentral.getInstance().distribuir(piscifactorias);
                     transPisc.escribirEnArchivo("Comprado el almacén central.");
                     logPisc.escribirEnArchivo("Comprado el almacén central.");
                   }

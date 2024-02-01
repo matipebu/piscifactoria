@@ -17,6 +17,9 @@ public class Carnivoro extends Pez{
         super(datos, false);
         //TODO Auto-generated constructor stub
     }
+    public Carnivoro(PecesDatos datos, int edad, boolean sexo, boolean vivo) {
+        super(datos, edad, sexo, vivo);
+    }
 
    
  /**

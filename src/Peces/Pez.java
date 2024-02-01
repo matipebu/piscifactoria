@@ -53,6 +53,10 @@ public abstract class Pez {
     protected int ciclo;
 
 
+
+    protected boolean reproducido;
+
+
     
     /** Método abstracto para que los subclases implementen la lógica de alimentación.
      * @param tanque
@@ -71,6 +75,16 @@ public abstract class Pez {
         this.sexo = sexo;
         this.datos = datos;
         this.maduro = maduro;
+        this.reproducido= false;
+    }
+
+    public Pez(PecesDatos datos, int edad, boolean sexo, boolean vivo) {
+        this.edad = edad;
+        this.vida = vivo;
+        this.sexo = sexo;
+        this.datos = datos;
+        this.maduro = false;
+        this.reproducido= false;
     }
 
     /**
@@ -85,6 +99,7 @@ public abstract class Pez {
         this.vida = true;
         this.datos = datos;
         this.maduro = maduro;
+        this.reproducido= false;
     }
      /**
      * Muestra todos los datos del pez.
@@ -166,7 +181,6 @@ public abstract class Pez {
      */
     public void grow(Tanque<? extends Pez> tanque, Piscifactoria piscifactoria ) {
         Random random = new Random();
-        boolean ferti;
 
         if (this.vida) {
             comer(tanque, piscifactoria);
@@ -186,10 +200,9 @@ public abstract class Pez {
                     this.ciclo--;
                 }
 
-                if (this.ciclo == 0) {
-                    ferti = this.fertilidad = true;
+                if (this.ciclo <= 0) {
+                    this.fertilidad = true;
                 } else {
-                    ferti = this.fertilidad = false;
                     this.fertilidad = false;
                 }
             }
@@ -206,7 +219,8 @@ public abstract class Pez {
         this.edad = 0;
         this.fertilidad = false;
         this.vida = true;
-        this.alimentado = false;  
+        this.alimentado = false;
+
 
     }
     /**
@@ -307,6 +321,14 @@ public abstract class Pez {
 
     public void setMaduro(boolean maduro) {
         this.maduro = maduro;
+    }
+
+    public boolean isReproducido() {
+        return reproducido;
+    }
+
+    public void setReproducido(boolean reproducido) {
+        this.reproducido = reproducido;
     }
 
 }

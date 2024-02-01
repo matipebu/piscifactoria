@@ -12,6 +12,9 @@ public class Arenque extends Filtrador implements IMar{
 
       //TODO Auto-generated constructor stub
    }
+    public Arenque(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.ARENQUE_ATLANTICO, edad, sexo, estaVivo);
+    }
 
    public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.ARENQUE_ATLANTICO;

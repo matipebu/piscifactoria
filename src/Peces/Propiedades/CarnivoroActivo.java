@@ -18,35 +18,36 @@ public class CarnivoroActivo extends Pez{
         super(datos, false);
         //TODO Auto-generated constructor stub
     }
+
+    public CarnivoroActivo(PecesDatos datos, int edad, boolean sexo, boolean vivo) {
+        super(datos, edad, sexo, vivo);
+    }
+
  /**
      * Implementacion para que un pez Activo y Carnivoro coma.
      * @param tanque El tanque en el que se encuentra el pez.
      * @param piscifactoria La piscifactoria a la que pertenece el tanque.
      */
-    @Override
-    public void comer(Tanque tanque, Piscifactoria piscifactoria) {
-        Random random = new Random();
-        int comida = piscifactoria.getComidaActual();
-         int pecesMuertos = tanque.getPecesMuertos();
-         boolean comerMuerto = random.nextBoolean();
-         boolean eliminarPez = random.nextBoolean();
-         if (this.alimentado == false){ //Primero comprobar si esta alimentado
-             if(pecesMuertos> 0){
-             if (comerMuerto == true){//Puede comer un muerto 
-                 alimentado=true;
-                 if(eliminarPez==true){ //comprobamos si se elimina o no
-                     pecesMuertos--;
-                 }                
-             }else{
-                if(random.nextBoolean()){
-                    comida-=2;
-                }else{
-                    comida--;
-                }
-             }  
-         } else{ 
-         } 
+ @Override
+ public void comer(Tanque tanque, Piscifactoria piscifactoria) {
+     Random random = new Random();
+     int pecesMuertos = tanque.getPecesMuertos();
+
+     if (!this.alimentado) { // Primero comprobar si está alimentado
+         if (pecesMuertos > 0) {
+             this.alimentado = true;
+             if (random.nextBoolean()) {
+                 // 50% de probabilidad de comer 2 unidades de comida
+                 piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 2);
+             } else {
+                 // 50% de probabilidad de comer 1 unidad de comida
+                 piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);
              }
-        
-    }
+         } else {
+             // Si no hay peces muertos, siempre come 1 unidad de comida
+             piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);
+             this.alimentado = true;
+         }
+     }
+ }
 }

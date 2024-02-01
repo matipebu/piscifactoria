@@ -11,7 +11,9 @@ public class Robalo extends Carnivoro implements IMar{
         super(AlmacenPropiedades.ROBALO);
         //TODO Auto-generated constructor stub
     }
-
+    public Robalo(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.ROBALO, edad, sexo, estaVivo);
+    }
     public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.ROBALO; 
       System.out.println("Nombre: " + pez.getNombre());

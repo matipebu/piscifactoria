@@ -12,6 +12,9 @@ public class Pejerrey extends Carnivoro implements IRio {
 
         //TODO Auto-generated constructor stub
     }
+    public Pejerrey(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.PEJERREY, edad, sexo, estaVivo);
+    }
 
 
     public static void showIctio(){

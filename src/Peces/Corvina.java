@@ -14,7 +14,9 @@ public class Corvina extends CarnivoroActivo implements IRio{
         super(AlmacenPropiedades.PERCA_EUROPEA);
 
     }
-
+    public Corvina(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.CORVINA, edad, sexo, estaVivo);
+    }
     public static void showIctio(){
     PecesDatos pez= AlmacenPropiedades.PERCA_EUROPEA;
       System.out.println("Nombre: " + pez.getNombre());

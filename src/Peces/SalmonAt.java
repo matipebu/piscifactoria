@@ -10,6 +10,9 @@ public class SalmonAt extends Carnivoro implements IMar, IRio{
     public SalmonAt() {
         super(AlmacenPropiedades.SALMON_ATLANTICO);
     }
+    public SalmonAt(int edad, boolean sexo, boolean estaVivo) {
+        super(AlmacenPropiedades.SALMON_ATLANTICO, edad, sexo, estaVivo);
+    }
 
 public static void showIctio(){
       PecesDatos pez= AlmacenPropiedades.SALMON_ATLANTICO; 
