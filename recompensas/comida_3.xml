@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<reward>
+    <name>Comida general I</name>
+    <origin>Matias</origin>
+    <desc>250 unidades de pienso multipropósito para todo tipo de peces.</desc>
+    <rarity>2</rarity>
+    <give>
+        <food type="general">250</food>
+    </give>
+    <quantity>1</quantity>
+</reward>
