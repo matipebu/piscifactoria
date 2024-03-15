@@ -28,6 +28,26 @@ public class DAOPedidos {
         }
         return pedidos;
     }
+    public static Pedido obtenerPedidoPorReferencia(Connection conexion, int numeroReferencia) {
+        Pedido pedido = null;
+        String sql = "SELECT * FROM Pedido WHERE numero_referencia = ?";
+        try (PreparedStatement statement = conexion.prepareStatement(sql)) {
+            statement.setInt(1, numeroReferencia);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    int idCliente = resultSet.getInt("id_cliente");
+                    int idPez = resultSet.getInt("id_pez");
+                    int cantidadSolicitada = resultSet.getInt("cantidad_solicitada");
+                    int cantidadEnviada = resultSet.getInt("cantidad_enviada");
+
+                    pedido = new Pedido(numeroReferencia, idCliente, idPez, cantidadSolicitada, cantidadEnviada);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return pedido;
+    }
 
     public static void añadirPedido(Connection conexion, Pedido pedido) {
         String sql = "INSERT INTO Pedido (numero_referencia, id_cliente, id_pez, cantidad_solicitada, cantidad_enviada) VALUES (?, ?, ?, ?, ?)";

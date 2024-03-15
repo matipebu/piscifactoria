@@ -253,7 +253,8 @@ public class Simulador {
         System.out.println("12. Mejorar");
         System.out.println("13. Reclamar");
         System.out.println("14. Pasar varios dias");
-        System.out.println("15. Salir");
+        System.out.println("15. Enviar Pedidos");
+        System.out.println("16. Salir");
         System.out.print("Selecciona una opcion: ");
 
         // Utilizar inputOption de InputHelper para obtener la opción del usuario
@@ -313,6 +314,9 @@ public class Simulador {
           }
           break;
         case 15:
+          enviarPedido();
+          break;
+        case 16:
           this.saveAndExit();
           break;
         case 95:
@@ -1737,6 +1741,72 @@ public class Simulador {
       throw new RuntimeException(e);
     }
   }
+
+  public void enviarPedido() {
+    try {
+      int seleccion = -1; // Cambiado a -1 para permitir la selección inicial de "0"
+      ArrayList<Tanque<? extends Pez>> tanquesfilt = new ArrayList<>();
+
+      listarPedidos();
+      System.out.println("Selecciona un Pedido (0 para salir): ");
+      seleccion = InputHelper.inputIntOption();
+
+      if (seleccion == 0) {
+        System.out.println("Saliendo...");
+        return; // Salir del método si se selecciona 0
+      }
+
+      Pedido pedido = DAOPedidos.obtenerPedidoPorReferencia(Conexion.obtenerConexion(), seleccion);
+      if (pedido == null) {
+        System.out.println("Pedido no encontrado.");
+        return; // Salir del método si no se encuentra el pedido
+      }
+
+      String nombrePez = DAOPedidos.obtenerNombrePez(Conexion.obtenerConexion(), pedido.getIdPez());
+
+      // Mostrar lista de tanques disponibles con índice comenzando en 1
+      System.out.println("Tanques disponibles:");
+      int indiceTanque = 1;
+      for (Piscifactoria pisc : piscifactorias) {
+        for (Tanque<? extends Pez> tanque : pisc.getTanques()) {
+          if (tanque.getTipoPezTank().equals(nombrePez)) {
+            tanquesfilt.add(tanque);
+            System.out.println(indiceTanque);
+            tanque.showStatus();
+            indiceTanque++;
+          }
+        }
+      }
+
+      if (tanquesfilt.isEmpty()) {
+        System.out.println("No hay tanques disponibles para este tipo de pez.");
+        return; // Salir si no hay tanques disponibles
+      }
+
+      System.out.print("De qué tanque quieres restar peces: ");
+      int tanqueARestar = InputHelper.inputIntOption();
+      System.out.println(tanqueARestar);
+      Tanque<? extends Pez> seleccionado = tanquesfilt.get(tanqueARestar - 1);
+      ArrayList<Pez> pecesMaduros = new ArrayList<>();
+      for (Pez pez : seleccionado.getPeces()) {
+        if (pez.isMaduro()) {
+          pecesMaduros.add(pez);
+          seleccionado.getPeces().remove(pez);
+        }
+      }
+
+      // Actualizar la cantidad enviada en la base de datos
+      DAOPedidos.actualizarCantidadEnviada(Conexion.obtenerConexion(), seleccion, pecesMaduros.size());
+
+
+
+      System.out.println("Peces maduros enviados y actualización de cantidad realizada correctamente.");
+
+    } catch (SQLException e) {
+      throw new RuntimeException(e);
+    }
+  }
+
   /**
    * Carga una partida previamente guardada desde un archivo JSON.
    * @param partida Nombre del archivo de guardado.
