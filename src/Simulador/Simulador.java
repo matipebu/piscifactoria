@@ -298,6 +298,12 @@ public class Simulador {
         case 15:
           this.saveAndExit();
           break;
+        case 95:
+          borrarPedidos();
+          break;
+        case 96:
+          listarPedidos();
+          break;
         case 97:
           Crear.addAlmacen("A");
           Crear.addAlmacen("B");
@@ -1645,7 +1651,12 @@ public class Simulador {
     logPisc.escribirEnArchivoErrores("Error al guardar la partida");
     }    logPisc.escribirEnArchivo("Sistema guardado.");
   }
+  public void borrarPedidos() {
 
+  }
+  public void listarPedidos() {
+
+  }
   /**
    * Carga una partida previamente guardada desde un archivo JSON.
    * @param partida Nombre del archivo de guardado.
