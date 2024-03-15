@@ -28,7 +28,7 @@ public class AlmacenCentral {
      * Inicializa la cantidad de comida y su capacidad máxima.
      */
     public AlmacenCentral() {
-        this.comida = 200;
+        this.comida = 0;
         this.comidaMax= 200;
     }
 /**
