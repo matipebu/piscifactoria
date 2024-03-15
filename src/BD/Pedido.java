@@ -7,12 +7,15 @@ public class Pedido {
     private int cantidadSolicitada;
     private int cantidadEnviada;
 
+    private String nombrePartida; // Nuevo atributo
+
     public Pedido(int numeroReferencia, int idCliente, int idPez, int cantidadSolicitada, int cantidadEnviada) {
         this.numeroReferencia = numeroReferencia;
         this.idCliente = idCliente;
         this.idPez = idPez;
         this.cantidadSolicitada = cantidadSolicitada;
         this.cantidadEnviada = cantidadEnviada;
+        this.nombrePartida = nombrePartida; // Asignación del nuevo atributo
     }
 
     public int getNumeroReferencia() {
@@ -55,6 +58,8 @@ public class Pedido {
         this.cantidadEnviada = cantidadEnviada;
     }
 
+
+
     @Override
     public String toString() {
         return "Pedido{" +
@@ -63,6 +68,7 @@ public class Pedido {
                 ", idPez=" + idPez +
                 ", cantidadSolicitada=" + cantidadSolicitada +
                 ", cantidadEnviada=" + cantidadEnviada +
+                ", nombrePartida='" + nombrePartida + '\'' + // Incluir el nuevo atributo en el toString()
                 '}';
     }
 }

@@ -1,11 +1,17 @@
 package Simulador;
 
 import java.io.*;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Random;
 
 import Almacen.AlmacenCentral;
+import BD.Conexion;
+import BD.DAOPedidos;
+import BD.GeneradorBD;
+import BD.Pedido;
 import Helper.InputHelper;
 import Monedero.Monedero;
 import Peces.*;
@@ -84,10 +90,12 @@ public class Simulador {
    */
   public static LogPisc logPisc;
 
+
   /**
    * Instancia de TransPisc para el registro de transacciones.
    */
   public static TransPisc transPisc;
+
 
   /**
    * Constructor de la clase Simulador.
@@ -105,6 +113,13 @@ public class Simulador {
       simulador.init();
       simulador.menu();
 
+
+  }
+
+  private static void crearTablasYCyP() {
+    GeneradorBD.crearTablas();
+    GeneradorBD.anadirClientes();
+    GeneradorBD.anadirPeces();
   }
 
   /**
@@ -113,9 +128,11 @@ public class Simulador {
    */
   private void init() {
     try {
+
       File savesDirectory = new File("saves");
       stats = Stats.getStats();
 
+      crearTablasYCyP();
       // Verificar si hay archivos en la carpeta "saves"
       if (savesDirectory.exists() && savesDirectory.listFiles().length > 0) {
         File[] files = savesDirectory.listFiles();
@@ -341,7 +358,51 @@ public class Simulador {
 
   }
 
+  public void addPedido() {
+    try {
+      // Generar un id de cliente aleatorio entre el mínimo y máximo existente en la tabla
+      int idCliente = generarIdAleatorio(1, 10);
 
+      // Generar un id de pez aleatorio entre el mínimo y máximo existente en la tabla
+      int idPez = generarIdAleatorio(1, 12);
+
+      // Generar una cantidad enviada aleatoria entre 10 y 50
+      int cantidadSolicitada = generarCantidadAleatoria(10, 50);
+
+      // Crear un nuevo pedido con los valores aleatorios generados
+      Pedido pedido = new Pedido(generarNumeroReferencia(), idCliente, idPez, cantidadSolicitada, 0);
+
+      // Añadir el pedido a la base de datos
+      DAOPedidos.añadirPedido(Conexion.obtenerConexion(), pedido);
+      System.out.println("Tenemos pedidos, a facturar se ha dicho");
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+  }
+
+  // Método para generar un id aleatorio entre un mínimo y un máximo
+  private static int generarIdAleatorio(int minimo, int maximo) {
+    Random random = new Random();
+    return random.nextInt(maximo - minimo + 1) + minimo;
+  }
+
+  // Método para generar una cantidad aleatoria entre un mínimo y un máximo
+  private static int generarCantidadAleatoria(int minimo, int maximo) {
+    Random random = new Random();
+    return random.nextInt(maximo - minimo + 1) + minimo;
+  }
+
+  // Método para generar un número de referencia único para el pedido
+  private static int generarNumeroReferencia() {
+    try{
+      DAOPedidos pedidoDAO = new DAOPedidos();
+      int maximoIdPedido = pedidoDAO.obtenerMaximoIdPedido(Conexion.obtenerConexion());
+      return maximoIdPedido + 1;
+    }catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+
+  }
   /**
    * Muestra un menú para seleccionar una piscifactoría.
    */
@@ -670,6 +731,9 @@ public class Simulador {
     }
     guardar();
     this.dias++;
+    if (dias % 10 == 0 && dias != 0) {
+      addPedido();
+    }
     transPisc.escribirEnArchivo("-----------------------------");
     transPisc.escribirEnArchivo(">>>Inicio del dia "+ dias);
 
@@ -1652,10 +1716,26 @@ public class Simulador {
     }    logPisc.escribirEnArchivo("Sistema guardado.");
   }
   public void borrarPedidos() {
-
+    try{
+      DAOPedidos.borrarTodosLosPedidos(Conexion.obtenerConexion());
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
   }
   public void listarPedidos() {
+    try {
+      List<Pedido> pedidos = DAOPedidos.obtenerPedidos(Conexion.obtenerConexion());
 
+      for (Pedido pedido : pedidos) {
+        String nombreCliente = DAOPedidos.obtenerNombreCliente(Conexion.obtenerConexion(), pedido.getIdCliente());
+        String nombrePez = DAOPedidos.obtenerNombrePez(Conexion.obtenerConexion(), pedido.getIdPez());
+
+        double porcentaje = ((double) pedido.getCantidadEnviada() / pedido.getCantidadSolicitada()) * 100;
+        System.out.println("["+pedido.getNumeroReferencia()+"]" + nombreCliente + ":"+nombrePez+" "+pedido.getCantidadSolicitada()+"/"+pedido.getCantidadEnviada()+"("+ porcentaje +"%)");
+      }
+    } catch (SQLException e) {
+      throw new RuntimeException(e);
+    }
   }
   /**
    * Carga una partida previamente guardada desde un archivo JSON.
