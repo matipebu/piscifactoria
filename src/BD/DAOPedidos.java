@@ -20,7 +20,7 @@ public class DAOPedidos {
                 int cantidadSolicitada = resultSet.getInt("cantidad_solicitada");
                 int cantidadEnviada = resultSet.getInt("cantidad_enviada");
 
-                Pedido pedido = new Pedido(numeroReferencia, idCliente, idPez, cantidadSolicitada, 0);
+                Pedido pedido = new Pedido(numeroReferencia, idCliente, idPez, cantidadSolicitada, cantidadEnviada);
                 pedidos.add(pedido);
             }
         } catch (SQLException e) {
@@ -65,8 +65,8 @@ public class DAOPedidos {
     }
 
     public static void actualizarCantidadEnviada(Connection conexion, int numeroReferencia, int cantidadEnviada) {
-        String sql = "UPDATE Pedido SET cantidad_enviada = ? WHERE numero_referencia = ?";
-        try (PreparedStatement statement = conexion.prepareStatement(sql)) {
+        String sqlUpdate = "UPDATE Pedido SET cantidad_enviada = cantidad_enviada + ? WHERE numero_referencia = ?";
+        try (PreparedStatement statement = conexion.prepareStatement(sqlUpdate)) {
             statement.setInt(1, cantidadEnviada);
             statement.setInt(2, numeroReferencia);
             statement.executeUpdate();
@@ -75,7 +75,28 @@ public class DAOPedidos {
             e.printStackTrace();
         }
     }
+    public static int calcularCantidadPeces(Connection conexion, Pedido pedido) throws SQLException {
+        int cantidadNecesaria = 0;
 
+        // Consulta SQL para obtener la cantidad solicitada en el pedido
+        String consulta = "SELECT cantidad_solicitada FROM Pedido WHERE numero_referencia = ?";
+
+        try (PreparedStatement statement = conexion.prepareStatement(consulta)) {
+            statement.setInt(1, pedido.getNumeroReferencia());
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    int cantidadSolicitada = resultSet.getInt("cantidad_solicitada");
+                    cantidadNecesaria = cantidadSolicitada - pedido.getCantidadEnviada();
+                    // Si la cantidad necesaria es menor o igual a cero, se devuelve cero
+                    if (cantidadNecesaria <= 0) {
+                        cantidadNecesaria = 0;
+                    }
+                }
+            }
+        }
+
+        return cantidadNecesaria;
+    }
     public static void eliminarPedido(Connection conexion, int numeroReferencia) {
         String sql = "DELETE FROM Pedido WHERE numero_referencia = ?";
         try (PreparedStatement statement = conexion.prepareStatement(sql)) {

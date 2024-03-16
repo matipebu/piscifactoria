@@ -1155,6 +1155,8 @@ public class Simulador {
     System.out.println("Save");
     logPisc.escribirEnArchivo("Cierre de la partida");
     System.out.println("Partida cerrada");
+    System.exit(0); // Esto terminará la ejecución del programa
+
   }
 
   /**
@@ -1750,17 +1752,18 @@ public class Simulador {
       listarPedidos();
       System.out.println("Selecciona un Pedido (0 para salir): ");
       seleccion = InputHelper.inputIntOption();
-
       if (seleccion == 0) {
         System.out.println("Saliendo...");
         return; // Salir del método si se selecciona 0
       }
 
       Pedido pedido = DAOPedidos.obtenerPedidoPorReferencia(Conexion.obtenerConexion(), seleccion);
+
       if (pedido == null) {
         System.out.println("Pedido no encontrado.");
         return; // Salir del método si no se encuentra el pedido
       }
+      Integer cantNece = DAOPedidos.calcularCantidadPeces(Conexion.obtenerConexion(), pedido);
 
       String nombrePez = DAOPedidos.obtenerNombrePez(Conexion.obtenerConexion(), pedido.getIdPez());
 
@@ -1787,26 +1790,136 @@ public class Simulador {
       int tanqueARestar = InputHelper.inputIntOption();
       System.out.println(tanqueARestar);
       Tanque<? extends Pez> seleccionado = tanquesfilt.get(tanqueARestar - 1);
+
+      // Obtener posiciones de los peces maduros
+      ArrayList<Integer> posicionesMaduros = posicionesPecesMaduros(seleccionado);
       ArrayList<Pez> pecesMaduros = new ArrayList<>();
-      for (Pez pez : seleccionado.getPeces()) {
-        if (pez.isMaduro()) {
-          pecesMaduros.add(pez);
-          seleccionado.getPeces().remove(pez);
-        }
+
+      // Agregar los peces maduros a la lista y eliminarlos del tanque
+      for (int i = posicionesMaduros.size() - 1; i >= 0 && pecesMaduros.size() < cantNece; i--) {
+        int posicion = posicionesMaduros.get(i);
+        Pez pez = seleccionado.peces.remove(posicion);
+        pecesMaduros.add(pez);
       }
 
-      // Actualizar la cantidad enviada en la base de datos
+      // Actualizar la cantidad enviada en la base de datos con el tamaño de la lista de peces maduros
       DAOPedidos.actualizarCantidadEnviada(Conexion.obtenerConexion(), seleccion, pecesMaduros.size());
 
-
-
       System.out.println("Peces maduros enviados y actualización de cantidad realizada correctamente.");
+
+      // Generar recompensa
+      generarRecompensa();
 
     } catch (SQLException e) {
       throw new RuntimeException(e);
     }
   }
+  // Método para generar recompensa
+  private void generarRecompensa() {
+    // Calculando probabilidades
+    double probabilidadRecompensaComida = 0.5;
+    double probabilidadRecompensaDinero = 0.4;
+    double probabilidadRecompensaTanque = 0.1;
 
+    double probabilidadTipoTanqueRio = 0.6;
+    double probabilidadTipoTanqueMar = 0.5;
+
+    double probabilidadNivel1 = 0.6;
+    double probabilidadNivel2 = 0.3;
+    double probabilidadNivel3 = 0.1;
+
+    // Generando tipo de recompensa
+    double randomRecompensa = Math.random();
+    if (randomRecompensa < probabilidadRecompensaComida) {
+      // Agregar recompensa de comida
+      agregarRecompensaComida();
+    } else if (randomRecompensa < probabilidadRecompensaComida + probabilidadRecompensaDinero) {
+      // Agregar recompensa de dinero
+      agregarRecompensaDinero();
+    } else {
+      // Agregar recompensa de tanque
+      agregarRecompensaTanque();
+    }
+  }
+
+  // Método para agregar recompensa de comida
+  private void agregarRecompensaComida() {
+    // Calculando probabilidades de nivel
+    double probabilidadNivel1 = 0.6;
+    double probabilidadNivel2 = 0.3;
+    double probabilidadNivel3 = 0.1;
+
+    // Generando nivel de recompensa de comida
+    double randomNivel = Math.random();
+    if (randomNivel < probabilidadNivel1) {
+      Crear.darComida(1);
+      // Agregar recompensa de comida de nivel 1
+      System.out.println("Se ha agregado una recompensa de comida de nivel 1.");
+    } else if (randomNivel < probabilidadNivel1 + probabilidadNivel2) {
+      Crear.darComida(2);
+
+      // Agregar recompensa de comida de nivel 2
+      System.out.println("Se ha agregado una recompensa de comida de nivel 2.");
+    } else {
+      Crear.darComida(3);
+      // Agregar recompensa de comida de nivel 3
+      System.out.println("Se ha agregado una recompensa de comida de nivel 3.");
+    }
+  }
+
+  // Método para agregar recompensa de dinero
+  private void agregarRecompensaDinero() {
+    // Calculando probabilidades de nivel
+    double probabilidadNivel1 = 0.6;
+    double probabilidadNivel2 = 0.3;
+    double probabilidadNivel3 = 0.1;
+
+    // Generando nivel de recompensa de dinero
+    double randomNivel = Math.random();
+    if (randomNivel < probabilidadNivel1) {
+      Crear.darMonedas(1);
+      // Agregar recompensa de dinero de nivel 1
+      System.out.println("Se ha agregado una recompensa de dinero de nivel 1.");
+    } else if (randomNivel < probabilidadNivel1 + probabilidadNivel2) {
+      Crear.darMonedas(2);
+      // Agregar recompensa de dinero de nivel 2
+      System.out.println("Se ha agregado una recompensa de dinero de nivel 2.");
+    } else {
+      Crear.darMonedas(3);
+      // Agregar recompensa de dinero de nivel 3
+      System.out.println("Se ha agregado una recompensa de dinero de nivel 3.");
+    }
+  }
+
+  // Método para agregar recompensa de tanque
+  private void agregarRecompensaTanque() {
+    // Calculando probabilidades de tipo de tanque
+    double probabilidadTipoTanqueRio = 0.6;
+    double probabilidadTipoTanqueMar = 0.5;
+
+    // Generando tipo de tanque de recompensa
+    double randomTipo = Math.random();
+    if (randomTipo < probabilidadTipoTanqueRio) {
+      Crear.addPisci("A", "r");
+      // Agregar recompensa de tanque de tipo río
+      System.out.println("Se ha agregado una recompensa de tanque de tipo río.");
+    } else {
+      Crear.addPisci("A", "m");
+
+      // Agregar recompensa de tanque de tipo mar
+      System.out.println("Se ha agregado una recompensa de tanque de tipo mar.");
+    }
+  }
+  public static ArrayList<Integer> posicionesPecesMaduros(Tanque<? extends Pez> tanque) {
+    ArrayList<Integer> posicionesMaduros = new ArrayList<>();
+    for (int i = 0; i < tanque.getPeces().size(); i++) {
+      Pez pez = tanque.peces.get(i);
+      if (pez.isMaduro()) {
+        posicionesMaduros.add(i);
+      }
+    }
+    return posicionesMaduros;
+  }
   /**
    * Carga una partida previamente guardada desde un archivo JSON.
    * @param partida Nombre del archivo de guardado.

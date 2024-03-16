@@ -197,6 +197,7 @@ public abstract class Pez {
                 }
 
                 if (verificarMadurez()) {
+                    this.maduro=true;
                     this.ciclo--;
                 }
 
