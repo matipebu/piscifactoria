@@ -1,0 +1,116 @@
+{
+  "implementados": [
+    "Tilapia del Nilo",
+    "Lucio del norte",
+    "Corvina",
+    "Salmón chinook",
+    "Pejerrey ",
+    "Lenguado europeo",
+    "Caballa",
+    "Róbalo",
+    "Dorada",
+    "Sargo",
+    "Arenque del Atlántico",
+    "Salmón atlántico"
+  ],
+  "empresa": "pisc",
+  "dia": 61,
+  "monedas": 5245,
+  "orca": "0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;3,0,45;0,0,0;0,0,0;0,0,0",
+  "edificios": {
+    "almacen": {
+      "disponible": true,
+      "capacidad": 200,
+      "comida": {
+        "general": 0
+      }
+    }
+  },
+  "piscifactorias": [
+    {
+      "nombre": "pisc1",
+      "tipo": 0,
+      "capacidad": 25,
+      "comida": {
+        "general": 25
+      },
+      "tanques": [
+        {
+          "pez": "",
+          "num": 0,
+          "datos": {
+            "vivos": 0,
+            "maduros": 0,
+            "fertiles": 0
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "pepe",
+      "tipo": 1,
+      "capacidad": 100,
+      "comida": {
+        "general": 99
+      },
+      "tanques": [
+        {
+          "pez": "Róbalo",
+          "num": 5,
+          "datos": {
+            "vivos": 3,
+            "maduros": 3,
+            "fertiles": 2
+          },
+          "peces": [
+            {
+              "edad": 0,
+              "sexo": true,
+              "vivo": false,
+              "maduro": false,
+              "fertil": false,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 21,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": false,
+              "ciclo": 3,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": true,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 21,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": false,
+              "ciclo": 3,
+              "alimentado": false
+            },
+            {
+              "edad": 21,
+              "sexo": true,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -17,
+              "alimentado": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

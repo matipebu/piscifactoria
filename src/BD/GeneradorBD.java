@@ -10,7 +10,7 @@ import java.sql.SQLException;
 public class GeneradorBD {
     public static void crearTablas() {
         try {
-            Connection conexion = Conexion.obtenerConexion();
+            Connection conexion = Conexion.getInstancia();
             if (tablasExisten(conexion)) {
                 System.out.println("Tablas ya existentes.");
             } else {
@@ -61,7 +61,7 @@ public class GeneradorBD {
     }
     public static void anadirClientes() {
         try {
-            Connection conexion = Conexion.obtenerConexion();
+            Connection conexion = Conexion.getInstancia();
             String insertCliente = "INSERT INTO Cliente (id_cliente, nombre, NIF, telefono) VALUES (?, ?, ?, ?)";
             String verificarCliente = "SELECT COUNT(*) FROM Cliente WHERE id_cliente = ?";
             try (PreparedStatement verificarStatement = conexion.prepareStatement(verificarCliente);
@@ -184,7 +184,7 @@ public class GeneradorBD {
     }
     public static void anadirPeces() {
         try {
-            Connection conexion = Conexion.obtenerConexion();
+            Connection conexion = Conexion.getInstancia();
             String insertPez = "INSERT INTO Pez (id_pez, nombre, nombre_cientifico) VALUES (?, ?, ?)";
             String verificarPez = "SELECT COUNT(*) FROM Pez WHERE id_pez = ?";
             try (PreparedStatement verificarStatement = conexion.prepareStatement(verificarPez);
@@ -268,11 +268,11 @@ public class GeneradorBD {
                 if (!existePez(11, verificarStatement)) {
                     // Pez 11
                     statement.setInt(1, 11);
-                    statement.setString(2, AlmacenPropiedades.LUBINA_EUROPEA.getNombre());
-                    statement.setString(3, AlmacenPropiedades.LUBINA_EUROPEA.getCientifico());
+                    statement.setString(2, AlmacenPropiedades.DORADA.getNombre());
+                    statement.setString(3, AlmacenPropiedades.DORADA.getCientifico());
                     statement.addBatch();
                 }
-                if (!existePez(11, verificarStatement)) {
+                if (!existePez(12, verificarStatement)) {
                     // Pez 12
                     statement.setInt(1, 12);
                     statement.setString(2,AlmacenPropiedades.SALMON_ATLANTICO.getNombre() );

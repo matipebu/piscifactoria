@@ -1,6 +1,8 @@
 package Simulador;
 
 import java.io.*;
+import java.sql.Connection;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
@@ -364,25 +366,26 @@ public class Simulador {
 
   public void addPedido() {
     try {
-      // Generar un id de cliente aleatorio entre el mínimo y máximo existente en la tabla
-      int idCliente = generarIdAleatorio(1, 10);
 
-      // Generar un id de pez aleatorio entre el mínimo y máximo existente en la tabla
-      int idPez = generarIdAleatorio(1, 12);
+        // Generar un id de cliente aleatorio entre el mínimo y máximo existente en la tabla
+        int idCliente = generarIdAleatorio(1, 10);
 
-      // Generar una cantidad enviada aleatoria entre 10 y 50
-      int cantidadSolicitada = generarCantidadAleatoria(10, 50);
+        // Generar un id de pez aleatorio entre el mínimo y máximo existente en la tabla
+        int idPez = generarIdAleatorio(1, 12);
 
-      // Crear un nuevo pedido con los valores aleatorios generados
-      Pedido pedido = new Pedido(generarNumeroReferencia(), idCliente, idPez, cantidadSolicitada, 0);
+        // Generar una cantidad enviada aleatoria entre 10 y 50
+        int cantidadSolicitada = generarCantidadAleatoria(10, 50);
 
-      // Añadir el pedido a la base de datos
-      DAOPedidos.añadirPedido(Conexion.obtenerConexion(), pedido);
-      System.out.println("Tenemos pedidos, a facturar se ha dicho");
+        // Crear un nuevo pedido con los valores aleatorios generados
+        Pedido pedido = new Pedido(generarNumeroReferencia(), idCliente, idPez, cantidadSolicitada, 0);
+
+        // Añadir el pedido a la base de datos
+        DAOPedidos.añadirPedido(pedido); // Pasar la conexión al método
+        System.out.println("Tenemos pedidos, a facturar se ha dicho");
     } catch (Exception e) {
-      e.printStackTrace();
+        e.printStackTrace();
     }
-  }
+}
 
   // Método para generar un id aleatorio entre un mínimo y un máximo
   private static int generarIdAleatorio(int minimo, int maximo) {
@@ -397,16 +400,11 @@ public class Simulador {
   }
 
   // Método para generar un número de referencia único para el pedido
-  private static int generarNumeroReferencia() {
-    try{
-      DAOPedidos pedidoDAO = new DAOPedidos();
-      int maximoIdPedido = pedidoDAO.obtenerMaximoIdPedido(Conexion.obtenerConexion());
-      return maximoIdPedido + 1;
-    }catch (SQLException e) {
-        throw new RuntimeException(e);
-    }
+private static int generarNumeroReferencia() {
+    int maximoIdPedido = DAOPedidos.obtenerMaximoIdPedido(); // Utilizar el método estático de DAOPedidos
+    return maximoIdPedido + 1;
+}
 
-  }
   /**
    * Muestra un menú para seleccionar una piscifactoría.
    */
@@ -1722,68 +1720,95 @@ public class Simulador {
     }    logPisc.escribirEnArchivo("Sistema guardado.");
   }
   public void borrarPedidos() {
-    try{
-      DAOPedidos.borrarTodosLosPedidos(Conexion.obtenerConexion());
-    } catch (SQLException e) {
-        throw new RuntimeException(e);
-    }
+      DAOPedidos.borrarTodosLosPedidos();
+   
   }
   public void listarPedidos() {
-    try {
-      List<Pedido> pedidos = DAOPedidos.obtenerPedidos(Conexion.obtenerConexion());
+    List<Pedido> pedidos = new ArrayList<>();
 
-      for (Pedido pedido : pedidos) {
-        String nombreCliente = DAOPedidos.obtenerNombreCliente(Conexion.obtenerConexion(), pedido.getIdCliente());
-        String nombrePez = DAOPedidos.obtenerNombrePez(Conexion.obtenerConexion(), pedido.getIdPez());
+    try (ResultSet resultSet = DAOPedidos.obtenerPedidos()) {
+        while (resultSet.next()) {
+            int numeroReferencia = resultSet.getInt("numero_referencia");
+            int idCliente = resultSet.getInt("id_cliente");
+            int idPez = resultSet.getInt("id_pez");
+            int cantidadSolicitada = resultSet.getInt("cantidad_solicitada");
+            int cantidadEnviada = resultSet.getInt("cantidad_enviada");
 
-        double porcentaje = ((double) pedido.getCantidadEnviada() / pedido.getCantidadSolicitada()) * 100;
-        System.out.println("["+pedido.getNumeroReferencia()+"]" + nombreCliente + ":"+nombrePez+" "+pedido.getCantidadSolicitada()+"/"+pedido.getCantidadEnviada()+"("+ porcentaje +"%)");
-      }
+            Pedido pedido = new Pedido(numeroReferencia, idCliente, idPez, cantidadSolicitada, cantidadEnviada);
+            pedidos.add(pedido);
+        }
     } catch (SQLException e) {
-      throw new RuntimeException(e);
+        e.printStackTrace();
     }
-  }
 
-  public void enviarPedido() {
-    try {
-      int seleccion = -1; // Cambiado a -1 para permitir la selección inicial de "0"
+    for (Pedido pedido : pedidos) {
+        ResultSet resultSetCliente = DAOPedidos.obtenerNombreCliente(pedido.getIdCliente());
+        ResultSet resultSetPez = DAOPedidos.obtenerNombrePez(pedido.getIdPez());
+
+        try {
+            String nombreCliente = resultSetCliente.next() ? resultSetCliente.getString("nombre") : "Cliente no encontrado";
+            String nombrePez = resultSetPez.next() ? resultSetPez.getString("nombre") : "Pez no encontrado";
+
+            double porcentaje = ((double) pedido.getCantidadEnviada() / pedido.getCantidadSolicitada()) * 100;
+            System.out.println("[" + pedido.getNumeroReferencia() + "]" + nombreCliente + ":" + nombrePez + " "
+                    + pedido.getCantidadSolicitada() + "/" + pedido.getCantidadEnviada() + "(" + porcentaje + "%)");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+public void enviarPedido() {
+  try {
+      int seleccion = -1;
       ArrayList<Tanque<? extends Pez>> tanquesfilt = new ArrayList<>();
 
       listarPedidos();
       System.out.println("Selecciona un Pedido (0 para salir): ");
       seleccion = InputHelper.inputIntOption();
       if (seleccion == 0) {
-        System.out.println("Saliendo...");
-        return; // Salir del método si se selecciona 0
+          System.out.println("Saliendo...");
+          return;
       }
 
-      Pedido pedido = DAOPedidos.obtenerPedidoPorReferencia(Conexion.obtenerConexion(), seleccion);
+      ResultSet resultSetPedido = DAOPedidos.obtenerPedidoPorReferencia(seleccion);
 
-      if (pedido == null) {
-        System.out.println("Pedido no encontrado.");
-        return; // Salir del método si no se encuentra el pedido
+      if (!resultSetPedido.next()) {
+          System.out.println("Pedido no encontrado.");
+          return;
       }
-      Integer cantNece = DAOPedidos.calcularCantidadPeces(Conexion.obtenerConexion(), pedido);
 
-      String nombrePez = DAOPedidos.obtenerNombrePez(Conexion.obtenerConexion(), pedido.getIdPez());
+      Pedido pedido = new Pedido(resultSetPedido.getInt("numero_referencia"), resultSetPedido.getInt("id_cliente"),
+              resultSetPedido.getInt("id_pez"), resultSetPedido.getInt("cantidad_solicitada"),
+              resultSetPedido.getInt("cantidad_enviada"));
+
+      int cantNece = DAOPedidos.calcularCantidadPeces(pedido);
+
+      ResultSet resultSetPez = DAOPedidos.obtenerNombrePez(pedido.getIdPez());
+      if (!resultSetPez.next()) {
+          System.out.println("Pez no encontrado.");
+          return;
+      }
+
+      String nombrePez = resultSetPez.getString("nombre");
 
       // Mostrar lista de tanques disponibles con índice comenzando en 1
       System.out.println("Tanques disponibles:");
       int indiceTanque = 1;
       for (Piscifactoria pisc : piscifactorias) {
-        for (Tanque<? extends Pez> tanque : pisc.getTanques()) {
-          if (tanque.getTipoPezTank().equals(nombrePez)) {
-            tanquesfilt.add(tanque);
-            System.out.println(indiceTanque);
-            tanque.showStatus();
-            indiceTanque++;
+          for (Tanque<? extends Pez> tanque : pisc.getTanques()) {
+              if (tanque.getTipoPezTank().equals(nombrePez)) {
+                  tanquesfilt.add(tanque);
+                  System.out.println(indiceTanque);
+                  tanque.showStatus();
+                  indiceTanque++;
+              }
           }
-        }
       }
 
       if (tanquesfilt.isEmpty()) {
-        System.out.println("No hay tanques disponibles para este tipo de pez.");
-        return; // Salir si no hay tanques disponibles
+          System.out.println("No hay tanques disponibles para este tipo de pez.");
+          return;
       }
 
       System.out.print("De qué tanque quieres restar peces: ");
@@ -1797,23 +1822,23 @@ public class Simulador {
 
       // Agregar los peces maduros a la lista y eliminarlos del tanque
       for (int i = posicionesMaduros.size() - 1; i >= 0 && pecesMaduros.size() < cantNece; i--) {
-        int posicion = posicionesMaduros.get(i);
-        Pez pez = seleccionado.peces.remove(posicion);
-        pecesMaduros.add(pez);
+          int posicion = posicionesMaduros.get(i);
+          Pez pez = seleccionado.peces.remove(posicion);
+          pecesMaduros.add(pez);
       }
 
       // Actualizar la cantidad enviada en la base de datos con el tamaño de la lista de peces maduros
-      DAOPedidos.actualizarCantidadEnviada(Conexion.obtenerConexion(), seleccion, pecesMaduros.size());
+      DAOPedidos.actualizarCantidadEnviada(pedido.getNumeroReferencia(), pecesMaduros.size());
 
       System.out.println("Peces maduros enviados y actualización de cantidad realizada correctamente.");
 
       // Generar recompensa
       generarRecompensa();
 
-    } catch (SQLException e) {
+  } catch (SQLException e) {
       throw new RuntimeException(e);
-    }
   }
+}
   // Método para generar recompensa
   private void generarRecompensa() {
     // Calculando probabilidades

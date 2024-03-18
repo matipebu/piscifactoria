@@ -1,0 +1,70 @@
+{
+  "implementados": [
+    "Tilapia del Nilo",
+    "Lucio del norte",
+    "Corvina",
+    "Salmón chinook",
+    "Pejerrey ",
+    "Lenguado europeo",
+    "Caballa",
+    "Róbalo",
+    "Dorada",
+    "Sargo",
+    "Arenque del Atlántico",
+    "Salmón atlántico"
+  ],
+  "empresa": "asddasd",
+  "dia": 10,
+  "monedas": 50,
+  "orca": "0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0",
+  "edificios": {
+    "almacen": {
+      "disponible": true,
+      "capacidad": 200,
+      "comida": {
+        "general": 0
+      }
+    }
+  },
+  "piscifactorias": [
+    {
+      "nombre": "asdasd",
+      "tipo": 0,
+      "capacidad": 25,
+      "comida": {
+        "general": 24
+      },
+      "tanques": [
+        {
+          "pez": "Tilapia del Nilo",
+          "num": 2,
+          "datos": {
+            "vivos": 0,
+            "maduros": 0,
+            "fertiles": 1
+          },
+          "peces": [
+            {
+              "edad": 0,
+              "sexo": true,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 0,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": false,
+              "ciclo": 0,
+              "alimentado": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
