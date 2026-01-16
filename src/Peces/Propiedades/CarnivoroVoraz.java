@@ -39,7 +39,11 @@ public class CarnivoroVoraz extends Pez{
                      pecesMuertos--;
                  }                
              }else{
+                if (piscifactoria.getComidaActual()==0) {
+                    System.out.println("no tienes suficiente comida");
+                }else{
                  comida-=2;
+                }
              }  
          } else{ 
          } 

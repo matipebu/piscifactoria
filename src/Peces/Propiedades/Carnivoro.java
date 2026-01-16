@@ -40,11 +40,15 @@ public class Carnivoro extends Pez{
                     pecesMuertos--;
                 }
             }else{
+                if (piscifactoria.getComidaActual()==0) {
+                    System.out.println("No tienes suficiente comida");
+                }else{
                 piscifactoria.setComidaActual(piscifactoria.getComidaActual()-1);
                 this.alimentado=true;
             }  
         } 
        }
+    }
         
         
             

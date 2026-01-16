@@ -1,0 +1,1034 @@
+{
+  "implementados": [
+    "Tilapia del Nilo",
+    "Lucio del norte",
+    "Corvina",
+    "Salmón chinook",
+    "Pejerrey ",
+    "Lenguado europeo",
+    "Caballa",
+    "Róbalo",
+    "Dorada",
+    "Sargo",
+    "Arenque del Atlántico",
+    "Salmón atlántico"
+  ],
+  "empresa": "abc",
+  "dia": 63,
+  "monedas": 1340,
+  "orca": "0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0",
+  "edificios": {
+    "almacen": {
+      "disponible": true,
+      "capacidad": 200,
+      "comida": {
+        "general": 0
+      }
+    }
+  },
+  "piscifactorias": [
+    {
+      "nombre": "pisc1",
+      "tipo": 0,
+      "capacidad": 25,
+      "comida": {
+        "general": 25
+      },
+      "tanques": [
+        {
+          "pez": "",
+          "num": 0,
+          "datos": {
+            "vivos": 0,
+            "maduros": 0,
+            "fertiles": 0
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "piscMar",
+      "tipo": 1,
+      "capacidad": -2505,
+      "comida": {
+        "general": -2505
+      },
+      "tanques": [
+        {
+          "pez": "Caballa",
+          "num": 107,
+          "datos": {
+            "vivos": 85,
+            "maduros": 95,
+            "fertiles": 101
+          },
+          "peces": [
+            {
+              "edad": 44,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -43,
+              "alimentado": false
+            },
+            {
+              "edad": 44,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -41,
+              "alimentado": false
+            },
+            {
+              "edad": 44,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -43,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 5,
+              "alimentado": false
+            },
+            {
+              "edad": 43,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -34,
+              "alimentado": false
+            },
+            {
+              "edad": 43,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -34,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 0,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": false,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 42,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -38,
+              "alimentado": false
+            },
+            {
+              "edad": 33,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -30,
+              "alimentado": false
+            },
+            {
+              "edad": 32,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -23,
+              "alimentado": false
+            },
+            {
+              "edad": 32,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -23,
+              "alimentado": false
+            },
+            {
+              "edad": 32,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -23,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 4,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": false,
+              "ciclo": 5,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 31,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -22,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 0,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": false,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 2,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 0,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": false,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 4,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 0,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": false,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 3,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 2,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 30,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -26,
+              "alimentado": false
+            },
+            {
+              "edad": 11,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -8,
+              "alimentado": false
+            },
+            {
+              "edad": 11,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -8,
+              "alimentado": false
+            },
+            {
+              "edad": 11,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -8,
+              "alimentado": false
+            },
+            {
+              "edad": 11,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -8,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 5,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 5,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -1,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 3,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 2,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 3,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 3,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 3,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 0,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": false,
+              "ciclo": 0,
+              "alimentado": false
+            },
+            {
+              "edad": 1,
+              "sexo": false,
+              "vivo": false,
+              "maduro": false,
+              "fertil": true,
+              "ciclo": 0,
+              "alimentado": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

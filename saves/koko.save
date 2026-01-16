@@ -1,0 +1,124 @@
+{
+  "implementados": [
+    "Tilapia del Nilo",
+    "Lucio del norte",
+    "Corvina",
+    "Salmón chinook",
+    "Pejerrey ",
+    "Lenguado europeo",
+    "Caballa",
+    "Róbalo",
+    "Dorada",
+    "Sargo",
+    "Arenque del Atlántico",
+    "Salmón atlántico"
+  ],
+  "empresa": "koko",
+  "dia": 10,
+  "monedas": 3070,
+  "orca": "0,0,0;0,0,0;0,0,0;0,0,0;7,0,70;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0",
+  "edificios": {
+    "almacen": {
+      "disponible": true,
+      "capacidad": 200,
+      "comida": {
+        "general": 0
+      }
+    }
+  },
+  "piscifactorias": [
+    {
+      "nombre": "koko1",
+      "tipo": 0,
+      "capacidad": 25,
+      "comida": {
+        "general": 0
+      },
+      "tanques": [
+        {
+          "pez": "Pejerrey ",
+          "num": 8,
+          "datos": {
+            "vivos": 7,
+            "maduros": 8,
+            "fertiles": 8
+          },
+          "peces": [
+            {
+              "edad": 11,
+              "sexo": true,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -11,
+              "alimentado": false
+            },
+            {
+              "edad": 11,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -9,
+              "alimentado": false
+            },
+            {
+              "edad": 4,
+              "sexo": true,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -5,
+              "alimentado": false
+            },
+            {
+              "edad": 11,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -9,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -8,
+              "alimentado": false
+            },
+            {
+              "edad": 10,
+              "sexo": false,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -8,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": true,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -9,
+              "alimentado": false
+            },
+            {
+              "edad": 9,
+              "sexo": true,
+              "vivo": true,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -9,
+              "alimentado": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

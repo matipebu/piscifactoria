@@ -51,9 +51,11 @@ public abstract class Omnivoro extends Pez {
                 if (random.nextInt(4) == 0) {
                     this.alimentado = false;
                 } else {
+                    if (piscifactoria.getComidaActual()==0) {
+                        System.out.println("no tienes suficiente comida");
+                    }else{
                     this.alimentado = true;
-                    // Consumir 1 unidad de comida
-                    piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);
+                    piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);}
                 }
             }
         }

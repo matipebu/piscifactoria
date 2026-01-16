@@ -30,10 +30,18 @@ public class Activo extends Pez {
         Random random = new Random();
         int comida = piscifactoria.getComidaActual();
         if (alimentado == false) {
+            if (piscifactoria.getComidaActual()==0) {
+                System.out.println("no tienes suficiente comida");
+            }else{
             comida--;
+            }
             if (random.nextBoolean()) {
+                if (piscifactoria.getComidaActual()==0) {
+                    System.out.println("no tienes suficiente comida");
+                }else{
                 comida--;
                 alimentado = true;
+                }
             } else {
                 alimentado = true;
             }

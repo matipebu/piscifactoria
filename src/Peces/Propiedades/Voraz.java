@@ -29,10 +29,12 @@ public class Voraz extends Pez {
     public void comer(Tanque tanque, Piscifactoria piscifactoria) {
         int comida = piscifactoria.getComidaActual();
         if(alimentado==false){
+            if (piscifactoria.getComidaActual()==0) {
+                System.out.println("no tienes suficiente comida");
+            }else{
             comida-=2;
             alimentado=true;
         }
-
-
+        }
     }
 }

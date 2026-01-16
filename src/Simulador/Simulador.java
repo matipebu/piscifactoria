@@ -375,13 +375,15 @@ public class Simulador {
 
         // Generar una cantidad enviada aleatoria entre 10 y 50
         int cantidadSolicitada = generarCantidadAleatoria(10, 50);
-
+        int numRef = generarNumeroReferencia();
         // Crear un nuevo pedido con los valores aleatorios generados
-        Pedido pedido = new Pedido(generarNumeroReferencia(), idCliente, idPez, cantidadSolicitada, 0);
+        Pedido pedido = new Pedido(numRef, idCliente, idPez, cantidadSolicitada, 0);
 
         // Añadir el pedido a la base de datos
         DAOPedidos.añadirPedido(pedido); // Pasar la conexión al método
         System.out.println("Tenemos pedidos, a facturar se ha dicho");
+        transPisc.escribirEnArchivo("Generado pedido con referencia "+ numRef);
+        logPisc.escribirEnArchivo("Generado pedido con referencia "+ numRef);
     } catch (Exception e) {
         e.printStackTrace();
     }
@@ -1153,7 +1155,10 @@ private static int generarNumeroReferencia() {
     System.out.println("Save");
     logPisc.escribirEnArchivo("Cierre de la partida");
     System.out.println("Partida cerrada");
-    System.exit(0); // Esto terminará la ejecución del programa
+    DAOPedidos.cerrarStatement();
+    Conexion.close();
+    System.exit(0);
+     
 
   }
 
@@ -1721,6 +1726,9 @@ private static int generarNumeroReferencia() {
   }
   public void borrarPedidos() {
       DAOPedidos.borrarTodosLosPedidos();
+      transPisc.escribirEnArchivo("Los pedidos han sido borrados");
+      logPisc.escribirEnArchivo("Los pedidos han sido borrados");
+      
    
   }
   public void listarPedidos() {
@@ -1753,7 +1761,8 @@ private static int generarNumeroReferencia() {
             System.out.println("[" + pedido.getNumeroReferencia() + "]" + nombreCliente + ":" + nombrePez + " "
                     + pedido.getCantidadSolicitada() + "/" + pedido.getCantidadEnviada() + "(" + porcentaje + "%)");
         } catch (SQLException e) {
-            e.printStackTrace();
+          logPisc.escribirEnArchivoErrores("Error, al listar los pedidos");
+          e.printStackTrace();
         }
     }
 }
@@ -1762,6 +1771,8 @@ public void enviarPedido() {
   try {
       int seleccion = -1;
       ArrayList<Tanque<? extends Pez>> tanquesfilt = new ArrayList<>();
+      int numRef = 0; // Declarar numRef fuera del bloque if
+      String nombreCliente = ""; 
 
       listarPedidos();
       System.out.println("Selecciona un Pedido (0 para salir): ");
@@ -1770,13 +1781,16 @@ public void enviarPedido() {
           System.out.println("Saliendo...");
           return;
       }
-
+      
       ResultSet resultSetPedido = DAOPedidos.obtenerPedidoPorReferencia(seleccion);
-
-      if (!resultSetPedido.next()) {
-          System.out.println("Pedido no encontrado.");
-          return;
-      }
+      if (resultSetPedido.next()) {
+        numRef = resultSetPedido.getInt("numero_referencia");
+        int idCliente = resultSetPedido.getInt("id_cliente");
+        ResultSet resultSetCliente = DAOPedidos.obtenerNombreCliente(idCliente);
+        if (resultSetCliente.next()) { 
+            nombreCliente = resultSetCliente.getString("nombre"); 
+        }
+    }
 
       Pedido pedido = new Pedido(resultSetPedido.getInt("numero_referencia"), resultSetPedido.getInt("id_cliente"),
               resultSetPedido.getInt("id_pez"), resultSetPedido.getInt("cantidad_solicitada"),
@@ -1826,19 +1840,36 @@ public void enviarPedido() {
           Pez pez = seleccionado.peces.remove(posicion);
           pecesMaduros.add(pez);
       }
-
       // Actualizar la cantidad enviada en la base de datos con el tamaño de la lista de peces maduros
       DAOPedidos.actualizarCantidadEnviada(pedido.getNumeroReferencia(), pecesMaduros.size());
+      
+      transPisc.escribirEnArchivo("Pedido de"+ nombreCliente+ "con referencia de "+numRef+" Enviado");
+      logPisc.escribirEnArchivo("Pedido de"+ nombreCliente+ "con referencia de "+numRef+" Enviado");
+      transPisc.escribirEnArchivo("Enviados"+  pecesMaduros.size() + " peces"+ nombrePez +" al pedido de"+nombreCliente +" con referencia "+ numRef);
+      logPisc.escribirEnArchivo("Enviados"+  pecesMaduros.size() + " peces"+ nombrePez +" al pedido de"+nombreCliente +" con referencia "+ numRef);
 
       System.out.println("Peces maduros enviados y actualización de cantidad realizada correctamente.");
+      
+      ResultSet rsPedidoFinal = DAOPedidos.obtenerPedidoPorReferencia(seleccion);
 
-      // Generar recompensa
-      generarRecompensa();
+      if (rsPedidoFinal.next()) {
+          int cantidadSolicitadaFinal = rsPedidoFinal.getInt("cantidad_solicitada");
+          int cantidadEnviadaFinal = rsPedidoFinal.getInt("cantidad_enviada");
+
+          if (cantidadEnviadaFinal == cantidadSolicitadaFinal) {
+              generarRecompensa();
+          }
+      } else {
+          System.out.println("No se encontró el pedido final.");
+      }
+      
 
   } catch (SQLException e) {
+      logPisc.escribirEnArchivoErrores("Error, no se han podido enviar el pedido");
       throw new RuntimeException(e);
   }
 }
+
   // Método para generar recompensa
   private void generarRecompensa() {
     // Calculando probabilidades

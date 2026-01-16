@@ -37,16 +37,21 @@ public class CarnivoroActivo extends Pez{
          if (pecesMuertos > 0) {
              this.alimentado = true;
              if (random.nextBoolean()) {
-                 // 50% de probabilidad de comer 2 unidades de comida
+                if (piscifactoria.getComidaActual()==0) {
+                    System.out.println("no tienes suficiente comida");
+                }else{
                  piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 2);
+                }
              } else {
-                 // 50% de probabilidad de comer 1 unidad de comida
-                 piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);
+                if (piscifactoria.getComidaActual()==0) {
+                    System.out.println("no tienes suficiente comida");
+                }else{                 piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);}
              }
          } else {
-             // Si no hay peces muertos, siempre come 1 unidad de comida
-             piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);
-             this.alimentado = true;
+            if (piscifactoria.getComidaActual()==0) {
+                System.out.println("no tienes suficiente comida");
+            }else{             piscifactoria.setComidaActual(piscifactoria.getComidaActual() - 1);
+             this.alimentado = true;}
          }
      }
  }

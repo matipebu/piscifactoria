@@ -38,7 +38,25 @@ public class DAOPedidos {
             e.printStackTrace();
         }
     }
-
+    
+    public static void cerrarStatement() {
+       try {
+        obtenerPedidosStatement.close();
+        obtenerPedidoPorReferenciaStatement.close(); 
+        añadirPedidoStatement.close();
+        actualizarCantidadEnviadaStatement.close();
+        calcularCantidadPecesStatement.close();
+        eliminarPedidoStatement.close();
+        borrarTodosLosPedidosStatement.close();
+        obtenerMaximoIdPedidoStatement.close();
+        obtenerNombreClienteStatement.close();
+        obtenerNombrePezStatement.close();
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+     
+       
+    }
     private static void comprobación() {
         if (obtenerPedidosStatement == null || obtenerPedidoPorReferenciaStatement == null || añadirPedidoStatement == null || actualizarCantidadEnviadaStatement == null || calcularCantidadPecesStatement == null || eliminarPedidoStatement == null || borrarTodosLosPedidosStatement == null || obtenerMaximoIdPedidoStatement == null || obtenerNombreClienteStatement == null || obtenerNombrePezStatement == null) {
             prepararConsultas(Conexion.getInstancia());
@@ -160,6 +178,7 @@ public class DAOPedidos {
         }
         return maximoId;
     }
+    
 
     private static ResultSet ejecutar(PreparedStatement statement) {
         ResultSet result = null;

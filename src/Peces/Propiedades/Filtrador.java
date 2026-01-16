@@ -37,15 +37,19 @@ public class Filtrador extends Pez {
        boolean comer = random.nextBoolean();
        if(alimentado == false){
         if(comer){
+            if (piscifactoria.getComidaActual()==0) {
+                System.out.println("no tienes suficiente comida");
+            }else{
             piscifactoria.setComidaActual(piscifactoria.getComidaActual()-1);
-            alimentado=true;
+            alimentado=true;}
         } else{
+            if (piscifactoria.getComidaActual()==0) {
+                System.out.println("no tienes suficiente comida");
+            }else{
             piscifactoria.setComidaActual(piscifactoria.getComidaActual());
             alimentado=true;
+            }
         }
        }
     }
-
-
-    
 }

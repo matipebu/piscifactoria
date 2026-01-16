@@ -13,9 +13,9 @@
     "Arenque del Atlántico",
     "Salmón atlántico"
   ],
-  "empresa": "asddasd",
-  "dia": 10,
-  "monedas": 50,
+  "empresa": "juan",
+  "dia": 12,
+  "monedas": 3000,
   "orca": "0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0;0,0,0",
   "edificios": {
     "almacen": {
@@ -28,28 +28,46 @@
   },
   "piscifactorias": [
     {
-      "nombre": "asdasd",
+      "nombre": "pisc1",
       "tipo": 0,
       "capacidad": 25,
       "comida": {
-        "general": 24
+        "general": 21
       },
       "tanques": [
         {
           "pez": "Tilapia del Nilo",
-          "num": 2,
+          "num": 4,
           "datos": {
             "vivos": 0,
-            "maduros": 0,
-            "fertiles": 1
+            "maduros": 2,
+            "fertiles": 2
           },
           "peces": [
+            {
+              "edad": 1,
+              "sexo": true,
+              "vivo": false,
+              "maduro": true,
+              "fertil": true,
+              "ciclo": -2,
+              "alimentado": false
+            },
+            {
+              "edad": 3,
+              "sexo": false,
+              "vivo": false,
+              "maduro": true,
+              "fertil": false,
+              "ciclo": 1,
+              "alimentado": false
+            },
             {
               "edad": 0,
               "sexo": true,
               "vivo": false,
               "maduro": false,
-              "fertil": true,
+              "fertil": false,
               "ciclo": 0,
               "alimentado": false
             },
@@ -58,8 +76,8 @@
               "sexo": false,
               "vivo": false,
               "maduro": false,
-              "fertil": false,
-              "ciclo": 0,
+              "fertil": true,
+              "ciclo": 2,
               "alimentado": false
             }
           ]
